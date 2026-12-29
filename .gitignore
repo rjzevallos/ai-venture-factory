@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+/dist/
+/.venv/
+/.aifactory-runs/
+/config/local.toml
+/tools/skills-bridge/node_modules/
+/tools/skills-bridge/component.json
+.env
+.DS_Store

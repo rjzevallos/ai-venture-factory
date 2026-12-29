@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 256" width="1024" height="256" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Lugares de Rescoldo</title>
+  <desc id="descripcion">Cuatro celdas: planeta de hierro con cráteres, planeta de hielo con anillo, planeta de cristal con prismas violetas y baliza apagada.</desc>
+
+  <!-- Celda 0: planeta de hierro -->
+  <g id="planeta-hierro">
+    <title>Planeta de hierro</title>
+    <path fill="#A64B2A" d="M213.5 84.4A96 96 0 0 1 170.1 214.3A19 19 0 0 0 134.7 223.8A96 96 0 0 1 66.3 201.5A18 18 0 0 0 44.9 176A96 96 0 0 1 34.1 108A22 22 0 0 0 52.4 68.9A96 96 0 0 1 139.7 32.7A15 15 0 0 0 165.5 39.6A96 96 0 0 1 185.8 51.3A22 22 0 0 0 213.5 84.4Z"/>
+    <path fill="#C96A40" d="M52.4 68.9A96 96 0 0 1 139.7 32.7A400 400 0 0 0 52.4 68.9Z"/>
+    <path fill="#7A3420" d="M213.5 84.4A96 96 0 0 1 170.1 214.3A19 19 0 0 0 134.7 223.8A96 96 0 0 1 66.3 201.5A170 170 0 0 0 213.5 84.4Z"/>
+    <path fill="#4A1F18" d="M213.5 84.4A96 96 0 0 1 170.1 214.3A19 19 0 0 0 134.7 223.8A96 96 0 0 1 66.3 201.5A120 120 0 0 0 213.5 84.4Z"/>
+    <g fill="none" stroke="#D9C2B0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M48 128L60 136L66 150L62 160"/>
+      <path d="M60 136L70 132"/>
+      <path d="M118 60L128 68L126 80L134 90"/>
+      <path d="M128 68L138 64"/>
+    </g>
+    <g fill="none" stroke="#A98672" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M116 186L128 192L138 188L150 194"/>
+      <path d="M182 150L192 144L200 148"/>
+    </g>
+    <g fill="#E09A6C">
+      <circle cx="104" cy="112" r="24"/>
+      <circle cx="92" cy="166" r="12"/>
+      <circle cx="150" cy="88" r="11"/>
+    </g>
+    <g fill="#B9653F">
+      <circle cx="150" cy="160" r="17"/>
+      <circle cx="176" cy="122" r="10"/>
+    </g>
+    <g fill="#4A1F18">
+      <circle cx="104" cy="112" r="20"/>
+      <circle cx="92" cy="166" r="9"/>
+      <circle cx="150" cy="88" r="8"/>
+      <circle cx="150" cy="160" r="13.5"/>
+      <circle cx="176" cy="122" r="7.5"/>
+    </g>
+    <g fill="#7A3420">
+      <circle cx="107" cy="115" r="15.5"/>
+      <circle cx="93.5" cy="167.5" r="6.5"/>
+      <circle cx="151.5" cy="89.5" r="5.5"/>
+      <circle cx="152" cy="162" r="10"/>
+      <circle cx="177" cy="123" r="5.5"/>
+    </g>
+    <path fill="none" stroke="#B9653F" stroke-width="3" stroke-linejoin="round" d="M213.5 84.4A96 96 0 0 1 170.1 214.3A19 19 0 0 0 134.7 223.8A96 96 0 0 1 66.3 201.5A18 18 0 0 0 44.9 176A96 96 0 0 1 34.1 108A22 22 0 0 0 52.4 68.9A96 96 0 0 1 139.7 32.7A15 15 0 0 0 165.5 39.6A96 96 0 0 1 185.8 51.3A22 22 0 0 0 213.5 84.4Z"/>
+    <g fill="none" stroke="#F0B48A" stroke-width="4">
+      <path d="M34.1 108A22 22 0 0 0 52.4 68.9"/>
+      <path d="M139.7 32.7A15 15 0 0 0 165.5 39.6"/>
+      <path d="M185.8 51.3A22 22 0 0 0 213.5 84.4"/>
+      <path d="M66.3 201.5A18 18 0 0 0 44.9 176"/>
+      <path d="M170.1 214.3A19 19 0 0 0 134.7 223.8"/>
+    </g>
+  </g>
+
+  <!-- Celda 1: planeta de hielo -->
+  <g id="planeta-hielo" transform="translate(384 128)">
+    <title>Planeta de hielo</title>
+    <g transform="rotate(-20)">
+      <path fill="#7FB2D3" stroke="#D6EEF9" stroke-width="2" stroke-linejoin="round" d="M-112 0A112 34 0 0 1 112 0L84 0A84 20 0 0 0 -84 0Z"/>
+      <path fill="none" stroke="#2F5F8A" stroke-width="3" d="M-98 0A98 27 0 0 1 98 0"/>
+    </g>
+    <circle r="68" fill="#8FC7E8"/>
+    <path fill="#5E97C2" d="M55.7 -39A68 68 0 0 1 -39 55.7A130 130 0 0 0 55.7 -39Z"/>
+    <path fill="#2F5F8A" d="M55.7 -39A68 68 0 0 1 -39 55.7A90 90 0 0 0 55.7 -39Z"/>
+    <g transform="rotate(-20)">
+      <path fill="#F2FBFF" d="M-51.8 -44A68 68 0 0 1 51.8 -44L38 -36L26 -41L12 -31L-4 -37L-18 -29L-32 -36L-42 -33Z"/>
+      <path fill="#A9D3EA" d="M30 -61A68 68 0 0 1 51.8 -44L38 -36L26 -41Z"/>
+      <g fill="none" stroke="#E4F6FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-56 -14L-42 -8L-34 -15L-20 -6L-12 3"/>
+        <path d="M-42 -8L-38 6"/>
+        <path d="M6 -20L14 -10L28 -8L36 2"/>
+        <path d="M14 -10L8 2"/>
+      </g>
+      <path fill="#244C70" d="M-60 27Q0 41 60 27L52 40Q0 54 -52 40Z"/>
+      <path fill="none" stroke="#B5DDF1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M-24 53L-14 57L-6 54L4 60"/>
+    </g>
+    <circle r="68" fill="none" stroke="#BFE3F5" stroke-width="2.5"/>
+    <g transform="rotate(-20)">
+      <path fill="#D6EEF9" stroke="#F2FBFF" stroke-width="2" stroke-linejoin="round" d="M-112 0A112 34 0 0 0 112 0L84 0A84 20 0 0 1 -84 0Z"/>
+      <path fill="none" stroke="#2F5F8A" stroke-width="3" d="M-98 0A98 27 0 0 0 98 0"/>
+    </g>
+  </g>
+
+  <!-- Celda 2: planeta de cristal, gama violeta -->
+  <g id="planeta-cristal" transform="translate(640 128)">
+    <title>Planeta de cristal</title>
+    <g stroke="#C9A0FF" stroke-width="1.5" stroke-linejoin="round">
+      <!-- Prismas cortos -->
+      <g transform="rotate(38)">
+        <path fill="#E6D4FF" d="M-12 -46L-12 -70L0 -87L-4 -68L-4 -46Z"/>
+        <path fill="#A56BEB" d="M-4 -46L-4 -68L0 -87L5 -68L5 -46Z"/>
+        <path fill="#3F1F78" d="M5 -46L5 -68L0 -87L12 -70L12 -46Z"/>
+      </g>
+      <g transform="rotate(128)">
+        <path fill="#E6D4FF" d="M-12 -46L-12 -70L0 -87L-4 -68L-4 -46Z"/>
+        <path fill="#A56BEB" d="M-4 -46L-4 -68L0 -87L5 -68L5 -46Z"/>
+        <path fill="#3F1F78" d="M5 -46L5 -68L0 -87L12 -70L12 -46Z"/>
+      </g>
+      <g transform="rotate(218)">
+        <path fill="#3F1F78" d="M-12 -46L-12 -70L0 -87L-4 -68L-4 -46Z"/>
+        <path fill="#A56BEB" d="M-4 -46L-4 -68L0 -87L5 -68L5 -46Z"/>
+        <path fill="#E6D4FF" d="M5 -46L5 -68L0 -87L12 -70L12 -46Z"/>
+      </g>
+      <g transform="rotate(310)">
+        <path fill="#3F1F78" d="M-12 -46L-12 -70L0 -87L-4 -68L-4 -46Z"/>
+        <path fill="#A56BEB" d="M-4 -46L-4 -68L0 -87L5 -68L5 -46Z"/>
+        <path fill="#E6D4FF" d="M5 -46L5 -68L0 -87L12 -70L12 -46Z"/>
+      </g>
+      <!-- Prismas largos -->
+      <g transform="rotate(-8)">
+        <path fill="#E6D4FF" d="M-16 -46L-16 -82L0 -104L-5 -80L-5 -46Z"/>
+        <path fill="#A56BEB" d="M-5 -46L-5 -80L0 -104L6 -80L6 -46Z"/>
+        <path fill="#3F1F78" d="M6 -46L6 -80L0 -104L16 -82L16 -46Z"/>
+      </g>
+      <g transform="rotate(82)">
+        <path fill="#E6D4FF" d="M-16 -46L-16 -82L0 -104L-5 -80L-5 -46Z"/>
+        <path fill="#A56BEB" d="M-5 -46L-5 -80L0 -104L6 -80L6 -46Z"/>
+        <path fill="#3F1F78" d="M6 -46L6 -80L0 -104L16 -82L16 -46Z"/>
+      </g>
+      <g transform="rotate(172)">
+        <path fill="#3F1F78" d="M-16 -46L-16 -82L0 -104L-5 -80L-5 -46Z"/>
+        <path fill="#A56BEB" d="M-5 -46L-5 -80L0 -104L6 -80L6 -46Z"/>
+        <path fill="#E6D4FF" d="M6 -46L6 -80L0 -104L16 -82L16 -46Z"/>
+      </g>
+      <g transform="rotate(262)">
+        <path fill="#3F1F78" d="M-16 -46L-16 -82L0 -104L-5 -80L-5 -46Z"/>
+        <path fill="#A56BEB" d="M-5 -46L-5 -80L0 -104L6 -80L6 -46Z"/>
+        <path fill="#E6D4FF" d="M6 -46L6 -80L0 -104L16 -82L16 -46Z"/>
+      </g>
+    </g>
+    <!-- Esfera facetada -->
+    <circle r="62" fill="#7A45C4"/>
+    <path fill="#A56BEB" d="M-56 -14L-40 -44L-10 -58L18 -48L6 -20L-26 -8Z"/>
+    <path fill="#C299F5" d="M-40 -44L-10 -58L-14 -34L-32 -26Z"/>
+    <path fill="#3F1F78" d="M50.8 -35.6A62 62 0 0 1 -35.6 50.8A82 82 0 0 0 50.8 -35.6Z"/>
+    <circle r="62" fill="none" stroke="#C9A0FF" stroke-width="2"/>
+    <!-- Prismas sobre la superficie -->
+    <g stroke="#2E145C" stroke-width="1.5" stroke-linejoin="round">
+      <path fill="#E6D4FF" d="M12 28L12 -2L22 -18L19 0L19 32Z"/>
+      <path fill="#A56BEB" d="M19 32L19 0L22 -18L27 0L27 32Z"/>
+      <path fill="#3F1F78" d="M27 32L27 0L22 -18L34 -2L34 28Z"/>
+      <path fill="#E6D4FF" d="M-42 26L-42 8L-33 -6L-36 9L-36 29Z"/>
+      <path fill="#A56BEB" d="M-36 29L-36 9L-33 -6L-28 9L-28 29Z"/>
+      <path fill="#3F1F78" d="M-28 29L-28 9L-33 -6L-22 8L-22 26Z"/>
+      <path fill="#E6D4FF" d="M-22 34L-22 -12L-6 -34L-11 -9L-11 39Z"/>
+      <path fill="#A56BEB" d="M-11 39L-11 -9L-6 -34L2 -9L2 39Z"/>
+      <path fill="#3F1F78" d="M2 39L2 -9L-6 -34L12 -12L12 34Z"/>
+    </g>
+    <path fill="#FFFFFF" d="M-16 -32L-13.5 -23.5L-5 -21L-13.5 -18.5L-16 -10L-18.5 -18.5L-27 -21L-18.5 -23.5Z"/>
+  </g>
+
+  <!-- Celda 3: baliza apagada -->
+  <g id="baliza-apagada" transform="translate(896 128)">
+    <title>Baliza apagada</title>
+    <!-- Tirantes -->
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#4A6272" stroke-width="10" d="M-12 28L-42 80M12 28L42 80"/>
+      <path stroke="#E8FBFF" stroke-width="6" d="M-12 28L-42 80"/>
+      <path stroke="#A9C3CE" stroke-width="6" d="M12 28L42 80"/>
+    </g>
+    <!-- Aro abierto -->
+    <g fill="none">
+      <path stroke="#4A6272" stroke-width="17" d="M-18.8 -93.3A40 40 0 1 0 18.8 -93.3"/>
+      <path stroke="#E8FBFF" stroke-width="13" d="M-18.8 -93.3A40 40 0 1 0 18.8 -93.3"/>
+      <path stroke="#A9C3CE" stroke-width="4" d="M20.9 -97.2A44.5 44.5 0 0 1 0 -13.5"/>
+    </g>
+    <g stroke="#4A6272" stroke-width="2" stroke-linejoin="round">
+      <path fill="#E8FBFF" d="M-28 -90L-25 -103L-11 -103L-13 -85Z"/>
+      <path fill="#C9DEE6" d="M28 -90L25 -103L11 -103L13 -85Z"/>
+      <!-- Lámpara sin luz -->
+      <path fill="#C9DEE6" d="M-5 -46H5V-16H-5Z"/>
+      <path fill="#22303C" stroke="#8FA9B6" stroke-width="3" d="M-7 -75H7L17 -65V-51L7 -41H-7L-17 -51V-65Z"/>
+      <path fill="none" stroke="#51697A" stroke-width="2.5" stroke-linecap="round" d="M-9 -61L-4 -67"/>
+      <!-- Torre -->
+      <path fill="#E8FBFF" d="M-10 -8H10L20 80H-20Z"/>
+      <path fill="#A9C3CE" stroke="none" d="M4 -7H9L18.9 79H8Z"/>
+      <path fill="#E8FBFF" d="M-18 -18H18L14 -6H-14Z"/>
+      <path fill="none" d="M-13 18H13M-16.5 48H16.5"/>
+    </g>
+    <g fill="#22303C">
+      <path d="M-4 2H2V11H-4Z"/>
+      <path d="M-5 27H3V39H-5Z"/>
+      <path d="M-8 79V62Q-8 55 -1 55Q6 55 6 62V79Z"/>
+    </g>
+    <!-- Base con tres huecos vacíos -->
+    <g stroke="#4A6272" stroke-width="2" stroke-linejoin="round">
+      <path fill="#E8FBFF" d="M-44 76H44L48 92H-48Z"/>
+      <path fill="#A9C3CE" stroke="none" d="M30 77H43L46.7 91H32Z"/>
+      <path fill="#C9DEE6" d="M-56 92H56V103H-56Z"/>
+      <path fill="none" stroke="#FFFFFF" d="M-53 94.5H53"/>
+    </g>
+    <g fill="#22303C" stroke="#6F8896" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M-24 78L-18 84L-24 90L-30 84Z"/>
+      <path d="M0 78L6 84L0 90L-6 84Z"/>
+      <path d="M24 78L30 84L24 90L18 84Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 256" width="512" height="256" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Peligros de Rescoldo: dron y asteroide</title>
+  <desc id="descripcion">Tira de dos celdas de 256 por 256. Celda 0: dron magenta en estrella de tres púas iguales, con hueco central y sin morro. Celda 1: asteroide gris, irregular y romo, con facetas, cráteres y grietas.</desc>
+
+  <!-- Celda 0: dron. El hueco central es transparente. -->
+  <g id="dron" transform="translate(128 156)">
+    <!-- Silueta con filo claro -->
+    <path fill="#C2187A" fill-rule="evenodd" stroke="#FF7AC8" stroke-width="7" stroke-linejoin="round" d="M0 -112 Q12 -44 38 -22 Q44.1 11.6 97 56 Q32.1 32.4 0 44 Q-32.1 32.4 -97 56 Q-44.1 11.6 -38 -22 Q-12 -44 0 -112 Z M18 0 A18 18 0 1 0 -18 0 A18 18 0 1 0 18 0 Z"/>
+
+    <!-- Púa superior -->
+    <path fill="#E0389A" d="M0 -112 Q-12 -44 -38 -22 L-15.6 -9 A18 18 0 0 1 0 -18 Z"/>
+    <path fill="#7A0C4E" d="M0 -112 Q12 -44 38 -22 L15.6 -9 A18 18 0 0 0 0 -18 Z"/>
+
+    <!-- Púa inferior derecha -->
+    <g transform="rotate(120)">
+      <path fill="#C2187A" d="M0 -112 Q-12 -44 -38 -22 L-15.6 -9 A18 18 0 0 1 0 -18 Z"/>
+      <path fill="#7A0C4E" d="M0 -112 Q12 -44 38 -22 L15.6 -9 A18 18 0 0 0 0 -18 Z"/>
+    </g>
+
+    <!-- Púa inferior izquierda -->
+    <g transform="rotate(240)">
+      <path fill="#7A0C4E" d="M0 -112 Q-12 -44 -38 -22 L-15.6 -9 A18 18 0 0 1 0 -18 Z"/>
+      <path fill="#E0389A" d="M0 -112 Q12 -44 38 -22 L15.6 -9 A18 18 0 0 0 0 -18 Z"/>
+    </g>
+
+    <!-- Núcleo oscuro alrededor del hueco -->
+    <circle r="24" fill="none" stroke="#2A0A26" stroke-width="12"/>
+    <circle r="18" fill="none" stroke="#FF7AC8" stroke-width="3"/>
+
+    <!-- Juntas iguales, una por púa -->
+    <g fill="none" stroke="#2A0A26" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-10 -52 L0 -60 L10 -52"/>
+      <path transform="rotate(120)" d="M-10 -52 L0 -60 L10 -52"/>
+      <path transform="rotate(240)" d="M-10 -52 L0 -60 L10 -52"/>
+    </g>
+  </g>
+
+  <!-- Celda 1: asteroide. Luz arriba a la izquierda. -->
+  <g id="asteroide" transform="translate(384 128)">
+    <path fill="#6B7078" d="M-30 -88 L28 -82 L62 -62 L74 -34 L98 -16 L88 36 L52 74 L4 88 L-42 80 L-56 54 L-86 42 L-98 -4 L-78 -52 Z"/>
+
+    <!-- Facetas -->
+    <g stroke-width="1" stroke-linejoin="round">
+      <path fill="#B4BAC2" stroke="#B4BAC2" d="M-78 -52 L-30 -88 L-34 -34 Z"/>
+      <path fill="#A0A7B0" stroke="#A0A7B0" d="M-30 -88 L28 -82 L26 -40 L-34 -34 Z"/>
+      <path fill="#949BA4" stroke="#949BA4" d="M-98 -4 L-78 -52 L-34 -34 L-48 14 Z"/>
+      <path fill="#7F868F" stroke="#7F868F" d="M28 -82 L62 -62 L74 -34 L26 -40 Z"/>
+      <path fill="#5A5F68" stroke="#5A5F68" d="M26 -40 L74 -34 L98 -16 L88 36 L46 10 Z"/>
+      <path fill="#7B828B" stroke="#7B828B" d="M-34 -34 L26 -40 L46 10 L4 36 L-48 14 Z"/>
+      <path fill="#6B7078" stroke="#6B7078" d="M-98 -4 L-48 14 L-56 54 L-86 42 Z"/>
+      <path fill="#50555E" stroke="#50555E" d="M-48 14 L4 36 L4 88 L-42 80 L-56 54 Z"/>
+      <path fill="#3F444C" stroke="#3F444C" d="M4 36 L46 10 L52 74 L4 88 Z"/>
+      <path fill="#353A42" stroke="#353A42" d="M46 10 L88 36 L52 74 Z"/>
+    </g>
+
+    <!-- Cráteres: fondo oscuro y borde iluminado -->
+    <g>
+      <ellipse cx="1" cy="-7" rx="20" ry="15" fill="#A9B0B8"/>
+      <ellipse cx="-1" cy="-9" rx="18" ry="13" fill="#3F444C"/>
+      <path fill="#5A5F68" d="M-13 -1 Q3 -8 16 -13 Q18 -3 8 2 Q-4 7 -13 -1 Z"/>
+      <ellipse cx="-65" cy="-17" rx="11" ry="13" fill="#C3C9D0"/>
+      <ellipse cx="-67" cy="-19" rx="9" ry="11" fill="#50555E"/>
+      <ellipse cx="69" cy="-7" rx="10" ry="9" fill="#8A919A"/>
+      <ellipse cx="67" cy="-9" rx="8" ry="7" fill="#30343B"/>
+    </g>
+
+    <!-- Grietas -->
+    <g fill="none" stroke="#2B2F36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-4 -82 L-10 -66 L2 -56 L-3 -46"/>
+      <path d="M-34 74 L-26 56 L-34 44 L-22 32"/>
+      <path d="M-26 56 L-12 62"/>
+    </g>
+
+    <!-- Aristas iluminadas -->
+    <g fill="none" stroke="#C3C9D0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-74 -50 L-34 -34 L-30 -82"/>
+      <path d="M-34 -34 L20 -39"/>
+      <path d="M-34 -34 L-46 8"/>
+    </g>
+
+    <!-- Borde claro de la silueta -->
+    <path fill="none" stroke="#D3D8DE" stroke-width="7" stroke-linejoin="round" d="M-30 -88 L28 -82 L62 -62 L74 -34 L98 -16 L88 36 L52 74 L4 88 L-42 80 L-56 54 L-86 42 L-98 -4 L-78 -52 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+planta,tipo_fila,concepto,ancho_m,fondo_m,superficie_citada_m2,superficie_calculada_m2,fuente_dato_citado,calculo_propio,supuesto_o_validacion_pendiente
+Baja,Estancia,Salón-comedor,6.00,3.30,19.80,19.800,Plano de planta baja,6.00 × 3.30,Medida de concepto por validar
+Baja,Estancia,Cocina,3.30,3.30,10.89,10.890,Plano de planta baja,3.30 × 3.30,Medida de concepto por validar
+Baja,Estancia,Aseo,1.60,2.00,3.20,3.200,Plano de planta baja,1.60 × 2.00,Medida de concepto; instalaciones por validar
+Baja,Estancia,Lavadero,1.60,2.00,3.20,3.200,Plano de planta baja,1.60 × 2.00,Medida de concepto; instalaciones por validar
+Baja,Estancia,Entrada-paso,6.00,1.00,6.00,6.000,Plano de planta baja,6.00 × 1.00,Medida de concepto por validar
+Baja,Estancia,Escalera,4.20,0.90,3.78,3.780,Plano de planta baja,4.20 × 0.90,Supuesto: su proyección completa computa como útil en esta planta
+Baja,Estancia,Arranque,0.90,1.00,0.90,0.900,Plano de planta baja,0.90 × 1.00,Medida de concepto por validar
+Baja,Estancia,Rincón oeste,0.90,1.00,0.90,0.900,Plano de planta baja,0.90 × 1.00,Medida de concepto por validar
+Baja,Total planta,Superficie útil,,,48.67,48.670,Plano de planta baja,Suma de las 8 estancias de la planta,Criterio de cómputo por validar
+Baja,Total planta,"Muros, tabiques y barandilla",,,11.33,11.330,Plano de planta baja,60.00 − 48.67,Supuesto: muros exteriores de 0.30 m y tabiques de 0.10 m
+Baja,Total planta,Superficie construida,10.00,6.00,60.00,60.000,Plano de planta baja,10.00 × 6.00,Supuesto: el alero de 0.60 m de vuelo no se computa
+Alta,Estancia,Dormitorio principal,4.30,3.30,14.19,14.190,Plano de planta alta,4.30 × 3.30,Medida de concepto por validar
+Alta,Estancia,Dormitorio 2,2.45,3.30,8.085,8.085,Plano de planta alta,2.45 × 3.30,Ancho de 2.45 m por validar
+Alta,Estancia,Dormitorio 3,2.45,3.30,8.085,8.085,Plano de planta alta,2.45 × 3.30,Ancho de 2.45 m por validar
+Alta,Estancia,Baño propio,1.60,2.00,3.20,3.200,Plano de planta alta,1.60 × 2.00,Medida de concepto; instalaciones por validar
+Alta,Estancia,Baño compartido,1.60,2.00,3.20,3.200,Plano de planta alta,1.60 × 2.00,Medida de concepto; instalaciones por validar
+Alta,Estancia,Pasillo,6.00,1.00,6.00,6.000,Plano de planta alta,6.00 × 1.00,Medida de concepto por validar
+Alta,Estancia,Escalera,4.20,0.90,3.78,3.780,Plano de planta alta,4.20 × 0.90,Supuesto: su proyección completa computa como útil también en esta planta; hueco de forjado por validar
+Alta,Estancia,Desembarco,0.90,1.00,0.90,0.900,Plano de planta alta,0.90 × 1.00,Medida de concepto por validar
+Alta,Estancia,Armario,0.80,0.90,0.72,0.720,Plano de planta alta,0.80 × 0.90,Medida de concepto por validar
+Alta,Total planta,Superficie útil,,,48.16,48.160,Plano de planta alta,Suma de las 9 estancias de la planta,Criterio de cómputo por validar
+Alta,Total planta,"Muros, tabiques y barandilla",,,11.84,11.840,Plano de planta alta,60.00 − 48.16,Supuesto: muros exteriores de 0.30 m y tabiques de 0.10 m
+Alta,Total planta,Superficie construida,10.00,6.00,60.00,60.000,Plano de planta alta,10.00 × 6.00,Supuesto: el alero de 0.60 m de vuelo no se computa y el hueco de escalera no se descuenta
+Ambas,Total vivienda,Superficie útil,,,,96.830,No figura en los planos,48.67 + 48.16,Incluye la escalera en las dos plantas; criterio por validar
+Ambas,Total vivienda,"Muros, tabiques y barandilla",,,,23.170,No figura en los planos,11.33 + 11.84,Depende de los espesores supuestos
+Ambas,Total vivienda,Superficie construida,,,120.00,120.000,Subtítulo de ambos planos,60.00 + 60.00,Criterio de cómputo por validar
+Ambas,Nota,Alcance del cuadro,,,,,Notas de ambos planos,,"Concepto, no proyecto técnico: nada se declara conforme sin la revisión de un técnico colegiado"

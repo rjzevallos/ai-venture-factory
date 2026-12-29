@@ -1,0 +1,256 @@
+{
+ "meta": {
+  "archivo": "datos-juego.json",
+  "idioma": "es",
+  "descripcion": "Única fuente de números y textos del juego. Tablero, cartas, reglamento y simulador copian estos valores.",
+  "producto": "Muestra imprimible y jugable de un juego de mesa cooperativo familiar sobre salvar un arrecife de coral",
+  "alcance": "Muestra pequeña y representativa, no el producto comercial entero.",
+  "convencion_supuestos": "Los campos «supuestos» remiten por id a la lista «supuestos». Lo marcado así no viene en el material aprobado y está por validar.",
+  "nombres_ejemplo": "Ana y Leo son personajes ficticios."
+ },
+ "parametros": {
+  "jugadores_min": 2,
+  "jugadores_max": 4,
+  "zonas": 5,
+  "vida_inicial": 2,
+  "vida_minima": 0,
+  "vida_maxima": 3,
+  "escudos_iniciales_por_zona": 0,
+  "escudos_max_por_zona": 1,
+  "cartas_en_mano": 2,
+  "cartas_accion": 9,
+  "cartas_amenaza": 9,
+  "acciones_por_turno": 1,
+  "amenazas_por_turno": 1,
+  "turnos_totales": 18,
+  "vueltas_mazo_amenaza": 2,
+  "zonas_a_cero_para_derrota": 2,
+  "supuestos": ["S1"]
+ },
+ "objetivo": {
+  "texto": "Cooperad para que el arrecife resista 18 turnos. Ganáis o perdéis todos juntos."
+ },
+ "zonas": [
+  {"id": 1, "nombre": "Paso del pez", "animal": "pez", "color": "#ffd23f", "color_nombre": "amarillo", "vida_inicial": 2, "vecinas": [5, 2], "supuestos": ["S9"]},
+  {"id": 2, "nombre": "Cala de la tortuga", "animal": "tortuga", "color": "#7fd694", "color_nombre": "verde", "vida_inicial": 2, "vecinas": [1, 3], "supuestos": ["S9"]},
+  {"id": 3, "nombre": "Jardín de la estrella", "animal": "estrella de mar", "color": "#ffad5a", "color_nombre": "naranja", "vida_inicial": 2, "vecinas": [2, 4], "supuestos": ["S9"]},
+  {"id": 4, "nombre": "Cueva del cangrejo", "animal": "cangrejo", "color": "#ff8f85", "color_nombre": "rojo claro", "vida_inicial": 2, "vecinas": [3, 5], "supuestos": ["S9"]},
+  {"id": 5, "nombre": "Rincón del pulpo", "animal": "pulpo", "color": "#cfaef7", "color_nombre": "morado claro", "vida_inicial": 2, "vecinas": [4, 1], "supuestos": ["S9"]}
+ ],
+ "niveles_vida": [
+  {"valor": 0, "texto": "Blanqueada: no está muerta y se puede recuperar", "supuestos": ["S8"]},
+  {"valor": 1, "texto": "1 de vida"},
+  {"valor": 2, "texto": "2 de vida (inicio)"},
+  {"valor": 3, "texto": "3 de vida (máximo)"}
+ ],
+ "tipos_accion": {
+  "plantar": {
+   "titulo": "Plantar",
+   "copias": 3,
+   "zonas_afectadas": 1,
+   "vida": 1,
+   "efecto": "Elige 1 zona: gana 1 de vida.",
+   "ejemplo": "Plantas en una zona con 0 de vida: sube a 1.",
+   "limite": "La vida máxima es 3: si la zona ya tiene 3, sigue en 3."
+  },
+  "proteger": {
+   "titulo": "Proteger",
+   "copias": 3,
+   "zonas_afectadas": 1,
+   "escudos": 1,
+   "efecto": "Elige 1 zona: coloca en ella 1 escudo.",
+   "ejemplo": "Proteges la zona 1. Sale Pesca 1-2: la zona 1 no pierde vida y retiras su escudo; la zona 2 pierde 1.",
+   "limite": "Máximo 1 escudo por zona: si ya tiene uno, el segundo no se añade."
+  },
+  "equipo": {
+   "titulo": "Equipo",
+   "copias": 3,
+   "zonas_afectadas": 2,
+   "vida": 1,
+   "descartes_de_otro_jugador": 1,
+   "efecto": "Otro jugador descarta 1 carta. Elige 2 zonas distintas: cada una gana 1 de vida.",
+   "ejemplo": "Leo elige y descarta 1 carta. Dos zonas con 1 de vida suben a 2.",
+   "limite": "Si ningún otro jugador puede descartar, no puedes jugar esta carta.",
+   "detalle": "El jugador activo dice quién descarta; esa persona elige cuál de sus cartas. La carta descartada no hace efecto. El jugador activo elige las 2 zonas.",
+   "supuestos": ["S2"]
+  }
+ },
+ "cartas_accion": [
+  {"id": "A1", "tipo": "plantar", "copia": 1},
+  {"id": "A2", "tipo": "plantar", "copia": 2},
+  {"id": "A3", "tipo": "plantar", "copia": 3},
+  {"id": "A4", "tipo": "proteger", "copia": 1},
+  {"id": "A5", "tipo": "proteger", "copia": 2},
+  {"id": "A6", "tipo": "proteger", "copia": 3},
+  {"id": "A7", "tipo": "equipo", "copia": 1},
+  {"id": "A8", "tipo": "equipo", "copia": 2},
+  {"id": "A9", "tipo": "equipo", "copia": 3}
+ ],
+ "tipos_amenaza": {
+  "contaminacion": {
+   "titulo": "Contaminación",
+   "copias": 3,
+   "vida": -1,
+   "seleccion": "zonas_impresas",
+   "ejemplo": "Sale la zona 3: pasa de 2 a 1.",
+   "limite": "Si la zona está a 0, sigue a 0."
+  },
+  "pesca": {
+   "titulo": "Pesca",
+   "copias": 3,
+   "vida": -1,
+   "seleccion": "zonas_impresas",
+   "ejemplo": "Sale el par 4-5: ambas zonas pasan de 2 a 1.",
+   "limite": "Si una de las dos está a 0, solo baja la otra."
+  },
+  "calor": {
+   "titulo": "Calor",
+   "copias": 3,
+   "vida": -1,
+   "seleccion": "dos_zonas_con_menos_vida",
+   "zonas_afectadas": 2,
+   "desempate": "numero_menor",
+   "ejemplo": "Con vidas 2-1-2-2-3 se eligen las zonas 2 y 1. Quedan 1-0-2-2-3.",
+   "limite": "Una zona a 0 cuenta como elegida y sigue a 0. Una zona con escudo también cuenta: no se busca otra para sustituirla.",
+   "detalle": "Elige primero las 2 zonas y después aplica el daño a ambas."
+  }
+ },
+ "cartas_amenaza": [
+  {"id": "T1", "tipo": "contaminacion", "zonas": [1], "efecto": "La zona 1 pierde 1 de vida."},
+  {"id": "T2", "tipo": "contaminacion", "zonas": [3], "efecto": "La zona 3 pierde 1 de vida."},
+  {"id": "T3", "tipo": "contaminacion", "zonas": [5], "efecto": "La zona 5 pierde 1 de vida."},
+  {"id": "T4", "tipo": "pesca", "zonas": [1, 2], "efecto": "Las zonas 1 y 2 pierden 1 de vida cada una."},
+  {"id": "T5", "tipo": "pesca", "zonas": [2, 3], "efecto": "Las zonas 2 y 3 pierden 1 de vida cada una."},
+  {"id": "T6", "tipo": "pesca", "zonas": [4, 5], "efecto": "Las zonas 4 y 5 pierden 1 de vida cada una."},
+  {"id": "T7", "tipo": "calor", "zonas": [], "efecto": "Las 2 zonas con menos vida pierden 1 cada una. Empate: número menor."},
+  {"id": "T8", "tipo": "calor", "zonas": [], "efecto": "Las 2 zonas con menos vida pierden 1 cada una. Empate: número menor."},
+  {"id": "T9", "tipo": "calor", "zonas": [], "efecto": "Las 2 zonas con menos vida pierden 1 cada una. Empate: número menor."}
+ ],
+ "piezas": [
+  {"id": "tablero", "nombre": "Tablero", "cantidad": 1, "formato": "A4", "ancho_mm": 297, "alto_mm": 210, "contenido": "5 zonas en anillo, cada una con casillas de vida de 0 a 3 y hueco para 1 escudo; contador de turnos de 1 a 18.", "supuestos": ["S3"]},
+  {"id": "cartas_accion", "nombre": "Cartas de acción", "cantidad": 9, "ancho_mm": 63, "alto_mm": 88},
+  {"id": "cartas_amenaza", "nombre": "Cartas de amenaza", "cantidad": 9, "ancho_mm": 63, "alto_mm": 88},
+  {"id": "marcador_vida", "nombre": "Marcador de vida", "cantidad": 5, "medida_mm": 12, "forma": "circular", "uso": "Uno por zona, sobre su casilla de vida.", "supuestos": ["S3"]},
+  {"id": "escudo", "nombre": "Escudo", "cantidad": 5, "medida_mm": 15, "forma": "circular", "uso": "Máximo uno por zona.", "supuestos": ["S3"]},
+  {"id": "marcador_turno", "nombre": "Marcador de turno", "cantidad": 1, "medida_mm": 15, "forma": "circular", "uso": "Señala el turno en curso, de 1 a 18.", "supuestos": ["S3"]}
+ ],
+ "preparacion": {
+  "pasos": [
+   "Pon el tablero en el centro.",
+   "Coloca 1 marcador de vida en la casilla 2 de cada zona.",
+   "Deja los 5 escudos a un lado.",
+   "Pon el marcador de turno en la casilla 1.",
+   "Baraja por separado las 9 cartas de acción y las 9 de amenaza, en dos mazos boca abajo.",
+   "Reparte 2 cartas de acción a cada jugador. Cada uno mira solo las suyas.",
+   "Elegid quién empieza. Después se juega en el sentido de las agujas del reloj."
+  ],
+  "supuestos": ["S4"]
+ },
+ "turno": [
+  {"paso": 1, "id": "accion", "titulo": "Actúa", "texto": "Juega 1 de tus 2 cartas ocultas y aplica su efecto. Tú decides cuál."},
+  {"paso": 2, "id": "amenaza", "titulo": "Amenaza", "texto": "Revela 1 carta de amenaza y aplica su efecto."},
+  {"paso": 3, "id": "comprobar", "titulo": "Comprueba el fin", "texto": "Mira primero si hay derrota y después si hay victoria."},
+  {"paso": 4, "id": "robar", "titulo": "Robad", "texto": "Todos roban cartas de acción hasta tener 2. Avanza el marcador de turno 1 casilla.", "supuestos": ["S4"]}
+ ],
+ "reglas": [
+  {
+   "id": "R1",
+   "titulo": "Vida",
+   "texto": "La vida de cada zona va de 0 a 3.",
+   "ejemplo": "Una zona con 2 de vida pierde 1: queda en 1.",
+   "limite": "En 0 no baja más y en 3 no sube más."
+  },
+  {
+   "id": "R2",
+   "titulo": "Escudo",
+   "texto": "Un escudo anula 1 daño en su zona y se retira.",
+   "ejemplo": "Pesca 1-2 con escudo en la zona 1: solo baja la zona 2.",
+   "limite": "Si la zona protegida está a 0, no hay daño que anular y el escudo se queda.",
+   "supuestos": ["S5"]
+  },
+  {
+   "id": "R3",
+   "titulo": "Robar",
+   "texto": "Al final de cada turno todos roban hasta tener 2 cartas. Empieza el jugador activo y se sigue el orden de juego.",
+   "ejemplo": "Ana juega Equipo y Leo descarta 1: cada uno tiene 1 carta y roba 1.",
+   "limite": "Si el mazo se vacía y falta robar, baraja los descartes de acción, forma un mazo nuevo y sigue robando.",
+   "supuestos": ["S6"]
+  },
+  {
+   "id": "R4",
+   "titulo": "Mazo de amenaza",
+   "texto": "El mazo de 9 amenazas se usa dos veces: 18 turnos.",
+   "ejemplo": "Tras resolver la amenaza 9 sin derrota, baraja las 9 y sigue con el turno 10.",
+   "limite": "Tras la amenaza 18 no se baraja: la partida termina."
+  },
+  {
+   "id": "R5",
+   "titulo": "Derrota",
+   "texto": "Perdéis si en el paso 3 hay 2 o más zonas a 0 a la vez.",
+   "ejemplo": "La zona 2 está a 0 y la zona 4 baja a 0: perdéis.",
+   "limite": "Con una sola zona a 0 se sigue jugando. Una zona recuperada ya no cuenta."
+  },
+  {
+   "id": "R6",
+   "titulo": "Victoria",
+   "texto": "Ganáis si resolvéis la amenaza 18 y no hay derrota.",
+   "ejemplo": "Tras la amenaza 18 solo hay 1 zona a 0: ganáis.",
+   "limite": "Si tras la amenaza 18 hay 2 zonas a 0, prevalece la derrota."
+  },
+  {
+   "id": "R7",
+   "titulo": "Hablar sin mandar",
+   "texto": "Puedes decir qué zona te preocupa. No puedes nombrar ni mostrar tus cartas. El jugador activo decide su jugada.",
+   "ejemplo": "«Temo por la zona 3».",
+   "limite": "Si te preguntan por tu mano, no respondas."
+  },
+  {
+   "id": "R8",
+   "titulo": "Jugar es obligatorio",
+   "texto": "En tu turno juegas siempre 1 carta; no puedes pasar.",
+   "ejemplo": "Tienes 2 cartas de Plantar: juegas una de ellas.",
+   "limite": "Si tu carta no puede mejorar nada, juégala igualmente: se descarta sin cambiar el tablero.",
+   "supuestos": ["S7"]
+  }
+ ],
+ "ejemplo_turno": {
+  "titulo": "Turno 1 de Ana, con Leo",
+  "jugadores": 2,
+  "vidas_inicio": [2, 2, 2, 2, 2],
+  "escudos_inicio": [0, 0, 0, 0, 0],
+  "mazo_accion_inicio": 5,
+  "pasos": [
+   {"paso": 1, "carta": "A1", "zonas_elegidas": [3], "texto": "Ana juega Plantar en la zona 3, que sube de 2 a 3.", "vidas": [2, 2, 3, 2, 2]},
+   {"paso": 2, "carta": "T5", "texto": "Ana revela Pesca 2-3. La zona 2 baja de 2 a 1 y la zona 3 baja de 3 a 2.", "vidas": [2, 1, 2, 2, 2]},
+   {"paso": 3, "texto": "Hay 0 zonas a 0 y es el turno 1: la partida sigue.", "vidas": [2, 1, 2, 2, 2]},
+   {"paso": 4, "texto": "Ana roba 1 carta y vuelve a tener 2. Leo ya tiene 2 y no roba. El marcador pasa al turno 2.", "vidas": [2, 1, 2, 2, 2], "mazo_accion": 4}
+  ]
+ },
+ "tema": {
+  "hecho": {
+   "texto": "Las mayores amenazas para los arrecifes son el cambio climático global, la pesca insostenible y la contaminación de origen terrestre. Todas se deben a actividades humanas y se agravan entre sí.",
+   "fuente": "NOAA, según el borrador aprobado «threat-facts»"
+  },
+  "relacion_cartas": {
+   "calor": "Cambio climático global",
+   "pesca": "Pesca insostenible",
+   "contaminacion": "Contaminación de origen terrestre"
+  },
+  "simplificaciones": [
+   "En el juego cada amenaza actúa por separado y resta 1 de vida; en la realidad se agravan entre sí.",
+   "Una zona a 0 está «blanqueada», no muerta, y se puede recuperar."
+  ],
+  "supuestos": ["S8"]
+ },
+ "supuestos": [
+  {"id": "S1", "estado": "por validar", "texto": "De 2 a 4 jugadores. Equipo exige otro jugador, y con 4 se usan 8 de las 9 cartas de acción en las manos."},
+  {"id": "S2", "estado": "por validar", "texto": "En Equipo, el jugador activo designa quién descarta y elige las 2 zonas. Quien descarta elige su carta."},
+  {"id": "S3", "estado": "por validar", "texto": "Tablero en horizontal, con contador de turnos impreso. Marcadores y escudos circulares: su medida es el diámetro."},
+  {"id": "S4", "estado": "por validar", "texto": "El grupo elige quién empieza, se juega en el sentido de las agujas del reloj y el marcador de turno avanza en el paso 4."},
+  {"id": "S5", "estado": "por validar", "texto": "Un escudo en una zona a 0 no se gasta, porque no hay pérdida de vida que anular."},
+  {"id": "S6", "estado": "por validar", "texto": "El jugador activo roba primero y los demás siguen en orden de juego."},
+  {"id": "S7", "estado": "por validar", "texto": "No se puede pasar, y una carta sin efecto útil se juega y se descarta."},
+  {"id": "S8", "estado": "por validar", "texto": "La fuente citada no describe el blanqueamiento; el término «blanqueada» necesita una fuente propia."},
+  {"id": "S9", "estado": "por validar", "texto": "Nombres, animales y colores de zona copiados de tablero.svg; el color es el de la cinta del nombre."}
+ ]
+}

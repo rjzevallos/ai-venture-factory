@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" lang="es" role="img" aria-labelledby="titulo descripcion">
+<title id="titulo">Cartas de acción</title>
+<desc id="descripcion">Hoja A4 vertical con nueve cartas de 63 × 88 mm y líneas de corte: tres Plantar, tres Proteger y tres Equipo, con fondo marino ilustrado. Plantar lleva un distintivo «+1 vida» y Equipo lleva dos, uno por zona elegida. Una unidad del dibujo equivale a 1 mm.</desc>
+<defs>
+
+<!-- Fondo marino común -->
+<g id="fondo">
+<rect x="5.5" y="5.5" width="52" height="77" rx="3" fill="#b5e3ec"/>
+<path d="M16 19L9 46H17L22 19ZM36 19L38 46H47L42 19Z" fill="#fff" opacity=".35"/>
+<path d="M5.5 50V36q3-4 5 1q3-5 5 2q2 5 6 6q10 3 20 0q4-2 5-7q3-5 5 0q3-3 6-1V50Z" fill="#86c9d5"/>
+<path d="M5.5 48q13-4 26-1t26-1V79.5a3 3 0 0 1-3 3h-46a3 3 0 0 1-3-3Z" fill="#f0dcae"/>
+<path d="M9 50q-2-4 0-7t0-6M12 50q2-3 0-6" fill="none" stroke="#2c9a86" stroke-width="1.2"/>
+<path d="M54 50V41M54 47l-3-3M54 45l2-3" fill="none" stroke="#e8718a" stroke-width="1.4"/>
+<path d="M9 26q3-3 6 0q-3 3-6 0l-2-1.8v3.6ZM54 31q-3-3-6 0q3 3 6 0l2-1.8v3.6Z" fill="#f5b52e"/>
+</g>
+
+<!-- Carta Plantar -->
+<g id="carta-plantar">
+<use href="#fondo"/>
+<path d="M57.5 15v4.2q-3.25 2.4-6.5 0t-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0V15Z" fill="#6cbf7c"/>
+<path d="M5.5 18V8.5a3 3 0 0 1 3-3h46a3 3 0 0 1 3 3V18q-3.25 2.4-6.5 0t-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0Z" fill="#1f6b35"/>
+<text x="31.5" y="14.2" dy="0 -.6 .6 -.6 .6 -.6 .6" font-size="8.4" font-weight="700" fill="#fff">Plantar</text>
+<g fill="none">
+<path d="M31.5 43V24M31.5 37C26 36 24.5 33 24.5 28M31.5 34C37 33 38.5 30 38.5 26M24.5 31L20.5 28M38.5 30L42.5 27.5" stroke="#8f2a35" stroke-width="4.6"/>
+<path d="M31.5 43V24M31.5 37C26 36 24.5 33 24.5 28M31.5 34C37 33 38.5 30 38.5 26M24.5 31L20.5 28M38.5 30L42.5 27.5" stroke="#ff7d6b" stroke-width="3.2"/>
+<path d="M15 50C16 44 22 42 27 43L28.5 41H34.5L36 43C41 42 47 44 48 50Z" fill="#8a6f9a" stroke="#4a3560" stroke-width=".8"/>
+<path d="M16 34v5m-1.8-1.8l1.8 1.8l1.8-1.8M47 34v5m-1.8-1.8l1.8 1.8l1.8-1.8" stroke="#123f20"/>
+</g>
+<rect x="8" y="52" width="47" height="28" rx="2.5" fill="#fffdf6" stroke="#1f6b35" stroke-width=".4"/>
+<rect x="12.5" y="54" width="38" height="11.4" rx="2" fill="#d9f0dd" stroke="#1f6b35" stroke-width=".5"/>
+<text x="31.5" y="62.6" font-size="8" font-weight="700" fill="#123f20">+1 vida</text>
+<text><tspan x="31.5" y="71">Elige 1 zona: </tspan><tspan x="31.5" y="76.4">gana 1 de vida.</tspan></text>
+<rect x="5.5" y="5.5" width="52" height="77" rx="3" fill="none" stroke="#1f6b35" stroke-width=".8"/>
+</g>
+
+<!-- Carta Proteger -->
+<g id="carta-proteger">
+<use href="#fondo"/>
+<path d="M57.5 15v4.2q-3.25 2.4-6.5 0t-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0V15Z" fill="#6fa3db"/>
+<path d="M5.5 18V8.5a3 3 0 0 1 3-3h46a3 3 0 0 1 3 3V18q-3.25 2.4-6.5 0t-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0Z" fill="#1b4f8f"/>
+<text x="31.5" y="14.2" dy="0 -.6 .6 -.6 .6 -.6 .6 -.6" font-size="8.4" font-weight="700" fill="#fff">Proteger</text>
+<g transform="translate(3.15 3.5) scale(.9)">
+<path d="M31.5 20.5L44.5 25V35C44.5 42 39.5 47 31.5 49.5C23.5 47 18.5 42 18.5 35V25Z" fill="#1b4f8f" stroke="#0f3058" stroke-width=".8"/>
+<path d="M31.5 24L41 27.3V35C41 40 37.5 43.7 31.5 46C25.5 43.7 22 40 22 35V27.3Z" fill="#fff"/>
+<path d="M31.5 26L39.2 28.7V35C39.2 39 36.4 42 31.5 44Z" fill="#6fa3db"/>
+<path d="M31.5 26L23.8 28.7V35C23.8 39 26.6 42 31.5 44Z" fill="#2f6fb8"/>
+</g>
+<rect x="8" y="52" width="47" height="28" rx="2.5" fill="#fffdf6" stroke="#1b4f8f" stroke-width=".4"/>
+<text><tspan x="31.5" y="57.2">Elige 1 zona: </tspan><tspan x="31.5" y="62.1">coloca en ella </tspan><tspan x="31.5" y="67">1 escudo.</tspan></text>
+<path d="M16 69.3H47" stroke="#6fa3db" stroke-width=".4"/>
+<text font-size="3.8" fill="#0f3058"><tspan x="31.5" y="73.4">Anula 1 daño. </tspan><tspan x="31.5" y="77.7">Máximo 1 por zona</tspan></text>
+<rect x="5.5" y="5.5" width="52" height="77" rx="3" fill="none" stroke="#1b4f8f" stroke-width=".8"/>
+</g>
+
+<!-- Carta Equipo -->
+<g id="carta-equipo">
+<use href="#fondo"/>
+<path d="M57.5 15v4.2q-3.25 2.4-6.5 0t-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0V15Z" fill="#b58ad9"/>
+<path d="M5.5 18V8.5a3 3 0 0 1 3-3h46a3 3 0 0 1 3 3V18q-3.25 2.4-6.5 0t-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0-6.5 0Z" fill="#5b2a86"/>
+<text x="31.5" y="14.2" dy="0 -.6 .6 -.6 .6 -.6" font-size="8.4" font-weight="700" fill="#fff">Equipo</text>
+<g fill="none" stroke="#3d1a5e">
+<path d="M31.5 23.6V21.8M25.5 25l-1.3-1.6M37.5 25l1.3-1.6" stroke-width=".9"/>
+<path d="M48 58Q46 41 35 36" stroke-width="11"/>
+<path d="M40 35Q37 27 31 26.5" stroke-width="4"/>
+<g stroke="#cfaaea"><path d="M48 58Q46 41 35 36" stroke-width="10"/><path d="M40 35Q37 27 31 26.5" stroke-width="3"/></g>
+<path d="M15 58Q17 41 28 36" stroke-width="11"/>
+<path d="M28 32.5H38M28 35.1H39.5M28 37.7H39.2M28 40.3H37.5" stroke-width="3.1"/>
+<path d="M23 35Q26 29 33 29.6" stroke-width="4"/>
+<g stroke="#8a52ba"><path d="M15 58Q17 41 28 36" stroke-width="10"/><path d="M28 32.5H38M28 35.1H39.5M28 37.7H39.2M28 40.3H37.5" stroke-width="2.1"/><path d="M23 35Q26 29 33 29.6" stroke-width="3"/></g>
+</g>
+<rect x="8" y="49" width="47" height="31" rx="2.5" fill="#fffdf6" stroke="#5b2a86" stroke-width=".4"/>
+<!-- Un distintivo por cada una de las 2 zonas -->
+<g fill="#eadcf6" stroke="#5b2a86" stroke-width=".5">
+<rect x="9.3" y="50.6" width="21.7" height="8.8" rx="2"/>
+<rect x="32" y="50.6" width="21.7" height="8.8" rx="2"/>
+</g>
+<g font-size="5" font-weight="700" fill="#3d1a5e">
+<text x="20.15" y="56.8">+1 vida</text>
+<text x="42.85" y="56.8">+1 vida</text>
+</g>
+<text font-size="4"><tspan x="31.5" y="64.1">Otro jugador descarta </tspan><tspan x="31.5" y="68.7">1 carta. Elige 2 zonas </tspan><tspan x="31.5" y="73.3">distintas: cada una </tspan><tspan x="31.5" y="77.9">gana 1 de vida.</tspan></text>
+<rect x="5.5" y="5.5" width="52" height="77" rx="3" fill="none" stroke="#5b2a86" stroke-width=".8"/>
+</g>
+</defs>
+
+<rect width="210" height="297" fill="#ffffff"/>
+<text x="105" y="10" font-family="Arial, Helvetica, sans-serif" font-size="3" text-anchor="middle" fill="#222222">Cartas de acción · Imprimir al 100 % · Cada carta mide 63 × 88 mm · Cortar por las líneas</text>
+
+<!-- Fondo exterior: 3 mm de sangrado por los cuatro lados -->
+<rect id="sangrado" x="7.5" y="13.5" width="195" height="270" fill="#d9f1f5"/>
+
+<g id="lineas-corte" fill="none" stroke="#444444" stroke-width="0.2">
+<path d="M10.5 11.5V285.5M73.5 11.5V285.5M136.5 11.5V285.5M199.5 11.5V285.5"/>
+<path d="M6.5 16.5H203.5M6.5 104.5H203.5M6.5 192.5H203.5M6.5 280.5H203.5"/>
+</g>
+
+<g id="cartas" font-family="'Trebuchet MS', Arial, Helvetica, sans-serif" font-size="4.4" text-anchor="middle" fill="#111111" stroke-linecap="round" stroke-linejoin="round">
+<!-- Fila 1: Plantar -->
+<g id="A1" transform="translate(10.5 16.5)"><use href="#carta-plantar"/></g>
+<g id="A2" transform="translate(73.5 16.5)"><use href="#carta-plantar"/></g>
+<g id="A3" transform="translate(136.5 16.5)"><use href="#carta-plantar"/></g>
+<!-- Fila 2: Proteger -->
+<g id="A4" transform="translate(10.5 104.5)"><use href="#carta-proteger"/></g>
+<g id="A5" transform="translate(73.5 104.5)"><use href="#carta-proteger"/></g>
+<g id="A6" transform="translate(136.5 104.5)"><use href="#carta-proteger"/></g>
+<!-- Fila 3: Equipo -->
+<g id="A7" transform="translate(10.5 192.5)"><use href="#carta-equipo"/></g>
+<g id="A8" transform="translate(73.5 192.5)"><use href="#carta-equipo"/></g>
+<g id="A9" transform="translate(136.5 192.5)"><use href="#carta-equipo"/></g>
+</g>
+</svg>

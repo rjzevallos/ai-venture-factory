@@ -1,0 +1,10 @@
+id,tipo,partida,minimo,maximo,unidad,origen,es_supuesto,nota
+C1,coste,Material de impresión (bandeja + vaso + llave de unión),1.50,3.00,EUR por conjunto,supuesto: estimación propia sin presupuesto de proveedor,sí,Comprobar pesando las tres piezas impresas y aplicando el precio real del material
+C2,coste,Impresión (máquina y electricidad y manipulación),2.00,4.00,EUR por conjunto,supuesto: estimación propia sin medición de tiempos,sí,Comprobar midiendo las horas de impresión de un conjunto completo
+C3,coste,Embalaje,0.80,1.50,EUR por conjunto,supuesto: estimación propia sin presupuesto de proveedor,sí,Comprobar con un presupuesto de caja y relleno para el tamaño real
+C4,coste,Envío,4.00,7.00,EUR por conjunto,supuesto: estimación propia sin tarifa de transportista,sí,Comprobar con una tarifa para el peso y las medidas del paquete
+C5,coste,Devoluciones (provisión repartida entre todos los conjuntos),0.70,1.50,EUR por conjunto,supuesto: estimación propia sin historial de ventas,sí,Comprobar con las devoluciones reales de los primeros pedidos
+T1,total,Coste total por conjunto,9.00,17.00,EUR por conjunto,cálculo: suma de C1 a C5; hereda el carácter de supuesto de esas filas,sí,Mínimo: 1.50 + 2.00 + 0.80 + 4.00 + 0.70. Máximo: 3.00 + 4.00 + 1.50 + 7.00 + 1.50
+P1,precio,Hipótesis de precio de venta,24.00,24.00,EUR por conjunto,supuesto: hipótesis de precio del proyecto sin validar con compradores,sí,Precio único; por eso mínimo y máximo coinciden. Falta decidir si incluye impuestos y envío
+M1,margen,Margen bruto por conjunto,7.00,15.00,EUR por conjunto,cálculo: P1 menos T1; hereda el carácter de supuesto de esas filas,sí,Mínimo: 24.00 menos 17.00. Máximo: 24.00 menos 9.00. No descuenta impuestos ni comisiones de pago ni publicidad ni diseño
+R1,referencia,Precios de Orbitkey como referencia de mercado,26.00,42.00,USD por producto,supuesto: cifras sin enlace del fabricante ni fecha de consulta,sí,No interviene en ningún cálculo. Seguirá como supuesto hasta añadir la página del fabricante y la fecha de consulta

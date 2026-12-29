@@ -1,0 +1,7 @@
+Test copy, byte for byte, of three files of https://github.com/develop212/agent-floor
+at commit c5422bbea7d6d7c814dd8ef60737ccaebef8e6e8 (MIT, see LICENSE). Git blob ids:
+  server/index.mjs    367f6c9fc7d07b3113a9baa044da36cbb644d1f8
+  shared/protocol.js  38f36b1e5153b8f85601cc4750c217c04f083a96
+  LICENSE             b4aa9a993147df766e0874b76c238be4009c0401
+The web interface (index.html, src/, dist/) is NOT included: tests cover the server, not the 3D view.
+package.json is ours; it only repeats upstream's "type": "module".

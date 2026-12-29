@@ -1,0 +1,652 @@
+{
+ "idea": "Quiero crear un videojuego de exploración espacial.",
+ "evidence": [
+  {
+   "url": "https://gameworldobserver.com/2023/06/16/everspace-2-interview-rockfish-early-access-sales-game-pass",
+   "title": "Rockfish on Everspace 2's marketing and launch | Game World Observer",
+   "excerpt": "Space games are a small, but growing niche that has quite a bit of variety within it. We’ve seen many longtime space game fans looking to find their next Wing Commander or Freelancer, and plenty of people new to the genre."
+  },
+  {
+   "url": "https://www.gamedeveloper.com/design/live-die-repeat-how-i-outer-wilds-i-piques-curiosity-in-an-ambivalent-solar-system",
+   "title": "Live, die, repeat: How Outer Wilds piques curiosity in an ambivalent solar system",
+   "excerpt": "While the solar system is open-ended and players can visit whichever planets they choose, this isn't a space opera – Outer Wilds has a compact, concentrated solar system that favors depth over sprawl."
+  },
+  {
+   "url": "https://www.pcgamer.com/what-no-mans-sky-could-learn-about-exploration-from-kerbal-space-program/",
+   "title": "What No Man's Sky could learn about exploration from Kerbal Space Program | PC Gamer",
+   "excerpt": "There's no skill to navigating space or charting a course, no appreciable increase in the difficulty of harvesting the same minerals to fuel my ship. And as a result, there hasn't been that moment of triumph, of feeling like I've conquered the inhuman hostility of space."
+  },
+  {
+   "url": "https://www.gamedeveloper.com/design/what-game-developers-are-saying-about-i-no-man-s-sky-i-",
+   "title": "What game developers are saying about No Man's Sky",
+   "excerpt": "My takeaway is that procedural generation may be powerful for world building, but you should be incredibly careful when it impacts gameplay."
+  },
+  {
+   "url": "https://www.gamedeveloper.com/design/how-supporting-core-loops-and-early-prototyping-are-key-to-your-game-s-success",
+   "title": "How supporting core loops and early prototyping are key to your game's success",
+   "excerpt": "Primarily, the core loop has to be prototyped. If nothing else, fleshing out your core loop gets your team on the same page in terms of goals and vision."
+  },
+  {
+   "url": "https://projecthorseshoe.com/reports/ph08/ph08r4.htm",
+   "title": "Project Horseshoe 2008 report, section 4: prototyping",
+   "excerpt": "First, know what question your prototype will be trying to answer. In order for your prototype to be as efficient as possible, the designer should have a clear, testable goal before creating the prototype."
+  }
+ ],
+ "proposal": {
+  "deliverables": [
+   {
+    "acceptance": [
+     "Un programador puede construirlo sin preguntar",
+     "Distingue lo incluido de lo aplazado"
+    ],
+    "depends_on": [
+     "core-loop",
+     "mystery",
+     "flight-model"
+    ],
+    "employee": "worlds-systems-designer",
+    "id": "design-doc",
+    "objective": "Escribir el documento de diseño del prototipo: visión, bucle, controles, recursos, lugares, victoria, derrota y alcance.",
+    "path": "design-document.md",
+    "type": "doc/markdown"
+   },
+   {
+    "acceptance": [
+     "Siete figuras distinguibles",
+     "Cada figura lleva su nombre"
+    ],
+    "depends_on": [
+     "mystery",
+     "art-direction"
+    ],
+    "employee": "worlds-visual-artist",
+    "id": "art-sheet",
+    "objective": "Dibujar una lámina con la nave y los seis lugares, con sus nombres y paleta.",
+    "path": "art-sheet.svg",
+    "type": "image/svg"
+   },
+   {
+    "acceptance": [
+     "Sin combustible no hay empuje",
+     "Aterrizar rápido es un choque"
+    ],
+    "depends_on": [
+     "flight-model"
+    ],
+    "employee": "gameplay-programmer",
+    "id": "flight",
+    "objective": "Programar el paso de simulación: gravedad de los cuerpos, empuje con consumo de combustible y resultado del aterrizaje.",
+    "path": "flight.mjs",
+    "type": "code/js-module"
+   },
+   {
+    "acceptance": [
+     "Cubre el límite exacto de velocidad de aterrizaje"
+    ],
+    "depends_on": [
+     "flight"
+    ],
+    "employee": "software-qa-lead",
+    "id": "flight-tests",
+    "objective": "Probar gravedad, empuje, combustible agotado y aterrizaje seguro o fallido.",
+    "path": "flight.test.mjs",
+    "type": "code/js-tests"
+   },
+   {
+    "acceptance": [
+     "Se juega con teclado y con botones táctiles",
+     "Muestra combustible, velocidad y pistas",
+     "Se puede ganar, perder y reiniciar"
+    ],
+    "depends_on": [
+     "core-loop",
+     "mystery",
+     "art-direction",
+     "flight"
+    ],
+    "employee": "gameplay-programmer",
+    "id": "game",
+    "objective": "Construir el prototipo jugable: volar entre los seis lugares, aterrizar, leer pistas, resolver el misterio y reiniciar.",
+    "path": "space-explorer.html",
+    "type": "web/html-app"
+   },
+   {
+    "acceptance": [
+     "Cada hipótesis tiene tarea, señal y umbral"
+    ],
+    "depends_on": [
+     "playtest-questions"
+    ],
+    "employee": "gameplay-playtest-researcher",
+    "id": "playtest-plan",
+    "objective": "Escribir el guion de una sesión de prueba de 20 minutos con observación, preguntas y criterios de decisión.",
+    "path": "playtest-plan.md",
+    "type": "doc/markdown"
+   },
+   {
+    "acceptance": [
+     "No promete nada que el prototipo no tenga"
+    ],
+    "depends_on": [
+     "positioning",
+     "core-loop"
+    ],
+    "employee": "worlds-narrative-designer",
+    "id": "store-page",
+    "objective": "Escribir el texto de la página del juego: promesa, descripción corta, características y qué falta por hacer.",
+    "path": "store-page.md",
+    "type": "doc/markdown"
+   }
+  ],
+  "departments": [
+   {
+    "acceptance": [
+     "Cada lugar del mapa ofrece una pista que cambia la siguiente decisión"
+    ],
+    "competencies": [
+     "bucle de juego y economía de recursos",
+     "narrativa ambiental",
+     "dirección de arte espacial"
+    ],
+    "deliverables": [
+     "Documento de diseño",
+     "Lámina de arte",
+     "Texto de la página del juego"
+    ],
+    "dependencies": [
+     "startup"
+    ],
+    "id": "worlds",
+    "inputs": [
+     "Necesidades de los jugadores",
+     "Fuentes de investigación"
+    ],
+    "name": "Diseño de Mundos",
+    "responsibilities": [
+     "Definir qué hace el jugador cada minuto y por qué sigue explorando"
+    ]
+   },
+   {
+    "acceptance": [
+     "Se puede ganar y perder una partida completa sin ayuda"
+    ],
+    "competencies": [
+     "simulación de vuelo orbital",
+     "programación de juegos en navegador",
+     "pruebas de juego"
+    ],
+    "deliverables": [
+     "Modelo de vuelo probado",
+     "Prototipo jugable",
+     "Plan de pruebas"
+    ],
+    "dependencies": [
+     "worlds",
+     "software"
+    ],
+    "id": "gameplay",
+    "inputs": [
+     "Bucle de juego",
+     "Lugares y pistas"
+    ],
+    "name": "Jugabilidad y Pruebas con Jugadores",
+    "responsibilities": [
+     "Convertir el diseño en un prototipo jugable y aprender de quien lo juega"
+    ]
+   }
+  ],
+  "disciplines": [
+   "diseño de sistemas de juego",
+   "narrativa ambiental",
+   "dirección de arte",
+   "programación de jugabilidad",
+   "investigación con jugadores"
+  ],
+  "employees": [
+   {
+    "competencies": [
+     "diseño del bucle central y balance de recursos"
+    ],
+    "department": "worlds",
+    "id": "worlds-systems-designer",
+    "practice": "Cada sistema nuevo debe mejorar el bucle central; si no cambia una decisión del jugador, se elimina.",
+    "quality": [],
+    "responsibilities": [
+     "Definir el bucle central, el combustible y el riesgo"
+    ],
+    "role": "systems-designer",
+    "skills": [],
+    "title": "Diseñador de Sistemas de Juego"
+   },
+   {
+    "competencies": [
+     "narrativa ambiental y grafos de pistas"
+    ],
+    "department": "worlds",
+    "id": "worlds-narrative-designer",
+    "practice": "Nunca bloquees el final con una sola pista: da al menos dos caminos y premia con conocimiento, no con objetos.",
+    "quality": [],
+    "responsibilities": [
+     "Crear los lugares, las pistas y el misterio que los une"
+    ],
+    "role": "narrative-designer",
+    "skills": [],
+    "title": "Diseñador Narrativo Ambiental"
+   },
+   {
+    "competencies": [
+     "dirección de arte y legibilidad visual en juegos"
+    ],
+    "department": "worlds",
+    "id": "worlds-visual-artist",
+    "practice": "Cada planeta se reconoce por su silueta y color en menos de un segundo, también con daltonismo.",
+    "quality": [],
+    "responsibilities": [
+     "Definir siluetas, paleta y legibilidad de nave y planetas"
+    ],
+    "role": "visual-artist",
+    "skills": [],
+    "title": "Director de Arte Espacial"
+   },
+   {
+    "competencies": [
+     "física de vuelo y bucle de juego en tiempo real"
+    ],
+    "department": "gameplay",
+    "id": "gameplay-programmer",
+    "practice": "Separa simulación y dibujo; paso de tiempo fijo y funciones puras que se puedan probar sin pantalla.",
+    "quality": [],
+    "responsibilities": [
+     "Construir el modelo de vuelo y el prototipo jugable"
+    ],
+    "role": "programmer",
+    "skills": [],
+    "title": "Programador de Jugabilidad"
+   },
+   {
+    "competencies": [
+     "métodos de prueba de juego con jugadores"
+    ],
+    "department": "gameplay",
+    "id": "gameplay-playtest-researcher",
+    "practice": "Observa lo que el jugador hace antes de preguntar lo que opina, y prueba una sola hipótesis por sesión.",
+    "quality": [],
+    "responsibilities": [
+     "Diseñar pruebas que decidan si la exploración engancha"
+    ],
+    "role": "playtest-researcher",
+    "skills": [],
+    "title": "Investigador de Pruebas de Juego"
+   }
+  ],
+  "product": "Prototipo jugable en navegador de un juego de exploración espacial: un sistema solar pequeño hecho a mano, vuelo con inercia y gravedad, combustible limitado y pistas que desvelan un misterio",
+  "professional_review": false,
+  "reuse": [
+   "startup-market-analyst",
+   "software-qa-lead",
+   "marketing-strategist"
+  ],
+  "tasks": [
+   {
+    "acceptance": [
+     "Cada punto cita una fuente concreta."
+    ],
+    "depends_on": [],
+    "employee": "startup-market-analyst",
+    "id": "players",
+    "objective": "Extraer qué buscan los jugadores de exploración espacial y qué les aburre en los juegos actuales.",
+    "sources": "all"
+   },
+   {
+    "acceptance": [
+     "Nombra acciones, recurso limitado, victoria y derrota."
+    ],
+    "depends_on": [
+     "players"
+    ],
+    "employee": "worlds-systems-designer",
+    "id": "core-loop",
+    "objective": "Decidir el bucle central de una partida de 10 minutos: volar, aterrizar, aprender y gastar combustible, con condición de victoria y derrota.",
+    "sources": 4
+   },
+   {
+    "acceptance": [
+     "Cada lugar tiene una pista y dos lugares llevan al final."
+    ],
+    "depends_on": [
+     "core-loop"
+    ],
+    "employee": "worlds-narrative-designer",
+    "id": "mystery",
+    "objective": "Definir seis lugares de un sistema solar, qué pista da cada uno y qué misterio resuelven juntos.",
+    "sources": 2
+   },
+   {
+    "acceptance": [
+     "Cada lugar tiene color y silueta propios."
+    ],
+    "depends_on": [
+     "mystery"
+    ],
+    "employee": "worlds-visual-artist",
+    "id": "art-direction",
+    "objective": "Definir paleta, siluetas y reglas de legibilidad de la nave y los seis lugares.",
+    "sources": 2
+   },
+   {
+    "acceptance": [
+     "Indica unidades y límites numéricos."
+    ],
+    "depends_on": [
+     "core-loop"
+    ],
+    "employee": "gameplay-programmer",
+    "id": "flight-model",
+    "objective": "Decidir el modelo de vuelo 2D: inercia, gravedad, consumo de combustible, aterrizaje seguro y paso de tiempo.",
+    "sources": 3
+   },
+   {
+    "acceptance": [
+     "Cada hipótesis tiene una señal observable."
+    ],
+    "depends_on": [
+     "core-loop",
+     "players"
+    ],
+    "employee": "gameplay-playtest-researcher",
+    "id": "playtest-questions",
+    "objective": "Definir las hipótesis sobre diversión y claridad que el prototipo debe confirmar o descartar.",
+    "sources": "all"
+   },
+   {
+    "acceptance": [
+     "Una promesa y un tipo de jugador concretos."
+    ],
+    "depends_on": [
+     "players",
+     "core-loop"
+    ],
+    "employee": "marketing-strategist",
+    "id": "positioning",
+    "objective": "Decidir a qué jugadores se dirige el juego y qué promesa lo diferencia de los existentes.",
+    "sources": "all"
+   }
+  ],
+  "tool_gaps": [
+   {
+    "limitation": "Aquí solo se produce un prototipo 2D en una página HTML.",
+    "needed_for": "juego comercial en 3D",
+    "tool": "motor de juego (Godot, Unity o Unreal)"
+   },
+   {
+    "limitation": "No hay formato de audio; el prototipo será mudo o usará sonido sintetizado sin comprobar.",
+    "needed_for": "música y efectos",
+    "tool": "herramienta de audio"
+   },
+   {
+    "limitation": "El arte es vectorial SVG, no modelos ni animaciones finales.",
+    "needed_for": "arte final",
+    "tool": "editor 3D o de sprites"
+   },
+   {
+    "limitation": "Nadie juega el prototipo aquí; el plan de pruebas lo ejecuta el fundador.",
+    "needed_for": "comprobar la diversión",
+    "tool": "jugadores reales"
+   }
+  ]
+ },
+ "skills": [
+  {
+   "skill": "game-loop-balance",
+   "employee": [
+    "worlds-systems-designer"
+   ],
+   "content": "---\nname: game-loop-balance\ndescription: Diseñar y balancear el bucle central de un juego pequeño con un recurso limitado.\n---\n# Bucle central y balance\n\n1. Escribe el bucle como tres o cuatro verbos que el jugador repite cada minuto. Si un sistema no cambia una decisión dentro del bucle, quítalo.\n2. Elige un único recurso escaso y anota capacidad, gasto por acción y forma de recuperarlo, siempre con unidades.\n3. Calcula el presupuesto del recorrido más corto que gana y del recorrido normal. El corto debe usar cerca del 60 % del recurso; el normal, cerca del 85 %.\n4. Define victoria, derrota y punto de no retorno. El jugador debe ver venir la derrota al menos quince segundos antes.\n5. Da un valor inicial a cada parámetro y di en qué sentido moverlo si una prueba sale mal.\n\nSeñales de aviso: una acción siempre óptima, un recurso que nunca se agota, dos sistemas que compiten por la atención.\n"
+  },
+  {
+   "skill": "environmental-clue-graph",
+   "employee": [
+    "worlds-narrative-designer"
+   ],
+   "content": "---\nname: environmental-clue-graph\ndescription: Contar un misterio con lugares y pistas que el jugador une por su cuenta.\n---\n# Grafo de pistas\n\n1. Empieza por la respuesta final y pregunta qué tres hechos hay que saber para llegar a ella.\n2. Reparte cada hecho en un lugar distinto. Cada lugar responde una pregunta y abre otra.\n3. Dibuja el grafo de lugares y pistas. El final necesita al menos dos caminos; ningún lugar puede ser un callejón sin información.\n4. La recompensa es saber algo que cambia adónde ir después, no un objeto que abre una puerta.\n5. Escribe cada pista en menos de 25 palabras, con un detalle visible del lugar. No digas al jugador lo que debe sentir.\n\nComprobación: tapa un lugar cualquiera y verifica que el misterio todavía se puede resolver.\n"
+  },
+  {
+   "skill": "readable-space-art",
+   "employee": [
+    "worlds-visual-artist"
+   ],
+   "content": "---\nname: readable-space-art\ndescription: Dirigir el arte de un juego espacial 2D para que cada objeto se reconozca al instante.\n---\n# Arte legible en el espacio\n\n1. Decide la silueta antes que el color: en negro y a 24 píxeles, cada planeta y la nave deben distinguirse.\n2. Da a cada lugar un color dominante y una marca de forma (anillo, cráter, casquete, grieta), para que el color nunca sea la única pista.\n3. Reserva el color más luminoso para lo que el jugador controla o debe leer. El fondo queda oscuro y con poco contraste.\n4. Limita la paleta a ocho colores y anota el código hexadecimal y el uso de cada uno.\n5. Comprueba contraste de texto de 4,5 a 1 y revisa la lámina en escala de grises.\n\nEntrega siempre una lámina con todos los elementos a la misma escala y con su nombre.\n"
+  },
+  {
+   "skill": "fixed-step-flight",
+   "employee": [
+    "gameplay-programmer"
+   ],
+   "content": "---\nname: fixed-step-flight\ndescription: Construir un vuelo 2D con inercia y gravedad que sea estable, divertido y comprobable.\n---\n# Vuelo con paso fijo\n\n1. Separa simulación y dibujo. La simulación es una función pura: estado, controles y tiempo entran, estado nuevo sale.\n2. Usa paso fijo de 1/60 s con acumulador y limita el atraso a cinco pasos para que una pestaña dormida no rompa la partida.\n3. Integra primero la velocidad y luego la posición (Euler semiimplícito): las órbitas no ganan energía.\n4. Suaviza la gravedad con un radio mínimo; nunca dividas por una distancia que pueda ser cero.\n5. El aterrizaje depende de la velocidad relativa y se decide en un solo lugar, con el límite incluido como seguro.\n6. Limita el combustible a cero antes de aplicar el empuje, no después.\n\nPrueba siempre: sin gravedad la velocidad se conserva; sin combustible no hay empuje; velocidad justo en el límite.\n"
+  },
+  {
+   "skill": "small-playtest",
+   "employee": [
+    "gameplay-playtest-researcher"
+   ],
+   "content": "---\nname: small-playtest\ndescription: Preparar pruebas de juego cortas con pocos jugadores que terminen en una decisión.\n---\n# Prueba de juego pequeña\n\n1. Escribe una hipótesis por sesión con señal observable y umbral decidido antes de jugar.\n2. Da una tarea, no una explicación. Si el jugador pregunta, devuelve la pregunta y anota el minuto.\n3. Registra lo que hace: dónde se para, qué intenta dos veces, cuándo sonríe o abandona. Las opiniones van al final.\n4. Con tres a cinco jugadores se buscan obstáculos, no porcentajes. No generalices el gusto de cinco personas.\n5. Cierra cada sesión con una decisión: mantener, cambiar o quitar. Prueba el cambio con jugadores nuevos.\n\nPide permiso antes de grabar y no guardes nombres: usa J1, J2, J3.\n"
+  }
+ ],
+ "drafts": {
+  "art-direction": {
+   "items": [
+    {
+     "claim": "Fondo azul casi negro #0b1026 y nave blanca #f4f7ff: el color más luminoso queda para lo que el jugador controla.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Puerto verde #5ec98f con cúpula; Brasa naranja #f0803c con grietas; Bruma violeta #a78bdb con bandas.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Anillo ocre #d9b65d con aro; Hielo celeste #8fd3ee con casquete; Faro rosa #ff6f91 con haz de luz.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Pocos lugares muy distintos entre sí apoyan un sistema compacto donde el jugador se orienta de memoria.",
+     "evidence_ids": [
+      "e2"
+     ]
+    }
+   ]
+  },
+  "core-loop": {
+   "items": [
+    {
+     "claim": "Bucle de cada minuto: elegir destino, volar con inercia, aterrizar sin chocar y leer una pista que cambia el siguiente destino.",
+     "evidence_ids": [
+      "idea",
+      "e2"
+     ]
+    },
+    {
+     "claim": "El único recurso es combustible: 100 unidades por partida, 6 por segundo de empuje; planear por inercia es gratis.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Se gana al aterrizar en el Faro conociendo al menos dos coordenadas; se pierde al chocar o quedar a la deriva sin combustible.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Trazar la ruta debe costar atención: la gravedad desvía la nave y aterrizar rápido la destruye, para que llegar sea un logro.",
+     "evidence_ids": [
+      "e3"
+     ]
+    },
+    {
+     "claim": "Nada de botín ni mejoras: la recompensa es saber adónde ir, en un mapa hecho a mano.",
+     "evidence_ids": [
+      "e2",
+      "e4"
+     ]
+    }
+   ]
+  },
+  "flight-model": {
+   "items": [
+    {
+     "claim": "Unidades: píxeles y segundos. Paso fijo de 1/60 s; primero se actualiza la velocidad y después la posición.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Empuje 60 px/s2 mientras haya combustible; gasto 6 unidades por segundo y nunca por debajo de cero.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Gravedad mu/r2 de cada cuerpo, con distancia mínima igual a su radio para evitar valores infinitos.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Aterrizaje seguro con velocidad de contacto de 40 px/s o menos; por encima es choque, para que llegar exija pilotar.",
+     "evidence_ids": [
+      "e3"
+     ]
+    }
+   ]
+  },
+  "mystery": {
+   "items": [
+    {
+     "claim": "Seis lugares: Puerto (inicio), Brasa, Bruma, Anillo, Hielo y Faro; el Faro emite una señal que nadie responde desde hace un siglo.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Brasa: hornos apagados a la vez. Bruma: un diario que nombra el Anillo. Anillo: antenas que apuntan al Hielo.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Hielo guarda media coordenada del Faro; Brasa guarda la otra media y Anillo una copia de cualquiera: hay dos caminos al final.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "El sistema es compacto y cada lugar responde una pregunta y abre otra, en vez de añadir planetas vacíos.",
+     "evidence_ids": [
+      "e2"
+     ]
+    }
+   ]
+  },
+  "players": {
+   "items": [
+    {
+     "claim": "Los juegos espaciales son un nicho pequeño pero en crecimiento, con veteranos que buscan el próximo Wing Commander o Freelancer y mucha gente nueva.",
+     "evidence_ids": [
+      "e1"
+     ]
+    },
+    {
+     "claim": "Los jugadores echan en falta habilidad al navegar: sin trazar una ruta ni dificultad creciente no hay momento de triunfo.",
+     "evidence_ids": [
+      "e3"
+     ]
+    },
+    {
+     "claim": "Un sistema solar compacto que favorece la profundidad frente a la extensión ya ha demostrado ser una alternativa a los universos enormes.",
+     "evidence_ids": [
+      "e2"
+     ]
+    },
+    {
+     "claim": "La generación procedural ayuda a construir mundos, pero es arriesgada cuando afecta a la jugabilidad; conviene hacer a mano lo que decide la partida.",
+     "evidence_ids": [
+      "e4"
+     ]
+    },
+    {
+     "claim": "Suposición por validar: una partida corta de 10 minutos en navegador atrae a jugadores nuevos que no instalarían un simulador.",
+     "evidence_ids": [
+      "idea"
+     ]
+    }
+   ]
+  },
+  "playtest-questions": {
+   "items": [
+    {
+     "claim": "Hipótesis 1, el bucle engancha: al menos 3 de 5 jugadores reinician sin que nadie se lo pida.",
+     "evidence_ids": [
+      "e5"
+     ]
+    },
+    {
+     "claim": "Hipótesis 2, el vuelo se entiende: el primer aterrizaje seguro llega antes de 3 minutos sin explicación.",
+     "evidence_ids": [
+      "e6"
+     ]
+    },
+    {
+     "claim": "Hipótesis 3, las pistas guían: tras leer dos pistas, el jugador dice en voz alta adónde va y por qué.",
+     "evidence_ids": [
+      "e2"
+     ]
+    },
+    {
+     "claim": "Hipótesis 4, el riesgo se nota: el jugador deja de empujar y planea para ahorrar combustible.",
+     "evidence_ids": [
+      "e3"
+     ]
+    }
+   ]
+  },
+  "positioning": {
+   "items": [
+    {
+     "claim": "Público inicial: jugadores de PC a quienes gusta explorar por curiosidad y que no tienen horas para un universo enorme.",
+     "evidence_ids": [
+      "e1",
+      "e2"
+     ]
+    },
+    {
+     "claim": "Promesa: un sistema solar pequeño donde llegar cuesta y cada aterrizaje te dice algo que no sabías.",
+     "evidence_ids": [
+      "e2",
+      "e3"
+     ]
+    },
+    {
+     "claim": "No competir en tamaño ni en combate: decir desde el principio que son seis lugares hechos a mano.",
+     "evidence_ids": [
+      "e4"
+     ]
+    }
+   ]
+  }
+ },
+ "files": {
+  "art-sheet": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 560\" role=\"img\" aria-labelledby=\"t d\">\n  <title id=\"t\">Lámina de arte de El Faro</title>\n  <desc id=\"d\">La nave y los seis lugares a la misma escala, con su nombre y color.</desc>\n  <defs>\n    <clipPath id=\"disc\"><circle r=\"60\"/></clipPath>\n    <g id=\"star\"><circle r=\"1.6\" fill=\"#4a5688\"/></g>\n  </defs>\n  <rect width=\"960\" height=\"560\" fill=\"#0b1026\"/>\n  <use href=\"#star\" x=\"60\" y=\"70\"/><use href=\"#star\" x=\"235\" y=\"40\"/><use href=\"#star\" x=\"470\" y=\"86\"/><use href=\"#star\" x=\"700\" y=\"42\"/>\n  <use href=\"#star\" x=\"905\" y=\"120\"/><use href=\"#star\" x=\"355\" y=\"270\"/><use href=\"#star\" x=\"610\" y=\"290\"/><use href=\"#star\" x=\"40\" y=\"330\"/>\n  <g font-family=\"system-ui, sans-serif\" font-size=\"18\" fill=\"#f4f7ff\" text-anchor=\"middle\">\n    <text x=\"480\" y=\"36\" font-size=\"22\">El Faro: siluetas y paleta</text>\n    <g transform=\"translate(130 160)\">\n      <path d=\"M-30 -52 A30 30 0 0 1 30 -52\" fill=\"none\" stroke=\"#5ec98f\" stroke-width=\"7\"/>\n      <circle r=\"60\" fill=\"#5ec98f\"/><rect x=\"-9\" y=\"-38\" width=\"18\" height=\"26\" fill=\"#0b1026\"/>\n      <text y=\"92\">Puerto</text><text y=\"114\" font-size=\"14\">cúpula #5ec98f</text>\n    </g>\n    <g transform=\"translate(360 160)\">\n      <circle r=\"60\" fill=\"#f0803c\"/>\n      <path d=\"M-46 -20 L-8 6 L-22 48 M-8 6 L44 -6 L52 18 M-8 6 L4 -50\" fill=\"none\" stroke=\"#0b1026\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\n      <text y=\"92\">Brasa</text><text y=\"114\" font-size=\"14\">grietas #f0803c</text>\n    </g>\n    <g transform=\"translate(590 160)\">\n      <circle r=\"60\" fill=\"#a78bdb\"/>\n      <g clip-path=\"url(#disc)\" stroke=\"#0b1026\" stroke-width=\"7\"><path d=\"M-60 -28 H60 M-60 0 H60 M-60 28 H60\"/></g>\n      <text y=\"92\">Bruma</text><text y=\"114\" font-size=\"14\">bandas #a78bdb</text>\n    </g>\n    <g transform=\"translate(820 160)\">\n      <circle r=\"60\" fill=\"#d9b65d\"/>\n      <ellipse rx=\"104\" ry=\"28\" fill=\"none\" stroke=\"#0b1026\" stroke-width=\"14\" transform=\"rotate(-16)\"/>\n      <ellipse rx=\"104\" ry=\"28\" fill=\"none\" stroke=\"#d9b65d\" stroke-width=\"6\" transform=\"rotate(-16)\"/>\n      <text y=\"92\">Anillo</text><text y=\"114\" font-size=\"14\">aro #d9b65d</text>\n    </g>\n    <g transform=\"translate(200 400)\">\n      <circle r=\"60\" fill=\"#8fd3ee\"/>\n      <path clip-path=\"url(#disc)\" d=\"M-60 -60 H60 V-24 L36 -34 L14 -18 L-12 -32 L-38 -20 L-60 -30 Z\" fill=\"#f4f7ff\"/>\n      <text y=\"92\">Hielo</text><text y=\"114\" font-size=\"14\">casquete #8fd3ee</text>\n    </g>\n    <g transform=\"translate(480 400)\">\n      <path d=\"M0 0 L-130 -40 L-130 40 Z\" fill=\"#ff6f91\" opacity=\"0.35\"/>\n      <circle r=\"60\" fill=\"#ff6f91\"/><rect x=\"-8\" y=\"-86\" width=\"16\" height=\"34\" fill=\"#ff6f91\"/>\n      <text y=\"92\">Faro</text><text y=\"114\" font-size=\"14\">haz y torre #ff6f91</text>\n    </g>\n    <g transform=\"translate(760 400)\">\n      <path d=\"M0 -52 L30 40 L0 24 L-30 40 Z\" fill=\"#f4f7ff\"/>\n      <path d=\"M-10 32 L0 62 L10 32 L0 26 Z\" fill=\"#ffb08a\"/>\n      <text y=\"92\">Nave</text><text y=\"114\" font-size=\"14\">#f4f7ff, el tono más claro</text>\n    </g>\n  </g>\n</svg>\n",
+  "design-doc": "# El Faro: documento de diseño del prototipo\n\n## Visión\n\nUn sistema solar pequeño, hecho a mano, donde llegar cuesta y cada aterrizaje enseña algo que cambia el siguiente destino. El juego completo cabe en una partida de unos diez minutos en el navegador.\n\n## Bucle de cada minuto\n\n1. Elegir destino con las pistas que ya se tienen.\n2. Volar con inercia: empujar gasta combustible, planear no.\n3. Aterrizar a 40 px/s o menos.\n4. Leer una pista y volver a elegir.\n\n## Controles\n\n| Acción | Teclado | Pantalla táctil |\n| --- | --- | --- |\n| Girar | Flechas izquierda y derecha | Botones de giro |\n| Empujar | Flecha arriba | Botón Empujar |\n| Reiniciar | R | Botón Reiniciar |\n\n## Recursos y vuelo\n\n- Combustible: 100 unidades por partida, sin recarga. Empujar gasta 6 por segundo.\n- Empuje: 60 px/s2. Paso fijo de 1/60 s; primero cambia la velocidad y luego la posición.\n- Gravedad de cada cuerpo: mu dividido por la distancia al cuadrado, con distancia mínima igual al radio.\n- Contacto a 40 px/s o menos es aterrizaje; por encima es choque.\n\n## Lugares y pistas\n\n| Lugar | Qué se aprende | Da coordenada |\n| --- | --- | --- |\n| Puerto | Inicio: la señal del Faro lleva un siglo sin respuesta | No |\n| Brasa | Los hornos se apagaron a la vez | Sí |\n| Bruma | Un diario nombra las antenas del Anillo | No |\n| Anillo | Las antenas apuntan a Hielo | Sí |\n| Hielo | Un mapa bajo el casquete | Sí |\n| Faro | El final, solo con dos coordenadas | No |\n\nCon dos de tres coordenadas basta, así que ningún lugar bloquea el final.\n\n## Victoria y derrota\n\n- Victoria: aterrizar en el Faro con dos coordenadas o más.\n- Derrota: chocar, salir del sistema, quedarse en tierra sin combustible o pasar 15 segundos a la deriva con el depósito vacío.\n\n## Alcance\n\nIncluido: seis lugares, un final, teclado y botones táctiles, cuaderno de pistas y reinicio.\n\nAplazado: sonido, guardado, recarga de combustible, varios sistemas, arte final y versión en un motor de juego.\n\n## Suposiciones por validar\n\n- Diez minutos bastan para que aparezca la curiosidad.\n- 100 unidades de combustible permiten ganar sin que el camino corto sea trivial. Ajustar primero el gasto por segundo.\n",
+  "flight": "// Modelo de vuelo 2D. Unidades: pixeles, segundos y unidades de combustible. Funciones puras, sin pantalla.\nexport const STEP = 1 / 60;\nexport const THRUST = 60; // px/s2\nexport const BURN = 6; // combustible por segundo de empuje\nexport const SAFE_SPEED = 40; // px/s, limite incluido\nexport const SHIP_RADIUS = 8;\n\n/** Aceleracion total de los cuerpos {x, y, r, mu}. Dentro del radio la distancia se limita a r. */\nexport function gravity(ship, bodies) {\n  let ax = 0;\n  let ay = 0;\n  for (const body of bodies) {\n    const dx = body.x - ship.x;\n    const dy = body.y - ship.y;\n    const real = Math.hypot(dx, dy);\n    if (real === 0) continue;\n    const d = Math.max(real, body.r);\n    const pull = body.mu / (d * d);\n    ax += (pull * dx) / real;\n    ay += (pull * dy) / real;\n  }\n  return { ax, ay };\n}\n\n/** Un paso fijo. input: {thrust: boolean, angle: radianes}. Devuelve un estado nuevo. */\nexport function step(ship, bodies, input, dt = STEP) {\n  if (!(dt > 0)) throw new RangeError('dt debe ser mayor que cero');\n  const wanted = input.thrust ? BURN * dt : 0;\n  const burned = Math.min(Math.max(ship.fuel, 0), wanted);\n  const power = wanted > 0 ? (THRUST * burned) / wanted : 0;\n  const g = gravity(ship, bodies);\n  const vx = ship.vx + (g.ax + power * Math.cos(input.angle)) * dt;\n  const vy = ship.vy + (g.ay + power * Math.sin(input.angle)) * dt;\n  return { ...ship, vx, vy, x: ship.x + vx * dt, y: ship.y + vy * dt, fuel: ship.fuel - burned };\n}\n\n/** Primer cuerpo que toca la nave, o null. Aterriza si la velocidad no supera SAFE_SPEED. */\nexport function contact(ship, bodies) {\n  for (const body of bodies) {\n    if (Math.hypot(body.x - ship.x, body.y - ship.y) <= body.r + SHIP_RADIUS) {\n      const speed = Math.hypot(ship.vx, ship.vy);\n      return { id: body.id, speed, safe: speed <= SAFE_SPEED };\n    }\n  }\n  return null;\n}\n",
+  "flight-tests": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { BURN, SAFE_SPEED, SHIP_RADIUS, STEP, THRUST, contact, gravity, step } from './flight.mjs';\n\nconst ship = (extra = {}) => ({ x: 0, y: 0, vx: 0, vy: 0, fuel: 100, ...extra });\nconst planet = { id: 'brasa', x: 100, y: 0, r: 30, mu: 18000 };\nconst idle = { thrust: false, angle: 0 };\nconst near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} no es ${b}`);\n\ntest('sin cuerpos ni empuje la velocidad se conserva', () => {\n  const next = step(ship({ vx: 30, vy: -10 }), [], idle);\n  assert.equal(next.vx, 30);\n  assert.equal(next.vy, -10);\n  near(next.x, 30 * STEP);\n});\n\ntest('la gravedad apunta al cuerpo y cae con el cuadrado de la distancia', () => {\n  const close = gravity(ship(), [planet]);\n  const far = gravity(ship({ x: -100 }), [planet]);\n  near(close.ax, 1.8);\n  near(close.ax / far.ax, 4);\n  near(close.ay, 0);\n});\n\ntest('la gravedad es finita en el centro y dentro del radio', () => {\n  assert.deepEqual(gravity(ship({ x: 100 }), [planet]), { ax: 0, ay: 0 });\n  near(gravity(ship({ x: 99 }), [planet]).ax, 20);\n});\n\ntest('el empuje acelera en su angulo y gasta combustible', () => {\n  const next = step(ship(), [], { thrust: true, angle: Math.PI / 2 });\n  near(next.vy, THRUST * STEP);\n  near(next.vx, 0);\n  near(next.fuel, 100 - BURN * STEP);\n});\n\ntest('sin combustible no hay empuje y el deposito nunca es negativo', () => {\n  const empty = step(ship({ fuel: 0 }), [], { thrust: true, angle: 0 });\n  assert.equal(empty.vx, 0);\n  assert.equal(empty.fuel, 0);\n  const last = step(ship({ fuel: (BURN * STEP) / 2 }), [], { thrust: true, angle: 0 });\n  near(last.vx, (THRUST * STEP) / 2);\n  near(last.fuel, 0);\n});\n\ntest('aterrizar al limite exacto es seguro y por encima es choque', () => {\n  const touch = { x: planet.x - planet.r - SHIP_RADIUS };\n  assert.deepEqual(contact(ship({ ...touch, vx: SAFE_SPEED }), [planet]), { id: 'brasa', speed: SAFE_SPEED, safe: true });\n  assert.equal(contact(ship({ ...touch, vx: SAFE_SPEED + 0.01 }), [planet]).safe, false);\n  assert.equal(contact(ship({ x: touch.x - 0.5 }), [planet]), null);\n});\n\ntest('step no cambia el estado recibido y rechaza un paso nulo', () => {\n  const before = Object.freeze(ship({ vx: 5 }));\n  step(before, [planet], idle);\n  assert.equal(before.x, 0);\n  assert.throws(() => step(before, [], idle, 0), RangeError);\n});\n",
+  "game": "<!doctype html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>El Faro: prototipo de exploración espacial</title>\n<style>\n  :root { color-scheme: dark; }\n  * { box-sizing: border-box; }\n  body { margin: 0; background: #0b1026; color: #f4f7ff; font: 16px/1.45 system-ui, sans-serif; }\n  main { max-width: 1000px; margin: 0 auto; padding: 12px; }\n  h1 { font-size: 1.2rem; margin: 0 0 8px; }\n  canvas { width: 100%; height: auto; display: block; border: 1px solid #33406e; border-radius: 8px; background: #0b1026; touch-action: none; }\n  .hud { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 8px 0; }\n  .hud b { font-variant-numeric: tabular-nums; }\n  .warn { color: #ffb08a; }\n  #message { min-height: 3em; margin: 8px 0; }\n  .pad { display: flex; gap: 8px; }\n  button { flex: 1; min-height: 48px; font: inherit; color: inherit; background: #1b2550; border: 1px solid #5a6aa8; border-radius: 8px; user-select: none; touch-action: none; }\n  button:focus-visible { outline: 3px solid #ff6f91; }\n  ol { padding-left: 1.2em; }\n</style>\n</head>\n<body>\n<main>\n  <h1>El Faro</h1>\n  <canvas id=\"view\" width=\"1000\" height=\"600\" role=\"img\" aria-label=\"Mapa del sistema solar con seis lugares y tu nave\"></canvas>\n  <div class=\"hud\">\n    <span>Combustible <b id=\"fuel\">100</b></span>\n    <span>Velocidad <b id=\"speed\">0</b> (seguro hasta 40)</span>\n    <span>Coordenadas <b id=\"known\">0</b> de 2</span>\n  </div>\n  <p id=\"message\" aria-live=\"polite\"></p>\n  <div class=\"pad\">\n    <button type=\"button\" data-key=\"left\">Girar izquierda</button>\n    <button type=\"button\" data-key=\"thrust\">Empujar</button>\n    <button type=\"button\" data-key=\"right\">Girar derecha</button>\n    <button type=\"button\" id=\"restart\">Reiniciar</button>\n  </div>\n  <h2 id=\"notes-title\">Cuaderno de pistas</h2>\n  <ol id=\"notes\" aria-labelledby=\"notes-title\"></ol>\n  <p>Teclado: flechas izquierda y derecha para girar, flecha arriba para empujar, R para reiniciar.</p>\n</main>\n<script>\n'use strict';\n// --- Modelo de vuelo: copia de flight.mjs sin \"export\" (la página no puede importar archivos). ---\nconst STEP = 1 / 60, THRUST = 60, BURN = 6, SAFE_SPEED = 40, SHIP_RADIUS = 8;\nfunction gravity(ship, bodies) {\n  let ax = 0, ay = 0;\n  for (const body of bodies) {\n    const dx = body.x - ship.x, dy = body.y - ship.y, real = Math.hypot(dx, dy);\n    if (real === 0) continue;\n    const d = Math.max(real, body.r), pull = body.mu / (d * d);\n    ax += (pull * dx) / real;\n    ay += (pull * dy) / real;\n  }\n  return { ax, ay };\n}\nfunction step(ship, bodies, input, dt = STEP) {\n  const wanted = input.thrust ? BURN * dt : 0;\n  const burned = Math.min(Math.max(ship.fuel, 0), wanted);\n  const power = wanted > 0 ? (THRUST * burned) / wanted : 0;\n  const g = gravity(ship, bodies);\n  const vx = ship.vx + (g.ax + power * Math.cos(input.angle)) * dt;\n  const vy = ship.vy + (g.ay + power * Math.sin(input.angle)) * dt;\n  return { ...ship, vx, vy, x: ship.x + vx * dt, y: ship.y + vy * dt, fuel: ship.fuel - burned };\n}\nfunction contact(ship, bodies) {\n  for (const body of bodies) {\n    if (Math.hypot(body.x - ship.x, body.y - ship.y) <= body.r + SHIP_RADIUS) {\n      const speed = Math.hypot(ship.vx, ship.vy);\n      return { id: body.id, speed, safe: speed <= SAFE_SPEED };\n    }\n  }\n  return null;\n}\n\n// --- Mundo hecho a mano. mu = 16 px/s2 en la superficie, menos que el empuje. ---\nconst place = (id, name, x, y, r, color, mark, coordinate, clue) => ({ id, name, x, y, r, mu: 16 * r * r, color, mark, coordinate, clue });\nconst PLACES = [\n  place('puerto', 'Puerto', 130, 470, 34, '#5ec98f', 'dome', false, 'El Faro emite desde hace un siglo y nadie responde. Brasa y Bruma lo oyeron más cerca.'),\n  place('brasa', 'Brasa', 320, 280, 30, '#f0803c', 'cracks', true, 'Los hornos se apagaron el mismo minuto. En la puerta hay grabada media coordenada.'),\n  place('bruma', 'Bruma', 400, 520, 36, '#a78bdb', 'bands', false, 'Un diario entre la niebla: \"si la señal vuelve, las antenas del Anillo sabrán de dónde\".'),\n  place('anillo', 'Anillo', 620, 390, 30, '#d9b65d', 'ring', true, 'Las antenas siguen orientadas a Hielo. En su memoria queda una coordenada completa.'),\n  place('hielo', 'Hielo', 560, 120, 28, '#8fd3ee', 'cap', true, 'Bajo el casquete, un mapa: la otra media coordenada del Faro.'),\n  place('faro', 'Faro', 870, 180, 26, '#ff6f91', 'beam', false, '')\n];\nconst canvas = document.getElementById('view'), pen = canvas.getContext('2d');\nconst show = (id, text) => { document.getElementById(id).textContent = text; };\nconst keys = { left: false, right: false, thrust: false };\nconst stars = Array.from({ length: 90 }, (_, n) => [(n * 397) % 1000, (n * 211) % 600, n % 3 ? 1 : 2]);\nlet game;\n\nfunction restart() {\n  const home = PLACES[0];\n  game = { ship: { x: home.x, y: home.y - home.r - SHIP_RADIUS, vx: 0, vy: 0, fuel: 100 }, angle: -Math.PI / 2,\n    landed: 'puerto', visited: new Set(['puerto']), over: null, drift: 0 };\n  document.getElementById('notes').replaceChildren();\n  note(home);\n  say('Estás en Puerto. ' + home.clue + ' Reúne dos coordenadas y aterriza en el Faro.');\n}\nconst known = () => PLACES.filter((p) => p.coordinate && game.visited.has(p.id)).length;\nconst say = (text) => show('message', text);\nfunction note(p) {\n  const row = document.createElement('li');\n  row.textContent = p.name + ': ' + p.clue;\n  document.getElementById('notes').append(row);\n}\nfunction finish(result, text) {\n  game.over = result;\n  say(text + ' Pulsa Reiniciar o R para volver a empezar.');\n}\n\nfunction arrive(p) {\n  const { ship } = game;\n  const out = Math.atan2(ship.y - p.y, ship.x - p.x), d = p.r + SHIP_RADIUS;\n  game.landed = p.id;\n  game.angle = out;\n  game.ship = { ...ship, x: p.x + d * Math.cos(out), y: p.y + d * Math.sin(out), vx: 0, vy: 0 };\n  if (p.id === 'faro') {\n    if (known() >= 2) finish('win', 'La señal era una pregunta: \"¿queda alguien?\". Contestas que sí. Has ganado.');\n    else say('El Faro no abre: necesitas dos coordenadas para contestar a la señal. Llevas ' + known() + '.');\n    return;\n  }\n  if (!game.visited.has(p.id)) { game.visited.add(p.id); note(p); }\n  say(p.name + '. ' + p.clue);\n}\n\nfunction tick() {\n  if (game.over) return;\n  const turn = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);\n  game.angle += turn * 3 * STEP;\n  if (game.landed) {\n    if (!keys.thrust || game.ship.fuel <= 0) {\n      if (game.ship.fuel <= 0) finish('lost', 'Sin combustible, te quedas en tierra para siempre.');\n      return;\n    }\n    const p = PLACES.find((q) => q.id === game.landed);\n    const out = Math.atan2(game.ship.y - p.y, game.ship.x - p.x), d = p.r + SHIP_RADIUS + 1;\n    game.ship = { ...game.ship, x: p.x + d * Math.cos(out), y: p.y + d * Math.sin(out) };\n    game.landed = null;\n  }\n  game.ship = step(game.ship, PLACES, { thrust: keys.thrust, angle: game.angle });\n  const hit = contact(game.ship, PLACES);\n  if (hit) {\n    const p = PLACES.find((q) => q.id === hit.id);\n    if (hit.safe) arrive(p);\n    else finish('lost', 'Choque contra ' + p.name + ' a ' + Math.round(hit.speed) + '. El límite seguro es 40.');\n    return;\n  }\n  const { x, y, fuel } = game.ship;\n  if (x < -150 || x > 1150 || y < -150 || y > 750) finish('lost', 'Has salido del sistema y nadie puede seguirte.');\n  game.drift = fuel <= 0 ? game.drift + STEP : 0;\n  if (game.drift > 15 && !game.over) finish('lost', 'A la deriva, sin combustible.');\n}\n\nfunction drawPlace(p) {\n  const hidden = p.id === 'faro' && known() < 2;\n  pen.save();\n  pen.translate(p.x, p.y);\n  pen.globalAlpha = hidden ? 0.45 : 1;\n  pen.fillStyle = p.color;\n  pen.strokeStyle = p.color;\n  pen.lineWidth = 4;\n  if (p.mark === 'beam') { pen.beginPath(); pen.moveTo(0, 0); pen.lineTo(-90, -26); pen.lineTo(-90, 26); pen.globalAlpha *= 0.35; pen.fill(); pen.globalAlpha = hidden ? 0.45 : 1; }\n  if (p.mark === 'dome') { pen.beginPath(); pen.arc(0, -p.r * 0.75, p.r * 0.5, Math.PI, 0); pen.stroke(); }\n  pen.beginPath(); pen.arc(0, 0, p.r, 0, 7); pen.fill();\n  pen.strokeStyle = '#0b1026';\n  pen.lineWidth = 3;\n  pen.beginPath();\n  if (p.mark === 'cracks') { pen.moveTo(-p.r * 0.7, -8); pen.lineTo(-4, 4); pen.lineTo(-10, p.r * 0.7); pen.moveTo(-4, 4); pen.lineTo(p.r * 0.7, -2); }\n  if (p.mark === 'bands') for (const h of [-14, 0, 14]) { pen.moveTo(-p.r * 0.85, h); pen.lineTo(p.r * 0.85, h); }\n  pen.stroke();\n  if (p.mark === 'ring') { pen.strokeStyle = p.color; pen.beginPath(); pen.ellipse(0, 0, p.r * 1.7, p.r * 0.5, -0.3, 0, 7); pen.stroke(); }\n  if (p.mark === 'cap') { pen.fillStyle = '#f4f7ff'; pen.beginPath(); pen.arc(0, 0, p.r, Math.PI * 1.2, Math.PI * 1.8); pen.fill(); }\n  pen.globalAlpha = 1;\n  pen.fillStyle = '#f4f7ff';\n  pen.font = '16px system-ui, sans-serif';\n  pen.textAlign = 'center';\n  pen.fillText(p.name + (game.visited.has(p.id) ? ' ✓' : ''), 0, p.r + 26);\n  pen.restore();\n}\n\nfunction draw() {\n  pen.clearRect(0, 0, 1000, 600);\n  pen.fillStyle = '#4a5688';\n  for (const [x, y, size] of stars) pen.fillRect(x, y, size, size);\n  PLACES.forEach(drawPlace);\n  const { x, y, vx, vy, fuel } = game.ship, speed = Math.hypot(vx, vy);\n  pen.save();\n  pen.translate(x, y);\n  pen.rotate(game.angle);\n  if (keys.thrust && fuel > 0 && !game.landed && !game.over) { pen.fillStyle = '#ffb08a'; pen.beginPath(); pen.moveTo(-8, -4); pen.lineTo(-20, 0); pen.lineTo(-8, 4); pen.fill(); }\n  pen.fillStyle = '#f4f7ff';\n  pen.beginPath(); pen.moveTo(12, 0); pen.lineTo(-8, -7); pen.lineTo(-5, 0); pen.lineTo(-8, 7); pen.fill();\n  pen.restore();\n  show('fuel', Math.ceil(fuel));\n  show('speed', Math.round(speed));\n  show('known', Math.min(known(), 2));\n  document.getElementById('speed').className = speed > SAFE_SPEED ? 'warn' : '';\n  document.getElementById('fuel').className = fuel < 25 ? 'warn' : '';\n}\n\nlet last = 0, debt = 0;\nfunction frame(now) {\n  debt = Math.min(debt + (now - last) / 1000, 5 * STEP);\n  last = now;\n  while (debt >= STEP) { tick(); debt -= STEP; }\n  draw();\n  requestAnimationFrame(frame);\n}\n\nconst KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'thrust' };\naddEventListener('keydown', (event) => {\n  if (event.key === 'r' || event.key === 'R') restart();\n  if (KEYS[event.key]) { keys[KEYS[event.key]] = true; event.preventDefault(); }\n});\naddEventListener('keyup', (event) => { if (KEYS[event.key]) keys[KEYS[event.key]] = false; });\naddEventListener('blur', () => { keys.left = keys.right = keys.thrust = false; });\nfor (const button of document.querySelectorAll('[data-key]')) {\n  const press = (down) => (event) => { keys[button.dataset.key] = down; event.preventDefault(); };\n  button.addEventListener('pointerdown', press(true));\n  for (const name of ['pointerup', 'pointerleave', 'pointercancel']) button.addEventListener(name, press(false));\n}\ndocument.getElementById('restart').addEventListener('click', restart);\nrestart();\nrequestAnimationFrame(frame);\n</script>\n</body>\n</html>\n",
+  "playtest-plan": "# Plan de prueba: una sesión de 20 minutos\n\n## Preparación\n\n- Cinco jugadores que hayan jugado a algún juego de exploración, uno por sesión. Se identifican como J1 a J5; no se guardan nombres.\n- Un navegador de escritorio con el prototipo abierto. Pide permiso antes de grabar la pantalla.\n- Frase inicial única: \"Juega como lo harías en casa y di en voz alta lo que piensas\". Sin explicar los controles.\n\n## Guion\n\n| Minuto | Qué ocurre | Qué se anota |\n| --- | --- | --- |\n| 0 a 3 | Primer vuelo sin ayuda | Minuto del primer aterrizaje seguro y número de choques |\n| 3 a 13 | Partida libre | Destinos elegidos, pausas largas, cuándo planea sin empujar |\n| 13 a 15 | Final o derrota | Si reinicia sin que nadie se lo pida |\n| 15 a 20 | Preguntas | Respuestas literales |\n\n## Hipótesis y decisión\n\n| Hipótesis | Señal observable | Umbral | Si falla |\n| --- | --- | --- | --- |\n| El vuelo se entiende | Primer aterrizaje seguro | 4 de 5 antes del minuto 3 | Bajar el empuje o mostrar la trayectoria |\n| Las pistas guían | Dice adónde va y por qué tras dos pistas | 3 de 5 | Reescribir la pista de Bruma |\n| El riesgo se nota | Planea para ahorrar combustible | 3 de 5 | Subir el gasto por segundo |\n| El bucle engancha | Reinicia por su cuenta | 3 de 5 | Revisar el bucle antes de añadir contenido |\n\n## Preguntas finales\n\n1. ¿Qué estabas intentando hacer justo antes de terminar?\n2. ¿Qué creías que había en el Faro y por qué?\n3. ¿En qué momento pensaste en dejarlo?\n\n## Límites\n\nCinco personas sirven para encontrar obstáculos, no para calcular porcentajes ni prever ventas. Los umbrales son una suposición del equipo y se fijan antes de la primera sesión. Los cambios se prueban con jugadores nuevos.\n",
+  "store-page": "# El Faro\n\n**Seis lugares. Un depósito de combustible. Una señal que nadie contesta.**\n\n## Descripción corta\n\nPilota una nave con inercia por un sistema solar pequeño, aterriza sin estrellarte y une las pistas para averiguar quién llama desde el Faro.\n\n## Sobre el juego\n\nEn El Faro no hay botín, mejoras ni enemigos. Lo único que te llevas de cada lugar es saber algo más, y eso decide adónde vas después. La gravedad desvía tu ruta, aterrizar rápido destruye la nave y el combustible no se recarga: llegar es parte del premio.\n\n## Características del prototipo\n\n- Seis lugares hechos a mano, cada uno con su silueta y su color.\n- Vuelo con inercia y gravedad, con teclado o botones táctiles.\n- Un misterio con más de un camino hasta el final.\n- Partidas pensadas para unos diez minutos, una duración que falta por confirmar con jugadores.\n\n## Para quién es\n\nPara quien explora por curiosidad y no tiene horas para un universo enorme. Si buscas combate, comercio o miles de planetas, este no es tu juego.\n\n## Qué falta por hacer\n\nEl prototipo no tiene sonido, guardado ni arte final, y no se ha probado con jugadores. No hay fecha, precio ni plataformas decididas.\n"
+ }
+}

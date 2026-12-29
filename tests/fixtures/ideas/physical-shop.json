@@ -1,0 +1,651 @@
+{
+ "idea": "Quiero vender online un organizador de escritorio modular que se pueda fabricar por piezas, con su tienda.",
+ "evidence": [
+  {
+   "url": "https://thesweetsetup.com/the-ugmonk-gather-desk-system-a-comprehensive-review/",
+   "title": "The Ugmonk Gather Desk System: A Comprehensive Review – The Sweet Setup",
+   "excerpt": "You only need to buy what you need. — Gather is particularly expensive, so there will be a widespread desire to limit cost where possible. If you don’t need the whole system, you don’t have to buy the whole system to gain access to the best Gather features."
+  },
+  {
+   "url": "https://glowrig.com/gadgets/productivity-gadgets/modular-desk-organizers-buying-guide",
+   "title": "Modular Desk Organizers Buying Guide: The Brutal 2026 Truth | GlowRig",
+   "excerpt": "In real use, modular desk organizers are a pain. The little connectors wear out, the pieces never sit flush, and the promised 'endless configurations' usually boil down to two: the one that fits your drawer and the one that doesn't."
+  },
+  {
+   "url": "https://www.makeuseof.com/3d-printed-organizer-system-gridfinity/",
+   "title": "My biggest housekeeping problem disappeared once I tried this 3D-printed system",
+   "excerpt": "There are two core components: the baseplate foundation, which locks into your drawer or onto your surface, and the bins, modular containers that snap into the gridded baseplate. Everything is interchangeable because the community designs and builds to these same specs."
+  },
+  {
+   "url": "https://qidi3d.com/blogs/news/how-to-3d-print-interlocking-parts-and-assemblies",
+   "title": "3D Printed Interlocking Parts: Clearance & Fit Guide – Qidi Tech Online Store",
+   "excerpt": "Print a single coupon carrying five copies of the joint at 0.10, 0.20, 0.30, 0.40, and 0.50 mm clearance, then use the smallest gap that moves freely — the result replaces every number in this article for your specific machine, filament, and slicer profile."
+  },
+  {
+   "url": "https://www.dsca.gob.es/sites/default/files/consumo_masinfo/20250801_FAQs_RSGP.pdf",
+   "title": "PREGUNTAS FRECUENTES OPERADORES ECONÓMICOS: REGLAMENTO (UE) 2023/988 RELATIVO A LA SEGURIDAD GENERAL DE LOS PRODUCTOS",
+   "excerpt": "Esta información debe incluirse junto a la oferta del producto y en un lenguaje fácilmente comprensible para los consumidores."
+  },
+  {
+   "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_es.htm",
+   "title": "Comercio electrónico B2C y venta a distancia o fuera del establecimiento - Your Europe",
+   "excerpt": "Siempre que el cliente haya recibido toda la información necesaria sobre el derecho de desistimiento, tiene un plazo de catorce días para renunciar al contrato sin penalización alguna y sin necesidad de indicar los motivos"
+  }
+ ],
+ "proposal": {
+  "deliverables": [
+   {
+    "acceptance": [
+     "Una variable elige la pieza que se exporta",
+     "La holgura es un solo parámetro"
+    ],
+    "depends_on": [
+     "module-system",
+     "joint-and-material"
+    ],
+    "employee": "product-making-engineer",
+    "id": "module-model",
+    "objective": "Modelo paramétrico de la base y los módulos, cada pieza seleccionable por separado y con retícula y holgura como parámetros.",
+    "path": "modulos.scad",
+    "type": "cad/openscad"
+   },
+   {
+    "acceptance": [
+     "Cada copia lleva marcada su holgura"
+    ],
+    "depends_on": [
+     "joint-and-material"
+    ],
+    "employee": "product-making-engineer",
+    "id": "fit-coupon",
+    "objective": "Probeta con cinco copias de la unión a holguras crecientes para elegir la holgura de cada máquina.",
+    "path": "probeta-encaje.scad",
+    "type": "cad/openscad"
+   },
+   {
+    "acceptance": [
+     "Un código único por pieza",
+     "Mismos nombres que el modelo"
+    ],
+    "depends_on": [
+     "module-system",
+     "joint-and-material"
+    ],
+    "employee": "product-making-engineer",
+    "id": "parts-list",
+    "objective": "Lista de piezas con código, nombre, medidas en celdas y mm, material, cantidad por kit y si se vende suelta.",
+    "path": "lista-piezas.csv",
+    "type": "data/csv"
+   },
+   {
+    "acceptance": [
+     "Cada pieza visible lleva su código"
+    ],
+    "depends_on": [
+     "parts-list"
+    ],
+    "employee": "product-making-documenter",
+    "id": "assembly-view",
+    "objective": "Vista explotada de la base y los módulos con los códigos de la lista de piezas.",
+    "path": "vista-montaje.svg",
+    "type": "image/svg"
+   },
+   {
+    "acceptance": [
+     "Cada paso acaba con una comprobación"
+    ],
+    "depends_on": [
+     "parts-list",
+     "joint-and-material"
+    ],
+    "employee": "product-making-documenter",
+    "id": "assembly-guide",
+    "objective": "Guía en español para fabricar la probeta, elegir la holgura, fabricar cada pieza, montar y sustituir módulos.",
+    "path": "guia-montaje.md",
+    "type": "doc/markdown"
+   },
+   {
+    "acceptance": [
+     "Mismos códigos que la lista de piezas"
+    ],
+    "depends_on": [
+     "parts-list",
+     "shop-rules"
+    ],
+    "employee": "shop-operations-manager",
+    "id": "catalogue",
+    "objective": "Catálogo de módulos con código, nombre, celdas, objeto que guarda y precio de ejemplo marcado como supuesto.",
+    "path": "catalogo.json",
+    "type": "data/json"
+   },
+   {
+    "acceptance": [
+     "Rechaza configuraciones que no caben",
+     "El total incluye envío e impuestos"
+    ],
+    "depends_on": [
+     "shop-rules",
+     "catalogue"
+    ],
+    "employee": "software-frontend-developer",
+    "id": "configurator",
+    "objective": "Funciones puras que validan si una configuración cabe en la base y calculan piezas, precio con envío y mensaje de error.",
+    "path": "configurador.mjs",
+    "type": "code/js-module"
+   },
+   {
+    "acceptance": [
+     "Hay casos válidos, límite y rechazados"
+    ],
+    "depends_on": [
+     "configurator"
+    ],
+    "employee": "software-qa-lead",
+    "id": "configurator-tests",
+    "objective": "Probar que caben o no las configuraciones, el total, el límite de la base y las entradas no válidas.",
+    "path": "configurador.test.mjs",
+    "type": "code/js-tests"
+   },
+   {
+    "acceptance": [
+     "Muestra el total antes de pedir",
+     "Indica que no hay pago real",
+     "Muestra la información previa a la compra"
+    ],
+    "depends_on": [
+     "catalogue",
+     "shop-rules",
+     "positioning"
+    ],
+    "employee": "software-frontend-developer",
+    "id": "shop-page",
+    "objective": "Tienda en español de una página: elegir módulos sobre la base, ver precio total, plazo y devolución, y pedido simulado sin pago.",
+    "path": "tienda.html",
+    "type": "web/html-app"
+   },
+   {
+    "acceptance": [
+     "Los datos que faltan aparecen como huecos por rellenar"
+    ],
+    "depends_on": [
+     "shop-rules"
+    ],
+    "employee": "shop-operations-manager",
+    "id": "purchase-information",
+    "objective": "Borrador en español de la información previa a la compra, desistimiento, envío y datos de seguridad del producto.",
+    "path": "informacion-compra.md",
+    "type": "doc/markdown"
+   }
+  ],
+  "departments": [
+   {
+    "acceptance": [
+     "Cualquier módulo encaja en cualquier posición de la base",
+     "Cada pieza se puede fabricar y sustituir sola"
+    ],
+    "competencies": [
+     "diseño industrial modular",
+     "diseño para fabricación aditiva",
+     "tolerancias y encajes"
+    ],
+    "deliverables": [
+     "Modelo paramétrico de los módulos",
+     "Probeta de encaje",
+     "Lista de piezas",
+     "Guía de montaje con vista de las piezas"
+    ],
+    "dependencies": [
+     "startup"
+    ],
+    "id": "product-making",
+    "inputs": [
+     "Necesidades del usuario",
+     "Fuentes registradas sobre holguras"
+    ],
+    "name": "Diseño de producto y fabricación",
+    "responsibilities": [
+     "Definir el sistema de módulos, sus medidas y la unión",
+     "Preparar los ficheros y la lista de piezas para fabricar por separado"
+    ]
+   },
+   {
+    "acceptance": [
+     "El cliente ve precio final, plazos y devolución antes de pedir"
+    ],
+    "competencies": [
+     "operación de comercio electrónico",
+     "información al consumidor en venta a distancia"
+    ],
+    "deliverables": [
+     "Catálogo de módulos",
+     "Textos de información previa a la compra"
+    ],
+    "dependencies": [
+     "product-making",
+     "startup"
+    ],
+    "id": "shop-operations",
+    "inputs": [
+     "Lista de piezas y costes",
+     "Fuentes oficiales de consumo"
+    ],
+    "name": "Operación de la tienda online",
+    "responsibilities": [
+     "Decidir catálogo, envíos, devoluciones e información obligatoria antes de la compra"
+    ]
+   }
+  ],
+  "disciplines": [
+   "diseño industrial",
+   "ingeniería de fabricación y tolerancias",
+   "documentación técnica de montaje",
+   "operación de comercio electrónico",
+   "desarrollo web",
+   "economía unitaria",
+   "marketing de producto"
+  ],
+  "employees": [
+   {
+    "competencies": [
+     "diseño industrial modular"
+    ],
+    "department": "product-making",
+    "id": "product-making-designer",
+    "practice": "Fija primero la retícula y las medidas interiores útiles de cada módulo; la estética viene después de comprobar que cabe el objeto real.",
+    "quality": [],
+    "responsibilities": [
+     "Definir los módulos, la retícula común y la forma de uso"
+    ],
+    "role": "designer",
+    "skills": [],
+    "title": "Diseñador industrial de sistemas modulares"
+   },
+   {
+    "competencies": [
+     "diseño para fabricación aditiva",
+     "tolerancias y encajes"
+    ],
+    "department": "product-making",
+    "id": "product-making-engineer",
+    "practice": "La holgura es un parámetro único que se mide con una probeta en la máquina real antes de fabricar piezas completas.",
+    "quality": [],
+    "responsibilities": [
+     "Definir material, unión, holguras y orden de fabricación",
+     "Escribir los modelos paramétricos"
+    ],
+    "role": "engineer",
+    "skills": [],
+    "title": "Ingeniero de fabricación y encajes"
+   },
+   {
+    "competencies": [
+     "documentación técnica de montaje"
+    ],
+    "department": "product-making",
+    "id": "product-making-documenter",
+    "practice": "Una acción por paso, con la pieza nombrada igual que en la lista de piezas y la comprobación de que quedó bien.",
+    "quality": [],
+    "responsibilities": [
+     "Explicar qué piezas hay y cómo se montan y sustituyen"
+    ],
+    "role": "documenter",
+    "skills": [],
+    "title": "Documentalista técnico de montaje"
+   },
+   {
+    "competencies": [
+     "operación de comercio electrónico",
+     "información al consumidor en venta a distancia"
+    ],
+    "department": "shop-operations",
+    "id": "shop-operations-manager",
+    "practice": "Nada se muestra como comprable sin precio total, plazo, derecho de desistimiento y datos del fabricante visibles antes de pedir.",
+    "quality": [],
+    "responsibilities": [
+     "Definir catálogo, envío, devolución e información al consumidor"
+    ],
+    "role": "manager",
+    "skills": [],
+    "title": "Responsable de operación de comercio electrónico"
+   }
+  ],
+  "product": "Organizador de escritorio modular de piezas impresas en 3D que se encajan en una base comun, con ficheros de fabricacion, guia de montaje y tienda online que calcula cada configuracion",
+  "professional_review": true,
+  "reuse": [
+   "startup-market-analyst",
+   "startup-business-analyst",
+   "software-frontend-developer",
+   "software-qa-lead",
+   "marketing-strategist"
+  ],
+  "tasks": [
+   {
+    "acceptance": [
+     "Cada punto cita una fuente y describe una situación concreta."
+    ],
+    "depends_on": [],
+    "employee": "startup-market-analyst",
+    "id": "user-needs",
+    "objective": "Extraer quién compra un organizador modular, qué quiere guardar y qué le molesta de los actuales.",
+    "sources": 3
+   },
+   {
+    "acceptance": [
+     "Cada módulo ocupa un número entero de celdas y nombra el objeto que guarda."
+    ],
+    "depends_on": [
+     "user-needs"
+    ],
+    "employee": "product-making-designer",
+    "id": "module-system",
+    "objective": "Definir la retícula en milímetros, la base y entre 4 y 6 módulos con su medida interior útil y el objeto real que guardan.",
+    "sources": 3
+   },
+   {
+    "acceptance": [
+     "La holgura es un valor en mm por lado con su prueba.",
+     "Las suposiciones están marcadas."
+    ],
+    "depends_on": [
+     "module-system"
+    ],
+    "employee": "product-making-engineer",
+    "id": "joint-and-material",
+    "objective": "Decidir proceso, material, tipo de unión y holgura inicial, y cómo medir el encaje antes de fabricar piezas completas.",
+    "sources": "all"
+   },
+   {
+    "acceptance": [
+     "Cada cifra sin fuente se marca como supuesto a comprobar."
+    ],
+    "depends_on": [
+     "module-system",
+     "joint-and-material"
+    ],
+    "employee": "startup-business-analyst",
+    "id": "unit-economics",
+    "objective": "Plantear el coste por módulo y el margen con supuestos editables, incluidos embalaje, envío y devoluciones.",
+    "sources": 2
+   },
+   {
+    "acceptance": [
+     "Cada obligación legal cita una fuente oficial.",
+     "Las reglas de configuración se pueden calcular."
+    ],
+    "depends_on": [
+     "module-system",
+     "unit-economics"
+    ],
+    "employee": "shop-operations-manager",
+    "id": "shop-rules",
+    "objective": "Definir catálogo, reglas de configuración, envío, devolución e información obligatoria antes de comprar.",
+    "sources": "all"
+   },
+   {
+    "acceptance": [
+     "La promesa se puede comprobar con el producto."
+    ],
+    "depends_on": [
+     "user-needs",
+     "module-system"
+    ],
+    "employee": "marketing-strategist",
+    "id": "positioning",
+    "objective": "Definir a quién se dirige la tienda, la promesa principal y la respuesta a la objeción de precio y de encajes flojos.",
+    "sources": 3
+   }
+  ],
+  "tool_gaps": [
+   {
+    "limitation": "La fabricación física queda fuera; hay que imprimir la probeta.",
+    "needed_for": "comprobar encaje, resistencia y tiempo de fabricación",
+    "tool": "Laminador e impresora 3D"
+   },
+   {
+    "limitation": "La tienda es una página local con pedido simulado.",
+    "needed_for": "cobrar pedidos reales en la tienda",
+    "tool": "Pasarela de pago y alojamiento"
+   }
+  ]
+ },
+ "skills": [
+  {
+   "skill": "encajes-piezas-separadas",
+   "employee": [
+    "product-making-engineer"
+   ],
+   "content": "---\nname: encajes-piezas-separadas\ndescription: Metodo para decidir union, holgura y orden de fabricacion de piezas modulares que se fabrican por separado.\n---\n# Encajes de piezas fabricadas por separado\n\n1. Escribe la reticula y la union antes que las piezas: toda pieza hereda las dos.\n2. Define la holgura como un solo parametro en mm por lado. Cuentala una vez, en el hueco o en el saliente, nunca en ambos.\n3. Disena una probeta con la misma union a cinco holguras crecientes, marcadas en la pieza. Se elige la menor que entra a mano sin herramienta.\n4. Suma los errores entre dos caras funcionales: posicion de cada celda, pared y deformacion. Si el total supera la holgura, reduce la cadena.\n5. Orienta cada pieza para que la union no trabaje separando capas.\n6. Pon la medida ajustable en la pieza mas barata de repetir.\n7. Entrega cada pieza con codigo, medidas exteriores e interiores utiles, material, orientacion y la comprobacion que la acepta.\n\nComprobacion final: cualquier modulo entra en cualquier celda, se retira sin romper la union y no se mueve al empujarlo.\n"
+  },
+  {
+   "skill": "sistema-modular-objeto-real",
+   "employee": [
+    "product-making-designer"
+   ],
+   "content": "---\nname: sistema-modular-objeto-real\ndescription: Metodo para definir reticula, base y modulos a partir de los objetos que el usuario guarda de verdad.\n---\n# Sistema modular a partir del objeto real\n\n1. Lista los objetos que el usuario tiene hoy en la mesa y mide el mayor de cada clase.\n2. Elige una celda que sea el divisor comun util de esos tamanos; anota la medida exterior y la interior despues de paredes y holgura.\n3. Crea un modulo solo si guarda un objeto concreto que otro modulo no guarda bien. Cuatro buenos valen mas que diez.\n4. Dibuja tres configuraciones reales: minima, la mas vendida y la completa. Si una necesita una pieza especial, cambia la reticula.\n5. Para cada modulo anota: celdas, medida interior util, objeto que guarda, altura y como se retira con una mano.\n6. Revisa estabilidad con el modulo mas alto lleno en la esquina, y limpieza: ningun hueco menor que un dedo.\n\nComprobacion final: con la lista de medidas otra persona puede fabricar un modulo nuevo que encaje sin preguntar.\n"
+  },
+  {
+   "skill": "guia-montaje-comprobable",
+   "employee": [
+    "product-making-documenter"
+   ],
+   "content": "---\nname: guia-montaje-comprobable\ndescription: Metodo para escribir y dibujar instrucciones de montaje de piezas que un comprador sigue sin ayuda.\n---\n# Guia de montaje comprobable\n\n1. Copia los codigos y nombres de la lista de piezas; nunca inventes un segundo nombre.\n2. Empieza con lo que hay que tener delante: piezas, cantidades y herramientas, o ninguna.\n3. Una accion por paso: verbo, pieza, posicion. Termina cada paso con lo que se ve, se oye o se nota si quedo bien.\n4. Pon el error probable junto al paso donde ocurre y como se deshace sin romper la pieza.\n5. En la vista de piezas separadas alinea cada pieza con su destino, usa una linea por union y escribe el codigo junto a la pieza.\n6. Anade al final como cambiar un modulo y como pedir o fabricar una sola pieza de repuesto.\n\nComprobacion final: alguien que no ha visto el producto lo monta solo con la guia y la vista.\n"
+  },
+  {
+   "skill": "tienda-pequena-producto-fisico",
+   "employee": [
+    "shop-operations-manager"
+   ],
+   "content": "---\nname: tienda-pequena-producto-fisico\ndescription: Metodo para operar una tienda online pequena de producto fisico con informacion completa antes de comprar.\n---\n# Tienda pequena de producto fisico\n\n1. Escribe el catalogo como datos: codigo, nombre, medida, uso, precio con impuestos. La pagina y el calculo leen los mismos datos.\n2. Convierte cada regla de configuracion en una cuenta: celdas ocupadas, limite de la base, minimo de compra. Si no se puede calcular, no es una regla.\n3. Antes del boton de pedir deben verse: total con impuestos y envio, plazo, devolucion y quien fabrica.\n4. Para cada obligacion legal anota la fuente oficial y el dato que falta del vendedor; deja el hueco visible, no lo inventes.\n5. Decide que se devuelve: kit completo, modulo suelto o pieza defectuosa, y quien paga cada envio.\n6. Marca como supuesto todo precio, coste o plazo que no venga de un proveedor real.\n\nComprobacion final: recorre un pedido de una pieza, uno que no cabe y una devolucion, y apunta que ve el cliente en cada pantalla.\n"
+  }
+ ],
+ "drafts": {
+  "joint-and-material": {
+   "items": [
+    {
+     "claim": "Suposición: impresión FDM en PETG, boquilla de 0,4 mm y pared de 1,2 mm; se confirma con el fabricante elegido.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Unión: un taco cuadrado de 20 x 20 x 3 mm por celda en la base y un hueco igual bajo el módulo.",
+     "evidence_ids": [
+      "idea",
+      "e3"
+     ]
+    },
+    {
+     "claim": "Holgura inicial de 0,25 mm por lado, aplicada solo en el hueco del módulo; es una suposición a medir.",
+     "evidence_ids": [
+      "e4"
+     ]
+    },
+    {
+     "claim": "Imprimir una probeta con holguras de 0,10 a 0,50 mm y usar la menor que entra libre.",
+     "evidence_ids": [
+      "e4"
+     ]
+    },
+    {
+     "claim": "Cada módulo exterior mide celdas por 40 mm menos 0,5 mm, para que dos módulos vecinos no se toquen.",
+     "evidence_ids": [
+      "idea"
+     ]
+    }
+   ]
+  },
+  "module-system": {
+   "items": [
+    {
+     "claim": "Suposición de diseño: retícula de 40 mm y base BAS-53 de 5 x 3 celdas, 200 x 120 mm.",
+     "evidence_ids": [
+      "idea",
+      "e3"
+     ]
+    },
+    {
+     "claim": "LAP-21, 2 x 1 celdas, interior 77,1 x 37,1 mm, 85 mm de alto: lápices y rotuladores.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "CLI-11, 1 x 1 celda, interior 37,1 mm, 25 mm de alto: clips y pinzas.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "NOT-22, 2 x 2 celdas, interior 77,1 mm, 25 mm de alto: notas adhesivas de 76 mm.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "TEL-21, 2 x 1 celdas, ranura de 14 mm: móvil de pie mientras se trabaja.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "CAB-11, 1 x 1 celda, con ranura lateral de 6 mm: extremo del cable de carga.",
+     "evidence_ids": [
+      "idea"
+     ]
+    }
+   ]
+  },
+  "positioning": {
+   "items": [
+    {
+     "claim": "Público inicial: quien trabaja a diario en una mesa pequeña y ya ha comprado organizadores que no le encajaban.",
+     "evidence_ids": [
+      "idea",
+      "e2"
+     ]
+    },
+    {
+     "claim": "Promesa comprobable: compra solo los módulos que usas y cambia cualquiera de sitio sin herramientas.",
+     "evidence_ids": [
+      "e1",
+      "e3"
+     ]
+    },
+    {
+     "claim": "Respuesta al precio: empezar con la base y dos módulos y añadir piezas sueltas después.",
+     "evidence_ids": [
+      "e1"
+     ]
+    },
+    {
+     "claim": "Respuesta a encajes flojos: explicar la prueba de encaje y vender la pieza de repuesto suelta.",
+     "evidence_ids": [
+      "e2"
+     ]
+    }
+   ]
+  },
+  "shop-rules": {
+   "items": [
+    {
+     "claim": "Catálogo: base BAS-53 obligatoria una vez y módulos LAP-21, CLI-11, NOT-22, TEL-21 y CAB-11 sueltos.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Regla calculable: los módulos ocupan celdas enteras, no se solapan y no salen de 5 x 3.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Junto a cada producto se muestran, en lenguaje comprensible, fabricante, contacto, modelo y advertencias de seguridad.",
+     "evidence_ids": [
+      "e5"
+     ]
+    },
+    {
+     "claim": "El cliente tiene catorce días para desistir sin dar motivos; se informa antes de pedir.",
+     "evidence_ids": [
+      "e6"
+     ]
+    },
+    {
+     "claim": "El total muestra impuestos y envío antes del botón de pedir; las tarifas son supuestos hasta fijar precios.",
+     "evidence_ids": [
+      "idea"
+     ]
+    }
+   ]
+  },
+  "unit-economics": {
+   "items": [
+    {
+     "claim": "Coste por módulo = material + minutos de máquina + acabado + embalaje; cada término es un supuesto a comprobar con un presupuesto.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Vender piezas sueltas pide cubrir el envío: supuesto de tarifa única por pedido, no por módulo.",
+     "evidence_ids": [
+      "e1"
+     ]
+    },
+    {
+     "claim": "Reservar un porcentaje para devoluciones y piezas mal encajadas; el valor es un supuesto hasta tener 20 pedidos.",
+     "evidence_ids": [
+      "e2"
+     ]
+    }
+   ]
+  },
+  "user-needs": {
+   "items": [
+    {
+     "claim": "Quien compra un sistema modular caro quiere pagar solo las piezas que necesita, sin llevarse el sistema completo.",
+     "evidence_ids": [
+      "e1"
+     ]
+    },
+    {
+     "claim": "La queja principal es que los conectores se desgastan y las piezas no quedan a ras.",
+     "evidence_ids": [
+      "e2"
+     ]
+    },
+    {
+     "claim": "Muchos usuarios acaban con una sola configuración fija: la primera combinación tiene que servir desde el primer día.",
+     "evidence_ids": [
+      "e2"
+     ]
+    },
+    {
+     "claim": "Se valora que base y cubetas compartan una misma medida para poder intercambiar cualquier pieza.",
+     "evidence_ids": [
+      "e3"
+     ]
+    },
+    {
+     "claim": "Suposición a comprobar con entrevistas: en la mesa hay lápices, clips, notas adhesivas, móvil y cables.",
+     "evidence_ids": [
+      "idea"
+     ]
+    }
+   ]
+  }
+ },
+ "files": {
+  "module-model": "// Organizador modular. Elige \"pieza\", genera y exporta cada una por separado.\n// Medidas en mm. Suposiciones a confirmar con la probeta de encaje.\npieza = \"LAP-21\"; // BAS-53, LAP-21, CLI-11, NOT-22, TEL-21, CAB-11\ncelda = 40;       // reticula comun\nholgura = 0.25;   // por lado, solo en el hueco del modulo\npared = 1.2;\nsuelo = 4.4;      // suelo del modulo: hueco de 3.2 mas 1.2 macizo\ntaco = 20;        // lado del taco de union\ntaco_alto = 3;\nbase_col = 5;\nbase_fil = 3;\nbase_alto = 2.4;\nseparacion = 0.5; // aire total entre modulos vecinos\n\nmodule base() {\n  cube([base_col * celda, base_fil * celda, base_alto]);\n  for (x = [0 : base_col - 1], y = [0 : base_fil - 1])\n    translate([(x + 0.5) * celda, (y + 0.5) * celda, base_alto + taco_alto / 2])\n      cube([taco, taco, taco_alto], center = true);\n}\n\nmodule huecos(col, fil) {\n  lado = taco + 2 * holgura;\n  for (x = [0 : col - 1], y = [0 : fil - 1])\n    translate([(x + 0.5) * celda - lado / 2, (y + 0.5) * celda - lado / 2, -0.01])\n      cube([lado, lado, taco_alto + 0.21]);\n}\n\n// Cuerpo exterior con los huecos de union; el origen es la esquina de su celda.\nmodule cuerpo(col, fil, alto) {\n  difference() {\n    translate([separacion / 2, separacion / 2, 0])\n      cube([col * celda - separacion, fil * celda - separacion, alto]);\n    huecos(col, fil);\n  }\n}\n\nmodule cubeta(col, fil, alto) {\n  margen = separacion / 2 + pared;\n  difference() {\n    cuerpo(col, fil, alto);\n    translate([margen, margen, suelo])\n      cube([col * celda - 2 * margen, fil * celda - 2 * margen, alto]);\n  }\n}\n\nmodule soporte_movil() {\n  ranura = 14;\n  difference() {\n    cuerpo(2, 1, 45);\n    translate([-1, 14, 12]) rotate([-12, 0, 0]) cube([2 * celda + 2, ranura, 60]);\n  }\n}\n\nmodule pasacables() {\n  difference() {\n    cubeta(1, 1, 25);\n    translate([celda / 2 - 3, -1, 12]) cube([6, 5, 20]);\n  }\n}\n\nif (pieza == \"BAS-53\") base();\nelse if (pieza == \"LAP-21\") cubeta(2, 1, 85);\nelse if (pieza == \"CLI-11\") cubeta(1, 1, 25);\nelse if (pieza == \"NOT-22\") cubeta(2, 2, 25);\nelse if (pieza == \"TEL-21\") soporte_movil();\nelse if (pieza == \"CAB-11\") pasacables();\nelse assert(false, \"Codigo de pieza desconocido\");\n",
+  "fit-coupon": "// Probeta de encaje: una placa con cinco huecos y un taco suelto.\n// Elige el hueco mas ajustado en el que el taco entra y sale a mano.\nholguras = [0.10, 0.20, 0.30, 0.40, 0.50]; // mm por lado\ntaco = 20;\ntaco_alto = 3;\nfondo = 1.2;\npaso = 30;\nancho = 34;\nn = len(holguras);\n\nmodule placa() {\n  difference() {\n    cube([n * paso + 4, ancho, taco_alto + 0.2 + fondo]);\n    for (i = [0 : n - 1]) {\n      lado = taco + 2 * holguras[i];\n      translate([i * paso + 2 + (paso - lado) / 2, 10 + (taco - lado) / 2, fondo])\n        cube([lado, lado, taco_alto + 1]);\n      // Marca de la holgura en centesimas: 10, 20, 30, 40, 50\n      translate([i * paso + 2 + paso / 2, 2, fondo + taco_alto - 0.4])\n        linear_extrude(1) text(str(round(holguras[i] * 100)), size = 5, halign = \"center\");\n    }\n  }\n}\n\nmodule taco_suelto() {\n  union() {\n    cube([taco, taco, taco_alto]);\n    translate([taco / 2 - 5, taco / 2 - 1.5, taco_alto]) cube([10, 3, 10]); // agarre\n  }\n}\n\nplaca();\ntranslate([0, ancho + 6, 0]) taco_suelto();\n",
+  "parts-list": "codigo,nombre,celdas_ancho,celdas_fondo,ancho_mm,fondo_mm,alto_mm,interior_mm,material,cantidad_kit,se_vende_suelta\nBAS-53,Base 5 x 3,5,3,200,120,5.4,no aplica,PETG (supuesto),1,si\nLAP-21,Vaso para lápices,2,1,79.5,39.5,85,77.1 x 37.1,PETG (supuesto),1,si\nCLI-11,Cubeta para clips,1,1,39.5,39.5,25,37.1 x 37.1,PETG (supuesto),1,si\nNOT-22,Bandeja para notas,2,2,79.5,79.5,25,77.1 x 77.1,PETG (supuesto),1,si\nTEL-21,Soporte para móvil,2,1,79.5,39.5,45,ranura de 14,PETG (supuesto),1,si\nCAB-11,Pasacables,1,1,39.5,39.5,25,ranura de 6,PETG (supuesto),1,si\n",
+  "assembly-view": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 420\" role=\"img\" aria-labelledby=\"t d\" font-family=\"sans-serif\" font-size=\"14\">\n  <title id=\"t\">Vista de montaje del organizador modular</title>\n  <desc id=\"d\">Cinco módulos separados sobre la base BAS-53; líneas discontinuas indican dónde encaja cada uno.</desc>\n  <rect width=\"640\" height=\"420\" fill=\"#ffffff\"/>\n  <g stroke=\"#223344\" stroke-width=\"2\">\n    <g fill=\"#dfe8f2\">\n      <polygon points=\"70,330 470,330 570,250 170,250\"/>\n      <polygon points=\"70,330 470,330 470,342 70,342\"/>\n      <polygon points=\"470,330 570,250 570,262 470,342\"/>\n    </g>\n    <g fill=\"#9fb6cf\" stroke-width=\"1\">\n      <rect x=\"120\" y=\"306\" width=\"28\" height=\"10\"/><rect x=\"200\" y=\"306\" width=\"28\" height=\"10\"/>\n      <rect x=\"280\" y=\"306\" width=\"28\" height=\"10\"/><rect x=\"360\" y=\"306\" width=\"28\" height=\"10\"/>\n      <rect x=\"440\" y=\"306\" width=\"28\" height=\"10\"/>\n      <rect x=\"153\" y=\"281\" width=\"28\" height=\"10\"/><rect x=\"233\" y=\"281\" width=\"28\" height=\"10\"/>\n      <rect x=\"313\" y=\"281\" width=\"28\" height=\"10\"/><rect x=\"393\" y=\"281\" width=\"28\" height=\"10\"/>\n      <rect x=\"473\" y=\"281\" width=\"28\" height=\"10\"/>\n      <rect x=\"186\" y=\"257\" width=\"28\" height=\"10\"/><rect x=\"266\" y=\"257\" width=\"28\" height=\"10\"/>\n      <rect x=\"346\" y=\"257\" width=\"28\" height=\"10\"/><rect x=\"426\" y=\"257\" width=\"28\" height=\"10\"/>\n      <rect x=\"506\" y=\"257\" width=\"28\" height=\"10\"/>\n    </g>\n    <g fill=\"#f3d9a4\">\n      <rect x=\"40\" y=\"60\" width=\"110\" height=\"110\"/>\n      <rect x=\"180\" y=\"110\" width=\"60\" height=\"50\"/>\n      <rect x=\"270\" y=\"110\" width=\"120\" height=\"50\"/>\n      <path d=\"M420 160 V100 H450 V130 H470 V90 H500 V160 Z\"/>\n      <path d=\"M530 160 V110 H555 V130 H567 V110 H592 V160 Z\"/>\n    </g>\n  </g>\n  <g stroke=\"#a33\" stroke-width=\"1.5\" stroke-dasharray=\"6 5\" fill=\"none\">\n    <path d=\"M95 175 L174 311\"/><path d=\"M210 165 L294 311\"/><path d=\"M330 165 L330 286\"/>\n    <path d=\"M460 165 L415 311\"/><path d=\"M561 165 L520 262\"/>\n  </g>\n  <g fill=\"#111\" text-anchor=\"middle\">\n    <text x=\"95\" y=\"50\">LAP-21</text><text x=\"210\" y=\"100\">CLI-11</text><text x=\"330\" y=\"100\">NOT-22</text>\n    <text x=\"460\" y=\"82\">TEL-21</text><text x=\"561\" y=\"100\">CAB-11</text><text x=\"270\" y=\"366\">BAS-53</text>\n    <text x=\"320\" y=\"400\">Baja cada módulo recto hasta que toque la base. No está a escala.</text>\n  </g>\n</svg>\n",
+  "assembly-guide": "# Guía de fabricación y montaje\n\nLas medidas son supuestos de diseño hasta que la probeta y la primera base se comprueben.\n\n## Piezas del kit\n\n- BAS-53, base 5 x 3: 1\n- LAP-21, vaso para lápices: 1\n- CLI-11, cubeta para clips: 1\n- NOT-22, bandeja para notas: 1\n- TEL-21, soporte para móvil: 1\n- CAB-11, pasacables: 1\n\nNo hacen falta herramientas para montar.\n\n## Elegir la holgura\n\n1. Fabrica la probeta con el mismo material y ajustes que las piezas. Comprobación: se leen las marcas 10, 20, 30, 40 y 50.\n2. Prueba el taco suelto en cada hueco, de mayor a menor marca. Comprobación: entra y sale con dos dedos.\n3. Quédate con la marca más pequeña que cumple el paso 2 y escribe ese valor, en centésimas de mm, como holgura del modelo. Comprobación: la marca 20 equivale a 0,20.\n\n## Fabricar cada pieza\n\n1. Fabrica primero la base y el módulo CLI-11. Comprobación: CLI-11 entra en las 15 celdas.\n2. Si en una celda no entra, no lo fuerces: mide el taco de esa celda y sube la holgura 0,05 mm. Comprobación: repite solo CLI-11.\n3. Fabrica el resto, con el hueco de unión hacia abajo. Comprobación: cada pieza se apoya plana en la mesa.\n\n## Montar\n\n1. Coloca BAS-53 con los tacos hacia arriba. Comprobación: no baila al tocar las esquinas.\n2. Baja LAP-21 recto sobre dos tacos de la fila del fondo. Comprobación: no se mueve al empujarlo.\n3. Baja NOT-22 sobre cuatro tacos juntos. Comprobación: no queda ningún taco a la vista debajo.\n4. Coloca TEL-21, CLI-11 y CAB-11 en las celdas libres. Comprobación: ningún módulo sobresale de la base.\n\n## Cambiar o sustituir un módulo\n\nSujeta la base con una mano y levanta el módulo recto con la otra. Si se rompe, fabrica o pide solo esa pieza por su código; el resto no cambia.\n",
+  "catalogue": "{\n  \"aviso\": \"Precios y envío de ejemplo: supuestos sin validar, IVA incluido.\",\n  \"moneda\": \"EUR\",\n  \"base\": {\"codigo\": \"BAS-53\", \"nombre\": \"Base 5 x 3\", \"columnas\": 5, \"filas\": 3, \"precio\": 1490},\n  \"envio\": {\"tarifa\": 490, \"gratis_desde\": 5000, \"plazo\": \"por confirmar\"},\n  \"unidad_precio\": \"céntimos\",\n  \"modulos\": [\n    {\"codigo\": \"LAP-21\", \"nombre\": \"Vaso para lápices\", \"ancho\": 2, \"fondo\": 1, \"guarda\": \"lápices y rotuladores\", \"precio\": 790},\n    {\"codigo\": \"CLI-11\", \"nombre\": \"Cubeta para clips\", \"ancho\": 1, \"fondo\": 1, \"guarda\": \"clips y pinzas\", \"precio\": 390},\n    {\"codigo\": \"NOT-22\", \"nombre\": \"Bandeja para notas\", \"ancho\": 2, \"fondo\": 2, \"guarda\": \"notas de 76 mm\", \"precio\": 890},\n    {\"codigo\": \"TEL-21\", \"nombre\": \"Soporte para móvil\", \"ancho\": 2, \"fondo\": 1, \"guarda\": \"un móvil de pie\", \"precio\": 790},\n    {\"codigo\": \"CAB-11\", \"nombre\": \"Pasacables\", \"ancho\": 1, \"fondo\": 1, \"guarda\": \"el cable de carga\", \"precio\": 390}\n  ]\n}\n",
+  "configurator": "// Reglas de configuración y precio. Importes en céntimos con IVA incluido.\n\n/** Comprueba que cada pieza {codigo, x, y} existe, no se solapa y no sale de la base. */\nexport function comprobar(catalogo, piezas) {\n  if (!Array.isArray(piezas) || piezas.length === 0) {\n    return { cabe: false, error: 'Elige al menos un módulo.' };\n  }\n  const { columnas, filas } = catalogo.base;\n  const ocupadas = new Set();\n  for (const { codigo, x, y } of piezas) {\n    const modulo = catalogo.modulos.find((m) => m.codigo === codigo);\n    if (!modulo) return { cabe: false, error: `No existe el módulo ${codigo}.` };\n    if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0\n        || x + modulo.ancho > columnas || y + modulo.fondo > filas) {\n      return { cabe: false, error: `${codigo} no cabe en esa posición.` };\n    }\n    for (let i = x; i < x + modulo.ancho; i += 1) {\n      for (let j = y; j < y + modulo.fondo; j += 1) {\n        const celda = `${i},${j}`;\n        if (ocupadas.has(celda)) return { cabe: false, error: `${codigo} se solapa con otro módulo.` };\n        ocupadas.add(celda);\n      }\n    }\n  }\n  return { cabe: true, error: null, libres: columnas * filas - ocupadas.size };\n}\n\n/** Primera posición libre para un módulo, o null si no cabe. */\nexport function hueco(catalogo, piezas, codigo) {\n  for (let y = 0; y < catalogo.base.filas; y += 1) {\n    for (let x = 0; x < catalogo.base.columnas; x += 1) {\n      if (comprobar(catalogo, [...piezas, { codigo, x, y }]).cabe) return { x, y };\n    }\n  }\n  return null;\n}\n\n/** Lista de códigos, subtotal, envío y total de una configuración válida. */\nexport function presupuesto(catalogo, piezas) {\n  const estado = comprobar(catalogo, piezas);\n  if (!estado.cabe) throw new RangeError(estado.error);\n  const precio = (codigo) => catalogo.modulos.find((m) => m.codigo === codigo).precio;\n  const subtotal = piezas.reduce((suma, p) => suma + precio(p.codigo), catalogo.base.precio);\n  const envio = subtotal >= catalogo.envio.gratis_desde ? 0 : catalogo.envio.tarifa;\n  return { piezas: [catalogo.base.codigo, ...piezas.map((p) => p.codigo)], subtotal, envio, total: subtotal + envio };\n}\n",
+  "configurator-tests": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { comprobar, hueco, presupuesto } from './configurador.mjs';\n\nconst catalogo = {\n  base: { codigo: 'BAS-53', columnas: 5, filas: 3, precio: 1490 },\n  envio: { tarifa: 490, gratis_desde: 5000 },\n  modulos: [\n    { codigo: 'LAP-21', ancho: 2, fondo: 1, precio: 790 },\n    { codigo: 'CLI-11', ancho: 1, fondo: 1, precio: 390 },\n    { codigo: 'NOT-22', ancho: 2, fondo: 2, precio: 890 },\n  ],\n};\nconst en = (codigo, x, y) => ({ codigo, x, y });\n\ntest('acepta módulos vecinos y cuenta las celdas libres', () => {\n  const r = comprobar(catalogo, [en('LAP-21', 0, 0), en('NOT-22', 2, 0)]);\n  assert.deepEqual(r, { cabe: true, error: null, libres: 9 });\n});\n\ntest('acepta el borde y rechaza una celda más allá', () => {\n  assert.equal(comprobar(catalogo, [en('NOT-22', 3, 1)]).cabe, true);\n  assert.match(comprobar(catalogo, [en('NOT-22', 4, 1)]).error, /no cabe/);\n  assert.match(comprobar(catalogo, [en('NOT-22', 3, 2)]).error, /no cabe/);\n});\n\ntest('rechaza solapes, códigos desconocidos y entradas no válidas', () => {\n  assert.match(comprobar(catalogo, [en('LAP-21', 0, 0), en('CLI-11', 1, 0)]).error, /solapa/);\n  assert.match(comprobar(catalogo, [en('XXX-99', 0, 0)]).error, /No existe/);\n  assert.equal(comprobar(catalogo, [en('CLI-11', 0.5, 0)]).cabe, false);\n  assert.equal(comprobar(catalogo, [en('CLI-11', -1, 0)]).cabe, false);\n  assert.equal(comprobar(catalogo, []).cabe, false);\n  assert.equal(comprobar(catalogo, null).cabe, false);\n});\n\ntest('busca el primer hueco libre y avisa con la base llena', () => {\n  assert.deepEqual(hueco(catalogo, [en('LAP-21', 0, 0)], 'CLI-11'), { x: 2, y: 0 });\n  const llena = Array.from({ length: 15 }, (_, i) => en('CLI-11', i % 5, Math.floor(i / 5)));\n  assert.equal(comprobar(catalogo, llena).libres, 0);\n  assert.equal(hueco(catalogo, llena, 'CLI-11'), null);\n});\n\ntest('el total incluye base y envío, y el envío es gratis desde el límite', () => {\n  const uno = presupuesto(catalogo, [en('CLI-11', 0, 0)]);\n  assert.deepEqual(uno, { piezas: ['BAS-53', 'CLI-11'], subtotal: 1880, envio: 490, total: 2370 });\n  const nueve = Array.from({ length: 9 }, (_, i) => en('CLI-11', i % 5, Math.floor(i / 5)));\n  assert.equal(presupuesto(catalogo, nueve).subtotal, 5000);\n  assert.equal(presupuesto(catalogo, nueve).envio, 0);\n});\n\ntest('no da precio a una configuración imposible', () => {\n  assert.throws(() => presupuesto(catalogo, [en('LAP-21', 4, 0)]), RangeError);\n});\n",
+  "shop-page": "<!doctype html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Organizador modular: monta el tuyo</title>\n<style>\nbody{font:16px/1.5 system-ui,sans-serif;margin:0;color:#1c2733;background:#f6f4ef}\nmain{max-width:60rem;margin:auto;padding:1rem;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}\nheader{max-width:60rem;margin:auto;padding:1rem}\nbutton{font:inherit;padding:.5rem .8rem;border:1px solid #1c2733;border-radius:.4rem;background:#fff;cursor:pointer}\nbutton:focus-visible{outline:3px solid #c46a1b}\nbutton:disabled{opacity:.45;cursor:not-allowed}\n#base{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,4rem);gap:4px;background:#cfd8e3;padding:4px}\n#base button{background:#f3d9a4;font-size:.85rem;padding:0}\n#modulos li{margin:.5rem 0}\n#pedir{background:#1c2733;color:#fff}\n.nota{font-size:.9rem}\n</style>\n</head>\n<body>\n<header>\n<h1>Compra solo los módulos que usas</h1>\n<p>Una base y piezas que cambias de sitio sin herramientas. Si una se rompe, se cambia solo esa.</p>\n<p class=\"nota\"><strong>Demostración:</strong> no hay pago real ni se envía nada. Precios de ejemplo sin validar, IVA incluido.</p>\n</header>\n<main>\n<section><h2>Añade módulos</h2><ul id=\"modulos\"></ul></section>\n<section><h2>Tu base 5 x 3</h2>\n<div id=\"base\"></div>\n<p class=\"nota\">Pulsa un módulo colocado para quitarlo.</p>\n<p id=\"aviso\" role=\"status\"></p></section>\n<section><h2>Tu pedido</h2>\n<p id=\"lista\"></p>\n<p>Productos: <span id=\"subtotal\"></span><br>Envío: <span id=\"envio\"></span><br><strong>Total: <span id=\"total\"></span></strong></p>\n<button id=\"pedir\" type=\"button\">Simular pedido</button></section>\n<section class=\"nota\"><h2>Antes de pedir</h2>\n<p>Plazo de entrega: por confirmar por el vendedor.</p>\n<p>Devolución: catorce días desde la entrega, sin dar motivos.</p>\n<p>Fabricante, contacto y advertencias de seguridad: pendientes de completar. La tienda no puede abrir sin estos datos.</p></section>\n</main>\n<script>\nconst COL = 5, FIL = 3, BASE = 1490, TARIFA = 490, GRATIS = 5000;\nconst MODULOS = [\n  ['LAP-21', 'Vaso para lápices', 2, 1, 790], ['CLI-11', 'Cubeta para clips', 1, 1, 390],\n  ['NOT-22', 'Bandeja para notas', 2, 2, 890], ['TEL-21', 'Soporte para móvil', 2, 1, 790],\n  ['CAB-11', 'Pasacables', 1, 1, 390]];\nlet puestos = [];\nconst ver = (id) => document.getElementById(id);\nconst euros = (c) => (c / 100).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });\nconst libre = (x, y, w, h) => x + w <= COL && y + h <= FIL\n  && puestos.every((p) => x + w <= p.x || p.x + p.w <= x || y + h <= p.y || p.y + p.h <= y);\nfunction hueco(w, h) {\n  for (let y = 0; y < FIL; y += 1) for (let x = 0; x < COL; x += 1) if (libre(x, y, w, h)) return { x, y };\n  return null;\n}\nfunction pintar() {\n  ver('base').replaceChildren(...puestos.map((p) => {\n    const b = document.createElement('button');\n    b.type = 'button'; b.textContent = p.codigo; b.setAttribute('aria-label', 'Quitar ' + p.nombre);\n    b.style.gridArea = `${p.y + 1} / ${p.x + 1} / span ${p.h} / span ${p.w}`;\n    b.addEventListener('click', () => { puestos = puestos.filter((q) => q !== p); pintar(); });\n    return b;\n  }));\n  document.querySelectorAll('#modulos button').forEach((b, i) => { b.disabled = !hueco(MODULOS[i][2], MODULOS[i][3]); });\n  const subtotal = puestos.reduce((s, p) => s + p.precio, BASE), envio = subtotal >= GRATIS ? 0 : TARIFA;\n  ver('lista').textContent = ['BAS-53', ...puestos.map((p) => p.codigo)].join(', ');\n  ver('subtotal').textContent = euros(subtotal); ver('envio').textContent = euros(envio);\n  ver('total').textContent = euros(subtotal + envio);\n  ver('pedir').disabled = puestos.length === 0;\n  ver('aviso').textContent = puestos.length ? '' : 'Elige al menos un módulo.';\n}\nfor (const [codigo, nombre, w, h, precio] of MODULOS) {\n  const li = document.createElement('li'), b = document.createElement('button');\n  b.type = 'button'; b.textContent = `${nombre}, ${euros(precio)}`;\n  b.addEventListener('click', () => { const s = hueco(w, h); if (s) puestos.push({ codigo, nombre, w, h, precio, ...s }); pintar(); });\n  li.append(b); ver('modulos').append(li);\n}\nver('pedir').addEventListener('click', () => { ver('aviso').textContent = 'Pedido simulado: ' + ver('lista').textContent + '. No se ha cobrado nada.'; });\npintar();\n</script>\n</body>\n</html>\n",
+  "purchase-information": "# Información previa a la compra (borrador)\n\nBorrador para revisar por un profesional antes de abrir la tienda. Los huecos entre corchetes son datos que solo tiene el vendedor.\n\n## Quién vende y quién fabrica\n\n- Vendedor: [nombre o razón social], [NIF], [dirección postal], [correo electrónico].\n- Fabricante: [nombre o marca], [dirección postal], [correo electrónico]. Debe verse junto a cada producto (fuente e5).\n\n## Producto\n\n- Base BAS-53 y módulos LAP-21, CLI-11, NOT-22, TEL-21 y CAB-11, cada uno con foto, código y medidas.\n- Material: [material confirmado por el fabricante].\n- Advertencias de seguridad: [resultado de la revisión de seguridad; piezas pequeñas, cantos y calor].\n\n## Precio y envío\n\n- El precio mostrado incluye impuestos. El envío y el total se ven antes del botón de pedir.\n- Plazo de entrega: [días confirmados con el transportista].\n- Zonas de entrega: [lista].\n\n## Desistimiento\n\n- El cliente tiene catorce días desde la entrega para desistir sin dar motivos (fuente e6).\n- Cómo avisar: [correo o formulario]. Adjuntar el modelo de formulario de desistimiento.\n- Quién paga la devolución: [vendedor o cliente]. Si no se informa antes, suposición a revisar: paga el vendedor.\n\n## Pieza defectuosa\n\nSe cambia solo el módulo afectado, indicando su código. La garantía legal se aplica siempre; duración y condiciones: [texto revisado por un profesional].\n"
+ }
+}

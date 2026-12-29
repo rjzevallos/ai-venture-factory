@@ -1,0 +1,10 @@
+# The default rules of Gitleaks, plus the invented credentials that the tests use to prove that real ones are refused.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Invented values in the tests"
+paths = ['''^tests/.*\.py$''']
+regexTarget = "match"
+regexes = ['''abcdef123456''', '''abcdefgh1234''']
+condition = "AND"

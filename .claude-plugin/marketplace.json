@@ -1,0 +1,20 @@
+{
+  "name": "ai-venture-factory",
+  "description": "Turn one idea into a researched virtual company that designs, builds and checks a first version",
+  "owner": {
+    "name": "rjzevallos"
+  },
+  "plugins": [
+    {
+      "name": "ai-venture-factory",
+      "description": "Write an idea and a virtual company of AI specialists researches, plans, builds and checks it, while you watch it work in 3D. Linux or WSL2 for the whole program; the method alone works anywhere.",
+      "version": "0.1.0-alpha.1",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/ai-venture-factory"],
+      "homepage": "https://github.com/rjzevallos/ai-venture-factory",
+      "repository": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0"
+    }
+  ]
+}

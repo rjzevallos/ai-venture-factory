@@ -1,0 +1,580 @@
+{
+ "idea": "Quiero crear un perfume inspirado en la lluvia de verano, con su historia, su fórmula de trabajo y su lanzamiento.",
+ "evidence": [
+  {
+   "url": "https://ruood.com/lab/blog/rain-accord",
+   "title": "Rain Accord: Petrichor and Geosmin in Perfume | RUŌOD Lab",
+   "excerpt": "Geosmin is so potent that a recognizable amount in a perfume is a tiny fraction of a percent. It is usually bought already diluted. To work with it, make a chain of dilutions and record each one's strength."
+  },
+  {
+   "url": "https://scentinstitute.com/notes/formulas/petrichor/",
+   "title": "Petrichor · Starting formula, batch weights and IFRA limit · Scent Institute",
+   "excerpt": "Rest Stir, close the jar and leave it for 48 hours. The blend changes as it settles. 4. Test Mix 1 g of the blend with 9 g of perfumer’s alcohol. Dip a strip and smell it at 10 minutes, 1 hour and the next day."
+  },
+  {
+   "url": "https://pluviophile.net/petrichor-perfume/",
+   "title": "Best Petrichor Perfumes 2026: Rain-Scented Fragrances Compared",
+   "excerpt": "A fragrance with “rain” in its name may smell fresh and watery without smelling like actual soil. Conversely, a literal petrichor fragrance can be fascinating but less conventionally perfumed. The best choice depends on whether you want realism, atmosphere or an easy everyday scent."
+  },
+  {
+   "url": "https://www.harpersbazaar.com/beauty/health/g73875645/best-rain-fragrances/",
+   "title": "The 9 Best Rain Fragrances to Calm and Soothe in 2026",
+   "excerpt": "You don’t have to spend hundreds of dollars to find a quality rain perfume. This budget-friendly option from Future Society smells just like rain before it hits the earth"
+  },
+  {
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R1223",
+   "title": "Regulation (EC) No 1223/2009 on cosmetic products",
+   "excerpt": "the responsible person shall, prior to placing a cosmetic product on the market, ensure that the cosmetic product has undergone a safety assessment on the basis of the relevant information and that a cosmetic product safety report is set up in accordance with Annex I."
+  },
+  {
+   "url": "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-products-specific-topics/fragrance-allergens-labelling_en",
+   "title": "Fragrance allergens labelling - European Commission",
+   "excerpt": "The presence of a fragrance allergen covered by Annex III must be indicated in the list of ingredients when its concentration exceeds 0.001% in leave-on products or 0.01% in rinse-off products."
+  }
+ ],
+ "proposal": {
+  "deliverables": [
+   {
+    "acceptance": [
+     "Las partes suman exactamente 1000.",
+     "Cada material potente indica su dilución y disolvente."
+    ],
+    "depends_on": [
+     "accord-direction"
+    ],
+    "employee": "perfumery-perfumer",
+    "id": "formula-sheet",
+    "objective": "Escribir la fórmula de trabajo en partes por mil, con faceta, material, dilución y función de cada línea.",
+    "path": "formula-lluvia-de-verano.csv",
+    "type": "data/csv"
+   },
+   {
+    "acceptance": [
+     "Indica la cadena de diluciones de la geosmina.",
+     "Incluye una tabla de evaluación a 10 minutos, 1 hora y 24 horas."
+    ],
+    "depends_on": [
+     "accord-direction",
+     "formula-sheet"
+    ],
+    "employee": "perfumery-perfumer",
+    "id": "lab-protocol",
+    "objective": "Escribir el protocolo de pesada, dilución, reposo y evaluación en tira para hacer y comparar ensayos de la fórmula.",
+    "path": "protocolo-de-laboratorio.md",
+    "type": "doc/markdown"
+   },
+   {
+    "acceptance": [
+     "Rechaza fórmulas que no suman 1000 partes.",
+     "Devuelve gramos por material y ppm de la sustancia activa."
+    ],
+    "depends_on": [
+     "formula-sheet"
+    ],
+    "employee": "software-backend-developer",
+    "id": "batch-calculator",
+    "objective": "Calcular los gramos de cada línea de la fórmula para un lote y la concentración real de geosmina en ppm.",
+    "path": "batch_calculator.py",
+    "type": "code/python-module"
+   },
+   {
+    "acceptance": [
+     "Un caso calculado a mano comprueba las ppm de geosmina."
+    ],
+    "depends_on": [
+     "batch-calculator"
+    ],
+    "employee": "software-qa-lead",
+    "id": "batch-tests",
+    "objective": "Probar el cálculo de lotes con un caso resuelto a mano, el total de gramos y las entradas no válidas.",
+    "path": "test_batch_calculator.py",
+    "type": "code/python-tests"
+   },
+   {
+    "acceptance": [
+     "Todo punto sin evidencia figura como pendiente.",
+     "Nombra al evaluador de seguridad cualificado como firmante."
+    ],
+    "depends_on": [
+     "compliance-needs",
+     "formula-sheet"
+    ],
+    "employee": "perfumery-safety",
+    "id": "safety-dossier",
+    "objective": "Escribir la lista de comprobación de seguridad y cumplimiento con el estado, la evidencia y el responsable de cada punto.",
+    "path": "dossier-de-cumplimiento.md",
+    "type": "doc/markdown"
+   },
+   {
+    "acceptance": [
+     "Las tres versiones cuentan la misma escena.",
+     "Menciona notas que existen en la dirección del acorde."
+    ],
+    "depends_on": [
+     "story-concept",
+     "accord-direction"
+    ],
+    "employee": "brand-storyteller",
+    "id": "brand-story",
+    "objective": "Escribir la historia del perfume en versión larga, texto de caja y una frase, a partir de la escena elegida.",
+    "path": "historia-lluvia-de-verano.md",
+    "type": "doc/markdown"
+   },
+   {
+    "acceptance": [
+     "El nombre se lee a tamaño real.",
+     "Reserva un área para contenido, lote y responsable."
+    ],
+    "depends_on": [
+     "story-concept",
+     "compliance-needs"
+    ],
+    "employee": "brand-designer",
+    "id": "front-label",
+    "objective": "Dibujar la etiqueta frontal del frasco con el nombre, el motivo de la lluvia y un espacio reservado para datos obligatorios.",
+    "path": "etiqueta-frontal.svg",
+    "type": "image/svg"
+   },
+   {
+    "acceptance": [
+     "Al elegir una faceta cambia la descripción.",
+     "No ofrece compra ni recoge datos personales."
+    ],
+    "depends_on": [
+     "story-concept",
+     "launch-moves"
+    ],
+    "employee": "brand-designer",
+    "id": "launch-page",
+    "objective": "Construir una página de presentación que deja explorar las facetas del perfume y explica en qué fase está el proyecto.",
+    "path": "lanzamiento.html",
+    "type": "web/html-app"
+   },
+   {
+    "acceptance": [
+     "Ninguna etapa de venta empieza antes de la evaluación de seguridad.",
+     "Cada señal tiene un umbral que confirmará el fundador."
+    ],
+    "depends_on": [
+     "launch-moves",
+     "compliance-needs"
+    ],
+    "employee": "brand-storyteller",
+    "id": "launch-plan",
+    "objective": "Escribir el plan de lanzamiento por etapas con condiciones de entrada, contenidos, responsables y señales que se medirán.",
+    "path": "plan-de-lanzamiento.md",
+    "type": "doc/markdown"
+   }
+  ],
+  "departments": [
+   {
+    "acceptance": [
+     "The formula adds up to 1000 parts and names every dilution",
+     "No text claims that the formula is safe or compliant"
+    ],
+    "competencies": [
+     "accord construction",
+     "trace dilution",
+     "cosmetic regulation"
+    ],
+    "deliverables": [
+     "Working formula",
+     "Laboratory protocol",
+     "Safety and compliance checklist"
+    ],
+    "dependencies": [
+     "startup"
+    ],
+    "id": "perfumery",
+    "inputs": [
+     "Founder idea",
+     "Positioning findings",
+     "Recorded sources"
+    ],
+    "name": "Perfumery Lab",
+    "responsibilities": [
+     "Turn the summer rain idea into a weighable working formula",
+     "Establish what must be proven before anybody wears it"
+    ]
+   },
+   {
+    "acceptance": [
+     "Story, label and page describe the same moment of the rain"
+    ],
+    "competencies": [
+     "sensory storytelling",
+     "packaging design"
+    ],
+    "deliverables": [
+     "Brand story",
+     "Bottle label",
+     "Launch page",
+     "Launch plan document"
+    ],
+    "dependencies": [
+     "perfumery",
+     "marketing"
+    ],
+    "id": "brand",
+    "inputs": [
+     "Olfactory direction",
+     "Positioning findings",
+     "Launch decisions"
+    ],
+    "name": "Fragrance Brand Studio",
+    "responsibilities": [
+     "Give the perfume one story and one visual identity"
+    ]
+   }
+  ],
+  "disciplines": [
+   "perfumería creativa",
+   "seguridad y regulación cosmética",
+   "narrativa de marca",
+   "diseño de envase e identidad",
+   "análisis de mercado",
+   "lanzamiento de producto",
+   "cálculo de lotes de laboratorio"
+  ],
+  "employees": [
+   {
+    "competencies": [
+     "perfume accord formulation and trace dilutions"
+    ],
+    "department": "perfumery",
+    "id": "perfumery-perfumer",
+    "practice": "Weigh in parts per thousand, name the dilution of every trace material and change one material per trial.",
+    "quality": [],
+    "responsibilities": [
+     "Decide the facets, materials and proportions of the rain accord",
+     "Write the laboratory protocol"
+    ],
+    "role": "perfumer",
+    "skills": [],
+    "title": "Creative Perfumer"
+   },
+   {
+    "competencies": [
+     "EU cosmetic product compliance for fragrances"
+    ],
+    "department": "perfumery",
+    "id": "perfumery-safety",
+    "practice": "Separate what the law requires from what is recommended, and never declare a formula safe without a signed assessment.",
+    "quality": [],
+    "responsibilities": [
+     "List the obligations and evidence needed before the perfume is sold in the EU"
+    ],
+    "role": "safety",
+    "skills": [],
+    "title": "Fragrance Safety and Regulatory Specialist"
+   },
+   {
+    "competencies": [
+     "sensory brand storytelling for fragrances"
+    ],
+    "department": "brand",
+    "id": "brand-storyteller",
+    "practice": "Tell one concrete scene with smell, temperature and place; never promise effects on health or mood.",
+    "quality": [],
+    "responsibilities": [
+     "Write the story of the perfume and the launch plan document"
+    ],
+    "role": "storyteller",
+    "skills": [],
+    "title": "Fragrance Storyteller"
+   },
+   {
+    "competencies": [
+     "perfume label and packaging layout"
+    ],
+    "department": "brand",
+    "id": "brand-designer",
+    "practice": "One focal idea, two typographic sizes at most, and reserve real space for mandatory label information.",
+    "quality": [],
+    "responsibilities": [
+     "Design the front label and the launch page"
+    ],
+    "role": "designer",
+    "skills": [],
+    "title": "Packaging and Visual Identity Designer"
+   }
+  ],
+  "product": "Perfume 'Lluvia de verano': un acorde de tierra mojada, aire y hoja verde con fórmula de trabajo pesable, historia de marca, etiqueta, dossier de cumplimiento y plan de lanzamiento",
+  "professional_review": true,
+  "reuse": [
+   "startup-market-analyst",
+   "marketing-launch-manager",
+   "software-backend-developer",
+   "software-qa-lead"
+  ],
+  "tasks": [
+   {
+    "acceptance": [
+     "Cada punto separa lo que dice la fuente de lo que se supone."
+    ],
+    "depends_on": [],
+    "employee": "startup-market-analyst",
+    "id": "rain-positioning",
+    "objective": "Identificar qué busca quien compra un perfume de lluvia y qué hueco dejan las alternativas existentes para una lluvia de verano.",
+    "sources": "all"
+   },
+   {
+    "acceptance": [
+     "Cada faceta nombra al menos un material y su dilución.",
+     "La geosmina se expresa en partes por millón."
+    ],
+    "depends_on": [
+     "rain-positioning"
+    ],
+    "employee": "perfumery-perfumer",
+    "id": "accord-direction",
+    "objective": "Decidir las facetas del acorde de lluvia de verano (tierra caliente, agua, hoja, piedra), sus materiales y el rango de dosis de cada traza.",
+    "sources": 2
+   },
+   {
+    "acceptance": [
+     "Cada obligación cita su fuente.",
+     "Se marca lo que exige un evaluador cualificado."
+    ],
+    "depends_on": [
+     "accord-direction"
+    ],
+    "employee": "perfumery-safety",
+    "id": "compliance-needs",
+    "objective": "Enumerar lo que hay que demostrar antes de vender este perfume en la Unión Europea y quién debe firmarlo.",
+    "sources": "all"
+   },
+   {
+    "acceptance": [
+     "La escena tiene lugar, momento y olor concretos.",
+     "No hay promesas terapéuticas."
+    ],
+    "depends_on": [
+     "rain-positioning",
+     "accord-direction"
+    ],
+    "employee": "brand-storyteller",
+    "id": "story-concept",
+    "objective": "Elegir la escena única de lluvia de verano que cuenta el perfume, su nombre de trabajo y el tono de su historia.",
+    "sources": "all"
+   },
+   {
+    "acceptance": [
+     "Cada etapa tiene una condición de entrada y una señal medible."
+    ],
+    "depends_on": [
+     "rain-positioning",
+     "compliance-needs"
+    ],
+    "employee": "marketing-launch-manager",
+    "id": "launch-moves",
+    "objective": "Definir las etapas del lanzamiento pequeño del perfume, qué debe estar listo antes de cada una y cómo se sabrá si interesa.",
+    "sources": "all"
+   }
+  ],
+  "tool_gaps": [
+   {
+    "limitation": "Nadie puede oler ni mezclar aquí: la fórmula es una hipótesis de trabajo sin probar.",
+    "needed_for": "pesar, macerar y oler la fórmula",
+    "tool": "laboratorio de perfumería y evaluación olfativa humana"
+   },
+   {
+    "limitation": "Los límites de cada material y la firma del informe quedan fuera de este sistema.",
+    "needed_for": "informe de seguridad del producto cosmético",
+    "tool": "certificados IFRA y evaluador de seguridad cualificado"
+   },
+   {
+    "limitation": "Necesita tiempo real, muestras y equipo de laboratorio.",
+    "needed_for": "decidir envase y caducidad",
+    "tool": "prueba de estabilidad y de compatibilidad con el envase"
+   }
+  ]
+ },
+ "skills": [
+  {
+   "skill": "accord-formulation",
+   "employee": [
+    "perfumery-perfumer"
+   ],
+   "content": "---\nname: accord-formulation\ndescription: Build a perfume accord from facets, weigh it in parts per thousand and control trace materials through dilutions.\n---\n# Accord formulation\n\n1. Split the scene into 3-5 facets. Give each facet one leading material and one support, no more.\n2. Write parts per 1000 of weighed product. A dilution is weighed as the dilution: name its strength and solvent in the line.\n3. For every trace material state the active amount: parts x strength / 1000. Geosmin is discussed in ppm of the concentrate, not in percent.\n4. Order the weighing from heavy fixatives to volatile tops; traces last, each with its own pipette.\n5. Change one material per trial and keep the previous trial as control.\n\n## Checks before handing over\n\n- The parts add up to exactly 1000.\n- Each line says facet, function, strength and solvent.\n- A trace that moves the smell when doubled has a tested range, not a single number.\n- Nothing is called finished until two people smelled it blind at 10 minutes, 1 hour and 24 hours.\n- Restricted materials are listed for the safety specialist; the perfumer does not decide limits.\n"
+  },
+  {
+   "skill": "cosmetic-compliance",
+   "employee": [
+    "perfumery-safety"
+   ],
+   "content": "---\nname: cosmetic-compliance\ndescription: Turn cosmetic rules for a fragrance into a checklist of obligation, evidence, owner and status.\n---\n# Cosmetic compliance checklist\n\n1. Write one row per obligation: what must be true, which document proves it, who signs it, status.\n2. Mark each row as law, industry standard or good practice. A recommendation is never written as law.\n3. Status is pending unless the document exists and is named. An assumption is not evidence.\n4. Compare allergen thresholds with the concentration in the finished product, not in the concentrate.\n5. Name the qualified safety assessor as the only person who can conclude that the product is safe.\n\n## Order of work for a new perfume\n\n- Fixed formula with supplier documents for each material.\n- Usage limits for the product category, then the safety report.\n- Stability and packaging compatibility on the real formula.\n- Label text, responsible person, product file and notification before the first sale.\n- Any change of formula reopens the rows that depended on it.\n"
+  },
+  {
+   "skill": "scent-storytelling",
+   "employee": [
+    "brand-storyteller"
+   ],
+   "content": "---\nname: scent-storytelling\ndescription: Write a fragrance story from one concrete scene that the formula can support.\n---\n# Scent storytelling\n\n1. Choose one minute, not a season: place, hour, temperature and what just happened.\n2. Tell it in the order the nose meets it: first breath, the middle, what remains on the skin.\n3. Every smell named in the text must exist as a facet of the accord. If it does not, cut the sentence.\n4. Prefer nouns and verbs of the scene. Avoid words that fit any perfume: magical, unique, essence, luxury.\n5. Write the long version first, then the box text of 60 words, then one line. All three tell the same minute.\n\n## Limits\n\n- No effect on health, stress, sleep or attraction is promised.\n- No raw material is presented as natural, sustainable or local without a document.\n- In a launch plan, every stage states what must be ready, who decides and which signal is observed.\n"
+  },
+  {
+   "skill": "perfume-label-layout",
+   "employee": [
+    "brand-designer"
+   ],
+   "content": "---\nname: perfume-label-layout\ndescription: Lay out a perfume front label and a small product page around one focal idea and real mandatory space.\n---\n# Perfume label layout\n\n1. Start at real size. A 50 ml bottle has a front label of about 50 x 70 mm: set the viewBox in millimetres.\n2. Reserve the mandatory block first, then the name, then one motif. The motif never crosses the text.\n3. Two type sizes on the front. The smallest text is at least 1.2 mm high at real size.\n4. Dark text on a light ground or the reverse; check contrast in grey before choosing colour.\n5. Use one gesture for the idea, for example falling lines that stop at a dry horizon.\n\n## Page\n\n- One question per view: what it smells like, facet by facet, and what stage the project is in.\n- Controls are real buttons, reachable with the keyboard, and show which one is selected.\n- Unknown data stays visibly reserved: volume, batch, responsible person. Never fill it with an example.\n"
+  }
+ ],
+ "drafts": {
+  "accord-direction": {
+   "items": [
+    {
+     "claim": "Faceta tierra caliente: geosmina como traza, comprada ya diluida, con vetiver diluido al 50 % como apoyo; la fuente pide una cadena de diluciones registrada.",
+     "evidence_ids": [
+      "e1"
+     ]
+    },
+    {
+     "claim": "Dosis de geosmina de partida, por validar: entre 1 y 4 ppm del concentrado; por encima puede leerse como remolacha.",
+     "evidence_ids": [
+      "idea",
+      "e1"
+     ]
+    },
+    {
+     "claim": "Faceta agua y hoja: Calone al 1 % y cis-3-hexenol al 10 % en DPG; faceta piedra: Iso E Super y Ambroxide; todo como hipótesis de trabajo.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Cada ensayo reposa 48 horas y se huele diluido, 1 g en 9 g de alcohol, a los 10 minutos, 1 hora y al día siguiente.",
+     "evidence_ids": [
+      "e2"
+     ]
+    }
+   ]
+  },
+  "compliance-needs": {
+   "items": [
+    {
+     "claim": "Antes de vender hace falta una evaluación de seguridad y un informe conforme al Anexo I, a cargo de la persona responsable.",
+     "evidence_ids": [
+      "e5"
+     ]
+    },
+    {
+     "claim": "Los alérgenos del Anexo III se nombran en la lista de ingredientes si superan el 0,001 % en productos sin aclarado, como un perfume.",
+     "evidence_ids": [
+      "e6"
+     ]
+    },
+    {
+     "claim": "Requiere firma externa: un evaluador de seguridad cualificado debe concluir sobre la fórmula final; ningún empleado de este proyecto puede hacerlo.",
+     "evidence_ids": [
+      "e5"
+     ]
+    },
+    {
+     "claim": "Pendiente de confirmar fuera de estas fuentes: límites IFRA por material, estabilidad, compatibilidad con el envase y notificación.",
+     "evidence_ids": [
+      "idea"
+     ]
+    }
+   ]
+  },
+  "launch-moves": {
+   "items": [
+    {
+     "claim": "Etapa 1, escucha: tiras de olor a un grupo pequeño; entra cuando hay un ensayo estable de 48 horas; señal: cuántos describen lluvia sin pista.",
+     "evidence_ids": [
+      "idea",
+      "e2"
+     ]
+    },
+    {
+     "claim": "Etapa 2, lista de interés: página informativa sin venta; entra con historia y etiqueta cerradas; señal: peticiones de muestra.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Etapa 3, venta: solo entra con informe de seguridad firmado y etiqueta con alérgenos; señal: repetición de compra.",
+     "evidence_ids": [
+      "e5",
+      "e6"
+     ]
+    },
+    {
+     "claim": "El mensaje compara con claridad realismo, atmósfera y uso diario, que es como se eligen estos perfumes.",
+     "evidence_ids": [
+      "e3"
+     ]
+    }
+   ]
+  },
+  "rain-positioning": {
+   "items": [
+    {
+     "claim": "Las guías separan perfumes “de lluvia” acuáticos y limpios de los petricores literales; quien compra elige entre realismo, atmósfera o uso diario.",
+     "evidence_ids": [
+      "e3"
+     ]
+    },
+    {
+     "claim": "Un nombre con “lluvia” no garantiza olor a tierra mojada: decir con claridad qué parte de la lluvia huele es una forma de diferenciarse.",
+     "evidence_ids": [
+      "e3"
+     ]
+    },
+    {
+     "claim": "Existe oferta por debajo de 100 dólares que huele a lluvia antes de tocar el suelo, así que el precio no basta como argumento.",
+     "evidence_ids": [
+      "e4"
+     ]
+    },
+    {
+     "claim": "Suposición por validar: la lluvia de verano sobre suelo caliente es una escena menos usada que la lluvia fría o la de bosque.",
+     "evidence_ids": [
+      "idea"
+     ]
+    }
+   ]
+  },
+  "story-concept": {
+   "items": [
+    {
+     "claim": "Escena: 19:40 de un día de agosto, un patio de baldosas calientes, las primeras gotas gruesas antes de que nadie recoja la ropa.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "El orden de la historia sigue la nariz: hoja y agua al principio, piedra tibia en medio, tierra y madera cuando deja de llover.",
+     "evidence_ids": [
+      "idea",
+      "e1"
+     ]
+    },
+    {
+     "claim": "Nombre de trabajo “Diecinueve Cuarenta”; su disponibilidad como marca no se ha comprobado.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "El tono dice qué lluvia es, porque un nombre con “lluvia” puede oler solo a fresco y no a suelo.",
+     "evidence_ids": [
+      "e3"
+     ]
+    }
+   ]
+  }
+ },
+ "files": {
+  "batch-calculator": "\"\"\"Batch weights and active concentration for a formula in parts per thousand.\"\"\"\nfrom decimal import Decimal, InvalidOperation\n\nTOTAL_PARTS = Decimal(1000)\n\n\ndef _number(value, label):\n    \"\"\"Exact decimal from an int or text; floats are read through their text.\"\"\"\n    try:\n        number = Decimal(str(value))\n    except InvalidOperation:\n        raise ValueError(f'{label} must be a number') from None\n    if not number.is_finite() or number <= 0:\n        raise ValueError(f'{label} must be greater than zero')\n    return number\n\n\ndef check_formula(lines):\n    \"\"\"Validate (material, parts, strength_percent) lines and return exact values.\"\"\"\n    checked, seen = [], set()\n    for material, parts, strength in lines:\n        if not material or material in seen:\n            raise ValueError(f'missing or repeated material: {material!r}')\n        seen.add(material)\n        strength = _number(strength, f'strength of {material}')\n        if strength > 100:\n            raise ValueError(f'strength of {material} cannot exceed 100 %')\n        checked.append((material, _number(parts, f'parts of {material}'), strength))\n    total = sum((row[1] for row in checked), Decimal(0))\n    if total != TOTAL_PARTS:\n        raise ValueError(f'the formula adds up to {total} parts, not 1000')\n    return checked\n\n\ndef batch(lines, grams):\n    \"\"\"Grams to weigh of every line, as supplied (dilutions are weighed diluted).\"\"\"\n    size = _number(grams, 'batch size')\n    return {name: parts * size / TOTAL_PARTS for name, parts, _ in check_formula(lines)}\n\n\ndef active_ppm(lines, material):\n    \"\"\"Parts per million of the pure substance in the concentrate.\"\"\"\n    for name, parts, strength in check_formula(lines):\n        if name == material:\n            return parts * strength * 10\n    raise ValueError(f'{material} is not in the formula')\n\n\ndef finished_ppm(lines, material, concentrate_percent):\n    \"\"\"Parts per million in the finished perfume at a given concentrate percentage.\"\"\"\n    share = _number(concentrate_percent, 'concentrate percentage')\n    if share > 100:\n        raise ValueError('concentrate percentage cannot exceed 100')\n    return active_ppm(lines, material) * share / 100",
+  "batch-tests": "import unittest\nfrom decimal import Decimal\n\nfrom batch_calculator import active_ppm, batch, check_formula, finished_ppm\n\nRAIN = [\n    ('Geosmina', 20, '0.01'), ('Aceite de vetiver', 60, 50), ('Aceite de pachuli', 30, 10),\n    ('Iso E Super', 240, 100), ('Ambroxide', 60, 10), ('Calone', 80, 1), ('Helional', 70, 100),\n    ('cis-3-Hexenol', 40, 10), ('Hedione', 200, 100), ('Habanolide', 200, 100),\n]\n\n\nclass BatchCalculatorTests(unittest.TestCase):\n    def test_geosmin_ppm_matches_the_case_solved_by_hand(self):\n        # 20 g per 1000 g of a 0.01 % solution hold 0.002 g of geosmin: 2 ppm.\n        self.assertEqual(active_ppm(RAIN, 'Geosmina'), Decimal(2))\n\n    def test_finished_perfume_at_fifteen_percent(self):\n        self.assertEqual(finished_ppm(RAIN, 'Geosmina', 15), Decimal('0.3'))\n\n    def test_batch_weights_add_up_to_the_batch(self):\n        weights = batch(RAIN, 50)\n        self.assertEqual(weights['Geosmina'], Decimal(1))\n        self.assertEqual(weights['Iso E Super'], Decimal(12))\n        self.assertEqual(sum(weights.values()), Decimal(50))\n\n    def test_formula_that_is_not_one_thousand_parts_is_refused(self):\n        with self.assertRaisesRegex(ValueError, '980 parts'):\n            check_formula(RAIN[1:])\n\n    def test_repeated_material_is_refused(self):\n        with self.assertRaises(ValueError):\n            check_formula([('A', 500, 100), ('A', 500, 100)])\n\n    def test_invalid_numbers_are_refused(self):\n        for grams in (0, -5, 'mucho', 'NaN'):\n            with self.subTest(grams=grams), self.assertRaises(ValueError):\n                batch(RAIN, grams)\n        with self.assertRaises(ValueError):\n            check_formula([('A', 1000, 101)])\n\n    def test_unknown_material_is_reported(self):\n        with self.assertRaisesRegex(ValueError, 'not in the formula'):\n            active_ppm(RAIN, 'Vainilla')\n\n\nif __name__ == '__main__':\n    unittest.main()",
+  "brand-story": "# Diecinueve Cuarenta\n\nNombre de trabajo. No se ha comprobado su disponibilidad como marca.\n\n## Versión larga\n\nSon las siete y cuarenta de una tarde de agosto. El patio lleva el día entero al sol y las baldosas queman aunque ya no les dé. Hay ropa tendida. Alguien dice que no va a llover.\n\nCae la primera gota, gruesa, y deja una moneda oscura en el suelo. Después otra. Antes del ruido llega el aire: verde, de hoja partida, con el agua todavía lejos. Nadie se levanta a recoger la ropa.\n\nEntonces la piedra suelta lo que había guardado. Sube un olor tibio, mineral, y debajo la tierra de las macetas, oscura y cercana, como si alguien acabara de abrirla con las manos.\n\nDura diez minutos. Cuando para, queda raíz seca, madera clara y una camisa húmeda sobre los hombros. La ropa sigue tendida. Nadie la recoge.\n\n## Texto de caja\n\nUn patio en agosto, a las siete y cuarenta. Las primeras gotas sobre baldosas calientes. Primero, hoja verde y agua. Después, piedra tibia y tierra que despierta. Al final, vetiver y piel limpia. No es la lluvia fría de otoño: es la que cae cuando el suelo todavía guarda el sol.\n\n## Una frase\n\nLa primera gota sobre la piedra caliente.\n\n## Correspondencia con el acorde\n\n| En el texto | Faceta | Estado |\n| --- | --- | --- |\n| Hoja partida | cis-3-hexenol | Hipótesis de trabajo |\n| Agua que llega | Calone | Hipótesis de trabajo |\n| Piedra tibia | Iso E Super y Ambroxide | Hipótesis de trabajo |\n| Tierra de maceta | Geosmina y vetiver | Hipótesis de trabajo |\n\nSi un ensayo elimina una faceta, se corrige también su frase.",
+  "formula-sheet": "faceta,material,concentracion_pct,disolvente,partes,funcion,estado\ntierra caliente,Geosmina,0.01,DPG,20,Traza de suelo mojado,hipotesis\ntierra caliente,Aceite de vetiver,50,DPG,60,Raiz seca que sostiene la traza,hipotesis\ntierra caliente,Aceite de pachuli,10,DPG,30,Sombra humeda,supuesto por validar\npiedra,Iso E Super,100,ninguno,240,Baldosa tibia y transparencia,hipotesis\npiedra,Ambroxide,10,etanol,60,Mineral calido y persistencia,hipotesis\nagua,Calone,1,DPG,80,Gota gruesa,hipotesis\nagua,Helional,100,ninguno,70,Aire antes de llover,supuesto por validar\nhoja,cis-3-Hexenol,10,DPG,40,Hoja recien mojada,hipotesis\nhoja,Hedione,100,ninguno,200,Aire y difusion,supuesto por validar\nbase,Habanolide,100,ninguno,200,Piel limpia al final,supuesto por validar",
+  "front-label": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 70\" width=\"50mm\" height=\"70mm\" role=\"img\" aria-labelledby=\"t d\">\n  <title id=\"t\">Etiqueta frontal Diecinueve Cuarenta</title>\n  <desc id=\"d\">Gotas finas que caen y se detienen en un horizonte cálido, con el nombre y un bloque reservado para datos obligatorios.</desc>\n  <defs>\n    <linearGradient id=\"suelo\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#c4643a\"/>\n      <stop offset=\"1\" stop-color=\"#8a4027\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"50\" height=\"70\" fill=\"#f4eee4\"/>\n  <g stroke=\"#2f4a52\" stroke-width=\"0.35\" stroke-linecap=\"round\">\n    <path d=\"M8 4V17M12 9V24M16 3V13M20 12V28M24 5V20M28 10V30M32 4V16M36 13V27M40 6V21M43 11V25\"/>\n  </g>\n  <g fill=\"#2f4a52\">\n    <circle cx=\"20\" cy=\"29.2\" r=\"0.7\"/>\n    <circle cx=\"28\" cy=\"31.2\" r=\"0.7\"/>\n    <circle cx=\"36\" cy=\"28.2\" r=\"0.7\"/>\n  </g>\n  <rect x=\"0\" y=\"33\" width=\"50\" height=\"3.2\" fill=\"url(#suelo)\"/>\n  <ellipse cx=\"28\" cy=\"34.4\" rx=\"3.4\" ry=\"0.7\" fill=\"#4b2417\"/>\n  <ellipse cx=\"13\" cy=\"34.9\" rx=\"2.2\" ry=\"0.5\" fill=\"#4b2417\"/>\n  <text x=\"25\" y=\"45\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"5\" fill=\"#22343a\">Diecinueve</text>\n  <text x=\"25\" y=\"50.6\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"5\" fill=\"#22343a\">Cuarenta</text>\n  <rect x=\"4\" y=\"56\" width=\"42\" height=\"10.5\" fill=\"none\" stroke=\"#22343a\" stroke-width=\"0.2\" stroke-dasharray=\"1 0.8\"/>\n  <g font-family=\"Arial, sans-serif\" font-size=\"1.9\" fill=\"#22343a\">\n    <text x=\"6\" y=\"59.2\">Contenido: reservado</text>\n    <text x=\"6\" y=\"62\">Lote: reservado</text>\n    <text x=\"6\" y=\"64.8\">Responsable: reservado</text>\n  </g>\n</svg>",
+  "lab-protocol": "# Protocolo de laboratorio: acorde de lluvia de verano\n\nFórmula de trabajo sin probar. Las cantidades son hipótesis hasta que alguien las pese y las huela. Trabajar con guantes, gafas y ventilación, y con la ficha de seguridad de cada material a la vista.\n\n## 1. Cadena de diluciones de la geosmina\n\n| Solución | Preparación | Concentración |\n| --- | --- | --- |\n| A | Solución comprada, según la etiqueta del proveedor | 1 % |\n| B | 1 g de A y 9 g de DPG | 0,1 % |\n| C | 1 g de B y 9 g de DPG | 0,01 % |\n\nLa fórmula usa la solución C. Con 20 partes de 1000 aporta 2 ppm de geosmina al concentrado. Cada frasco lleva nombre, concentración, disolvente y fecha. La pipeta de la geosmina no se usa para nada más.\n\n## 2. Pesada\n\n1. Preparar un ensayo de 10 g en una balanza de 0,01 g. A esa escala la geosmina C pesa 0,20 g.\n2. Pesar primero los materiales de base y piedra, después tierra y agua, y al final la hoja.\n3. Pesar la solución C en último lugar.\n4. Anotar el peso real de cada línea, no solo el previsto.\n\n## 3. Reposo\n\nCerrar, mezclar y dejar 48 horas a temperatura ambiente y sin luz directa. No corregir la fórmula antes de ese plazo.\n\n## 4. Evaluación en tira\n\nDiluir 1 g del concentrado en 9 g de alcohol de perfumería. Mojar dos tiras: una para el ensayo y otra para el control anterior. No se evalúa en piel.\n\n| Momento | Qué se busca | Ensayo | Control |\n| --- | --- | --- | --- |\n| 10 minutos | Agua y hoja; ningún olor a remolacha | | |\n| 1 hora | Piedra tibia, tierra reconocible | | |\n| 24 horas | Madera limpia, sin nota de sótano | | |\n\n## 5. Regla de cambio\n\nCambiar un solo material por ensayo. Primera serie propuesta: solución C a 10, 20 y 40 partes, compensando con Iso E Super para mantener 1000. Pasa a la siguiente fase la versión que dos personas describan como lluvia sin haber leído el nombre.",
+  "launch-page": "<!doctype html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Diecinueve Cuarenta, un perfume de lluvia de verano</title>\n<style>\n:root{--tinta:#22343a;--papel:#f4eee4;--suelo:#a34e2e}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--papel);color:var(--tinta);font:1.05rem/1.6 Georgia,serif}\nmain{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem}\nh1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.05;margin:0 0 .5rem;font-weight:400}\nh2{font-size:1.3rem;margin:2.5rem 0 .75rem}\n.facetas{display:flex;flex-wrap:wrap;gap:.5rem}\nbutton{font:inherit;padding:.55rem 1rem;border:1px solid var(--tinta);background:transparent;color:inherit;cursor:pointer}\nbutton[aria-pressed=true]{background:var(--tinta);color:var(--papel)}\nbutton:focus-visible{outline:3px solid var(--suelo);outline-offset:2px}\n#panel{min-height:8.5rem;border-top:4px solid var(--suelo);margin-top:1rem;padding-top:1rem}\n#panel h3{margin:0 0 .25rem;font-weight:400;font-size:1.4rem}\n#momento{color:var(--suelo);margin:0}\nli.hecho::marker{content:\"Hecho: \"}\nli.falta::marker{content:\"Falta: \"}\nol{padding-left:4rem}\n</style>\n</head>\n<body>\n<main>\n<h1>Diecinueve Cuarenta</h1>\n<p>La primera gota sobre la piedra caliente. Un patio de agosto, a las siete y cuarenta, justo antes de que alguien recoja la ropa.</p>\n<h2>¿A qué huele?</h2>\n<div class=\"facetas\" role=\"group\" aria-label=\"Facetas del perfume\">\n<button type=\"button\" data-f=\"hoja\" aria-pressed=\"true\">Hoja</button>\n<button type=\"button\" data-f=\"agua\" aria-pressed=\"false\">Agua</button>\n<button type=\"button\" data-f=\"piedra\" aria-pressed=\"false\">Piedra</button>\n<button type=\"button\" data-f=\"tierra\" aria-pressed=\"false\">Tierra</button>\n</div>\n<div id=\"panel\" aria-live=\"polite\"><h3 id=\"nombre\"></h3><p id=\"momento\"></p><p id=\"texto\"></p></div>\n<h2>En qué punto está</h2>\n<ol>\n<li class=\"hecho\">Escena, nombre de trabajo y fórmula sobre el papel.</li>\n<li class=\"falta\">Pesar los primeros ensayos y olerlos tras 48 horas.</li>\n<li class=\"falta\">Evaluación de seguridad firmada por un profesional cualificado.</li>\n<li class=\"falta\">Etiqueta con ingredientes, alérgenos y persona responsable.</li>\n</ol>\n<p>Todavía no se vende ni se reserva. Esta página no guarda ningún dato.</p>\n</main>\n<script>\nconst facetas = {\n  hoja: ['Hoja', 'Primeros minutos', 'Verde partido, como una rama que alguien acaba de doblar. Avisa de la lluvia antes de que suene.'],\n  agua: ['Agua', 'Primeros minutos', 'La gota gruesa y el aire que la trae. Fresca, sin parecer mar.'],\n  piedra: ['Piedra', 'Hacia la primera hora', 'Baldosa que ha estado todo el día al sol. Tibia, mineral, seca por debajo.'],\n  tierra: ['Tierra', 'Lo que queda', 'Maceta recién mojada y raíz de vetiver. Una traza mínima: con más, olería a remolacha.']\n};\nconst botones = document.querySelectorAll('button[data-f]');\nfunction mostrar(clave) {\n  const [nombre, momento, texto] = facetas[clave];\n  document.getElementById('nombre').textContent = nombre;\n  document.getElementById('momento').textContent = momento;\n  document.getElementById('texto').textContent = texto;\n  botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === clave)));\n}\nbotones.forEach((b) => b.addEventListener('click', () => mostrar(b.dataset.f)));\nmostrar('hoja');\n</script>\n</body>\n</html>",
+  "launch-plan": "# Plan de lanzamiento por etapas\n\nNinguna etapa vende antes de que exista un informe de seguridad firmado. Los umbrales marcados como propuesta los confirma el fundador.\n\n## Etapa 1: escucha\n\n| Condición de entrada | Contenido | Responsable | Señal | Umbral |\n| --- | --- | --- | --- | --- |\n| Un ensayo estable tras 48 horas | Tiras de olor sin nombre ni historia | Perfumista | Personas que dicen lluvia o tierra mojada sin pista | Propuesta: 6 de 10 |\n\nDecisión: si no se alcanza, se cambia la fórmula, no el mensaje.\n\n## Etapa 2: interés\n\n| Condición de entrada | Contenido | Responsable | Señal | Umbral |\n| --- | --- | --- | --- | --- |\n| Historia y etiqueta aprobadas por el fundador | Página de presentación y texto de caja | Marca | Personas que piden oler una muestra | Lo fija el fundador |\n\nLa página no vende y no recoge datos. Las peticiones llegan en persona o por el canal que elija el fundador.\n\n## Etapa 3: preparación\n\n| Condición de entrada | Contenido | Responsable | Señal | Umbral |\n| --- | --- | --- | --- | --- |\n| Fórmula congelada | Informe de seguridad, alérgenos, estabilidad y envase | Evaluador externo y persona responsable | Filas pendientes en la lista de cumplimiento | Cero |\n\n## Etapa 4: primera venta pequeña\n\n| Condición de entrada | Contenido | Responsable | Señal | Umbral |\n| --- | --- | --- | --- | --- |\n| Etapa 3 completa y decisión escrita del fundador | Serie corta, con la escena del patio como único mensaje | Fundador | Personas que repiten compra | Lo fija el fundador |\n\n## Mensaje\n\nSe dice qué lluvia es: suelo caliente, no bosque frío ni mar. Se explica que es una lluvia para llevar a diario y no una copia literal de la tierra.\n\n## Lo que no se sabe\n\n- Precio y coste: no hay datos registrados.\n- Tamaño de la serie: depende del envase y del laboratorio.\n- Disponibilidad del nombre como marca: sin comprobar.",
+  "safety-dossier": "# Lista de seguridad y cumplimiento\n\nEste documento ordena trabajo pendiente. No afirma que la fórmula sea segura ni que cumpla la norma. Solo un evaluador de seguridad cualificado, externo a este proyecto, puede concluirlo y firmarlo.\n\n## Obligaciones apoyadas en las fuentes registradas\n\n| Punto | Tipo | Evidencia necesaria | Responsable | Estado |\n| --- | --- | --- | --- | --- |\n| Evaluación de seguridad antes de la venta | Ley | Informe conforme al Anexo I sobre la fórmula final | Evaluador cualificado | Pendiente |\n| Persona responsable | Ley | Nombre y dirección en la Unión | Fundador | Pendiente |\n| Alérgenos en la etiqueta | Ley | Cálculo sobre el producto terminado; umbral 0,001 % sin aclarado | Especialista y proveedor | Pendiente |\n\n## Puntos por confirmar fuera de las fuentes\n\n| Punto | Tipo | Evidencia necesaria | Responsable | Estado |\n| --- | --- | --- | --- | --- |\n| Límites IFRA de cada material | Estándar del sector | Certificado del proveedor por material | Especialista | Pendiente |\n| Estabilidad | Supuesto | Ensayo con la fórmula final | Laboratorio externo | Pendiente |\n| Compatibilidad con el envase | Supuesto | Ensayo con frasco y bomba reales | Laboratorio externo | Pendiente |\n| Notificación europea del producto | Supuesto | Justificante del registro | Persona responsable | Pendiente |\n\n## Materiales de la fórmula que se revisan primero\n\n- Aceite de vetiver y aceite de pachulí: son naturales complejos; pedir composición de alérgenos por lote.\n- Iso E Super y Helional: confirmar si se declaran y con qué límite en la categoría de perfume.\n- Geosmina: dosis muy baja, pero falta la ficha de seguridad del proveedor.\n\n## Regla de reapertura\n\nCualquier cambio de material, proveedor o dosis devuelve a pendiente las filas de evaluación, alérgenos y estabilidad.\n\nFirma del evaluador de seguridad cualificado: sin firmar."
+ }
+}

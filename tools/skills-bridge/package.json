@@ -1,0 +1,8 @@
+{
+  "name": "factory-skills-bridge",
+  "private": true,
+  "description": "Local bridge from the factory to the skills package API. Installed by scripts/install_components.sh.",
+  "type": "module",
+  "engines": { "node": ">=22.20.0" },
+  "dependencies": { "skills": "1.12.2" }
+}

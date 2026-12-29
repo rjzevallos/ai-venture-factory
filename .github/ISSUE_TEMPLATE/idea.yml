@@ -1,0 +1,14 @@
+name: Idea
+description: Something that you would like to be able to do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to achieve, and what do you do today instead?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Your proposal, if you have one

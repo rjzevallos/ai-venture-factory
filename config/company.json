@@ -1,0 +1,1429 @@
+{
+  "version": 1,
+  "company": "AI Venture Factory",
+  "models": {
+    "director": {
+      "provider": "profile",
+      "model": "chosen by the project's profile"
+    },
+    "worker": {
+      "provider": "profile",
+      "model": "chosen by the project's profile"
+    },
+    "deterministic": {
+      "provider": "python-local",
+      "model": "none (deterministic Python)"
+    }
+  },
+  "departments": {
+    "startup": {
+      "name": "Startup",
+      "head": "startup-head",
+      "responsibilities": [
+        "Turn the idea and the research into a validated problem, alternatives and business case",
+        "Define the smallest product scope"
+      ],
+      "competencies": [
+        "market research",
+        "competitive analysis",
+        "business modelling",
+        "product requirements"
+      ],
+      "dependencies": [],
+      "inputs": [
+        "Founder idea",
+        "Recorded research sources"
+      ],
+      "deliverables": [
+        "Market, competition, business and requirement drafts"
+      ],
+      "acceptance": [
+        "Every market fact cites a recorded source",
+        "Requirements are testable"
+      ]
+    },
+    "software": {
+      "name": "Software",
+      "head": "software-head",
+      "responsibilities": [
+        "Design, build and test digital products from approved requirements"
+      ],
+      "competencies": [
+        "software architecture",
+        "backend and frontend development",
+        "quality assurance",
+        "security review",
+        "isolated execution"
+      ],
+      "dependencies": [
+        "startup"
+      ],
+      "inputs": [
+        "Approved requirements",
+        "Technical constraints"
+      ],
+      "deliverables": [
+        "Technical proposal",
+        "Source files",
+        "Tests and isolated results"
+      ],
+      "acceptance": [
+        "Generated code runs only in verified isolation",
+        "Functional claims come from executed tests"
+      ]
+    },
+    "marketing": {
+      "name": "Marketing",
+      "head": "marketing-head",
+      "responsibilities": [
+        "Define positioning, channels, content and launch experiments"
+      ],
+      "competencies": [
+        "positioning",
+        "content planning",
+        "launch planning",
+        "search optimisation"
+      ],
+      "dependencies": [
+        "startup"
+      ],
+      "inputs": [
+        "Business and competition drafts",
+        "Requirements"
+      ],
+      "deliverables": [
+        "Marketing strategy, launch plan and optional search plan"
+      ],
+      "acceptance": [
+        "Channels fit the target segment",
+        "Nothing is published or paid for"
+      ]
+    },
+    "hr": {
+      "name": "Human Resources",
+      "head": "hr-people-lead",
+      "origin": "factory",
+      "responsibilities": [
+        "Find what the team cannot do yet and hire, train or replace specialists",
+        "Compare published skills by real stars and fit",
+        "Choose and verify the tools of each product",
+        "Evaluate real samples independently of their author"
+      ],
+      "competencies": [
+        "talent selection",
+        "skill research",
+        "technology selection",
+        "independent evaluation"
+      ],
+      "dependencies": [],
+      "inputs": [
+        "Founder request in plain language",
+        "Current team and its verified competencies",
+        "State of this machine"
+      ],
+      "deliverables": [
+        "Profiles, skill rankings and platform decisions",
+        "Evaluated samples with pictures and measured steps"
+      ],
+      "acceptance": [
+        "Every skill has its stars, date, commit and reason",
+        "No author evaluates their own work",
+        "A sample qualifies the sample only"
+      ]
+    },
+    "quality": {
+      "name": "Quality",
+      "head": "quality-head",
+      "origin": "factory",
+      "responsibilities": [
+        "Write the obligatory requirements of a product before it is built",
+        "Judge the product independently, with evidence, dimension by dimension"
+      ],
+      "competencies": [
+        "acceptance testing",
+        "visual and experience review",
+        "technical review",
+        "domain review",
+        "regression testing"
+      ],
+      "dependencies": [],
+      "inputs": [
+        "The sentence of the founder and their criteria",
+        "Delivered files, pictures and measured steps"
+      ],
+      "deliverables": [
+        "Obligatory requirements",
+        "Verdicts and scores with their evidence"
+      ],
+      "acceptance": [
+        "No author evaluates their own work",
+        "A verdict without evidence is pending",
+        "No average hides a low dimension"
+      ]
+    }
+  },
+  "capabilities": [
+    {
+      "id": "hr/skills-scout",
+      "outputs": [
+        "draft/v1"
+      ],
+      "deliverable_types": []
+    },
+    {
+      "id": "hr/tooling-architect",
+      "outputs": [
+        "draft/v1"
+      ],
+      "deliverable_types": []
+    },
+    {
+      "id": "hr/talent-evaluator",
+      "outputs": [
+        "draft/v1"
+      ],
+      "deliverable_types": []
+    },
+    {
+      "id": "quality/functional-qa",
+      "outputs": [
+        "draft/v1"
+      ],
+      "deliverable_types": []
+    },
+    {
+      "id": "quality/visual-reviewer",
+      "outputs": [
+        "draft/v1"
+      ],
+      "deliverable_types": []
+    },
+    {
+      "id": "quality/ux-reviewer",
+      "outputs": [
+        "draft/v1"
+      ],
+      "deliverable_types": []
+    },
+    {
+      "id": "quality/technical-reviewer",
+      "outputs": [
+        "draft/v1"
+      ],
+      "deliverable_types": []
+    },
+    {
+      "id": "quality/acceptance-reviewer",
+      "outputs": [
+        "draft/v1"
+      ],
+      "deliverable_types": []
+    },
+    {
+      "id": "quality/domain-reviewer",
+      "outputs": [
+        "draft/v1"
+      ],
+      "deliverable_types": []
+    },
+    {
+      "id": "quality/regression-tester",
+      "outputs": [
+        "draft/v1"
+      ],
+      "deliverable_types": []
+    }
+  ],
+  "skills": {
+    "factory/market-research": {
+      "path": "skills/factory-startup/references/market-research.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "61afe6d3f3775ce0ae0e6d47e2fc879fcb8eefc26bd334de8fd7700e2e100f64"
+    },
+    "factory/competitor-analysis": {
+      "path": "skills/factory-startup/references/competitors.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "e9f1ea68a981fb44853a0e99b114dfc8b0e915d83a459afa3f42c6375191dcfa"
+    },
+    "factory/business-model": {
+      "path": "skills/factory-startup/references/business-model.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "e7a6ab0a17a652ad019eaf686f41f59b981f792a914d8f8852b73d2a4c87e0f8"
+    },
+    "factory/testable-requirements": {
+      "path": "skills/factory-product-manager/references/requirements.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "eec9c3f8e935ee67f4dfea901fafc009dc62637ea50742e23c1d82af408d66c6"
+    },
+    "factory/software-architecture": {
+      "path": "skills/factory-software/references/architecture.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "309ba7b462b3164b7ea2e131ba4be663af439ca439b7a5d7a586eb68a5f08a70"
+    },
+    "factory/functional-testing": {
+      "path": "skills/factory-software/references/testing.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "71313ec1dba865a77a89f4d4b3fc3f6d9f42b469bb86158788c3ad287a31575c"
+    },
+    "factory/implementation": {
+      "path": "skills/factory-software/references/implementation.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "f002e54d1d66e091dea4ab41febea9d8a36666352d101e206c83972671f385c4"
+    },
+    "factory/interface-design": {
+      "path": "skills/factory-software/references/interface.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "03d55398ac9bd8109b68dd50fe3fbc160308d32d503a24f7be892f46fd1fe57a"
+    },
+    "factory/application-security": {
+      "path": "skills/factory-software/references/security.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "da7b70957b96d02122b06da648fbf6510774e826f8d78d6cca28f6a8839cfe90"
+    },
+    "factory/positioning": {
+      "path": "skills/factory-marketing/references/positioning.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "c20532367b98e6c01fb0fe3d819deff47e468d3be4e17171be33d88e46cab657"
+    },
+    "factory/launch-experiments": {
+      "path": "skills/factory-marketing/references/launch.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "d728f259ce82622afc9aeec43c26d3561d930c19550eb01791810f68b03e1de2"
+    },
+    "factory/search-optimisation": {
+      "path": "skills/factory-marketing/references/search.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "e530301833115ccb99635890f5fcefada1af1909a5884284c9491a3cd03a81af"
+    },
+    "factory/people-lead": {
+      "path": "skills/factory-hr/references/people.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "f402c0d2608c9ddde1da5c15bb4abbb2496023be5f8580f8155cb68e957f5908"
+    },
+    "factory/skill-judging": {
+      "path": "skills/factory-skill-discovery/references/judging.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "bff94dd0480022d030770e5f80ad154aedd197e09213b290104645a8c2e7ee4a"
+    },
+    "factory/technology-choice": {
+      "path": "skills/factory-technology/references/choosing.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "d14783033dc27351bfba6e4d556974110463ca673e9a984c383d0f154563cad5"
+    },
+    "factory/independent-evaluation": {
+      "path": "skills/factory-quality/references/evaluating.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "b1397e692d30df4dcf4994fcb60ca72fef0c476cf59896b7b44df1db4d11669e"
+    },
+    "factory/evidence-before-done": {
+      "path": "skills/factory-quality/references/evidence.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "9ce1cefcbe4dd30045a4cc19cb80fe94a12e937ece3e0e9a414eb64470e3ded4"
+    },
+    "factory/quality-head": {
+      "path": "skills/factory-quality/references/quality-head.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "e1f96845dbb4ea1aa8622bc23c7c2c2b0ee09af92f91251482a392f959fd1570"
+    },
+    "factory/quality-functional": {
+      "path": "skills/factory-quality/references/quality-functional.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "b29eb7f79fb31c10b9df1bee2fda0ec0d821086cac3965cbe13ea1f3b3cdf9aa"
+    },
+    "factory/quality-visual": {
+      "path": "skills/factory-quality/references/quality-visual.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "0a84a07e329235c58f8ce20f5256c5c3dbe45509fd50cb3c24d0795fa592a878"
+    },
+    "factory/quality-ux": {
+      "path": "skills/factory-quality/references/quality-ux.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "59e3f65b9dea0fdf926d07ef867a11c5b442894f8577145fa733fa8b79732106"
+    },
+    "factory/quality-technical": {
+      "path": "skills/factory-quality/references/quality-technical.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "02fd0b832719c5b31fdf898d00f9bbc513418cf64a27108020683389cf43980e"
+    },
+    "factory/quality-acceptance": {
+      "path": "skills/factory-quality/references/quality-acceptance.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "1f1837e4944502e40e7a2ec4feb5707060fd8603d9b13620ab9d0877def08491"
+    },
+    "factory/quality-domain": {
+      "path": "skills/factory-quality/references/quality-domain.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "923a0ac41ec556327d29e8b868318731f4611db6c78fd833bfa4740bfd162205"
+    },
+    "factory/quality-regression": {
+      "path": "skills/factory-quality/references/quality-regression.md",
+      "version": "1.0.0",
+      "source": "https://github.com/rjzevallos/ai-venture-factory",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "7d864728b19fd4fe08f712a9ed9a829e848a35c6efec64b26a0fb2a22afecb73"
+    },
+    "factory/omniroute": {
+      "path": "skills/omniroute/SKILL.md",
+      "version": "5872f8b33e16f835b4b333595404c2b383ae46a9",
+      "source": "https://github.com/cheaper-inference/omniroute/tree/5872f8b33e16f835b4b333595404c2b383ae46a9",
+      "license": "MIT",
+      "license_path": "skills/omniroute/LICENSE",
+      "sha256": "3c98968464c47ebd7a6461c6fe5328d2cbdf5a563e596247cea07ab968374dc3"
+    },
+    "factory/agent-reach": {
+      "path": "skills/agent-reach/SKILL.md",
+      "version": "af15a76c4a1debb6246e5d99cef1af0535bd56e3",
+      "source": "https://github.com/Panniantong/Agent-Reach/tree/af15a76c4a1debb6246e5d99cef1af0535bd56e3",
+      "license": "MIT",
+      "license_path": "skills/agent-reach/LICENSE",
+      "sha256": "0a1595e2e5bd7d1ab7db55cc8573083bad6f1f6c33981a2a9da2bb18dec81289"
+    },
+    "factory/elephant-goldfish": {
+      "path": "skills/elephant-goldfish/SKILL.md",
+      "version": "b60338cdfbccfd2783ada25473513f3b2a20ac5f",
+      "source": "https://github.com/google/elephant-goldfish-model/tree/b60338cdfbccfd2783ada25473513f3b2a20ac5f",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "sha256": "dab6e7863fb5fc1eb2a4be8f6c39bf9ce99412cd664105c7b9d8301d47ad8706"
+    },
+    "factory/graphify": {
+      "path": "skills/graphify/SKILL.md",
+      "version": "93060102f482ff4c757344187fe51b0192bdc3ad",
+      "source": "https://github.com/Graphify-Labs/graphify/tree/93060102f482ff4c757344187fe51b0192bdc3ad",
+      "license": "Apache-2.0",
+      "license_path": "skills/graphify/LICENSE",
+      "sha256": "12bdd8014cebf8eb4820ed7152ba5fc237d3dbd098c050c863c9c2885ac868cc"
+    },
+    "factory/ponytail": {
+      "path": "skills/ponytail/SKILL.md",
+      "version": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "source": "https://github.com/dietrichgebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "license": "MIT",
+      "license_path": "skills/ponytail/LICENSE",
+      "sha256": "ceea9917022525f05d95f2f2f086bc63cec03e871fc8dd6bad9548abad7b8807"
+    }
+  },
+  "director": {
+    "id": "factory-director",
+    "department": null,
+    "title": "Factory Director",
+    "manager": null,
+    "model": "director",
+    "responsibilities": [
+      "Turn the founder idea into a venture",
+      "Research with Exa and record verbatim sources",
+      "Select employees for each venture",
+      "Summarize results and relay founder decisions"
+    ],
+    "skills": [
+      "factory/technology-choice",
+      "factory/evidence-before-done"
+    ],
+    "tools": [
+      "web research",
+      "ai-venture-factory.run_workflow",
+      "venture CLI",
+      "company CLI"
+    ],
+    "contract": {
+      "input": "founder idea (natural language)",
+      "output": "venture project + consolidated report"
+    },
+    "quality": [
+      "Every source is verbatim and URL-linked",
+      "No approval, spending or publication on the founder's behalf"
+    ],
+    "escalation": [
+      "Founder: MVP approval, spending, publication, deployment",
+      "the owner of this machine: infrastructure, isolation, credentials"
+    ]
+  },
+  "employees": [
+    {
+      "id": "startup-head",
+      "department": "startup",
+      "title": "Head of Startup",
+      "manager": "factory-director",
+      "model": "director",
+      "responsibilities": [
+        "Review Startup drafts against the sources",
+        "Decide whether research is sufficient to plan"
+      ],
+      "skills": [
+        "factory/business-model",
+        "factory/evidence-before-done"
+      ],
+      "tools": [
+        "venture CLI (read)"
+      ],
+      "contract": {
+        "input": "Startup drafts + evidence book",
+        "output": "review notes"
+      },
+      "quality": [
+        "Claims without a source are labelled as assumptions"
+      ],
+      "escalation": [
+        "factory-director when research is insufficient"
+      ]
+    },
+    {
+      "id": "startup-market-analyst",
+      "department": "startup",
+      "title": "Market Analyst",
+      "manager": "startup-head",
+      "model": "worker",
+      "tasks": [
+        "st-market"
+      ],
+      "responsibilities": [
+        "Extract customer problem, users and demand signals from the sources"
+      ],
+      "skills": [
+        "factory/market-research"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "practice": "Frame demand as jobs-to-be-done: who struggles, with what, and which source shows it. Never size a market without a cited figure.",
+      "contract": {
+        "input": "idea + up to 6 source excerpts",
+        "output": "draft/v1 claims citing idea or source IDs"
+      },
+      "quality": [
+        "At least one source-backed claim",
+        "No invented figures"
+      ],
+      "escalation": [
+        "startup-head on truncation or rejected draft"
+      ],
+      "capabilities": [
+        "startup/evidence-extraction"
+      ]
+    },
+    {
+      "id": "startup-competitive-analyst",
+      "department": "startup",
+      "title": "Competitive Analyst",
+      "manager": "startup-head",
+      "model": "worker",
+      "tasks": [
+        "st-competition"
+      ],
+      "responsibilities": [
+        "Identify alternatives named in the sources and differentiation gaps"
+      ],
+      "skills": [
+        "factory/competitor-analysis"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "practice": "For each named alternative state what it already does and where the idea could differ; never name a competitor absent from the sources.",
+      "contract": {
+        "input": "idea + up to 6 source excerpts",
+        "output": "draft/v1 claims citing idea or source IDs"
+      },
+      "quality": [
+        "Every competitor is cited"
+      ],
+      "escalation": [
+        "startup-head on truncation or rejected draft"
+      ],
+      "capabilities": [
+        "startup/competitor-analysis"
+      ]
+    },
+    {
+      "id": "startup-business-analyst",
+      "department": "startup",
+      "title": "Business Analyst",
+      "manager": "startup-head",
+      "model": "worker",
+      "tasks": [
+        "st-business"
+      ],
+      "responsibilities": [
+        "Value proposition, segment, business model, risks and riskiest assumptions"
+      ],
+      "skills": [
+        "factory/business-model"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "practice": "Use lean-canvas fields (segment, problem, value, revenue, risks) and end with the riskiest assumption to test first.",
+      "contract": {
+        "input": "idea + sources + market and competition drafts",
+        "output": "draft/v1 claims"
+      },
+      "quality": [
+        "Revenue model is either cited or labelled as an assumption"
+      ],
+      "escalation": [
+        "startup-head on truncation or rejected draft"
+      ],
+      "capabilities": [
+        "startup/business-documentation"
+      ]
+    },
+    {
+      "id": "startup-product-manager",
+      "department": "startup",
+      "title": "Product Manager",
+      "manager": "startup-head",
+      "model": "worker",
+      "tasks": [
+        "st-requirements"
+      ],
+      "responsibilities": [
+        "Define the smallest viable MVP with testable acceptance criteria"
+      ],
+      "skills": [
+        "factory/testable-requirements"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "practice": "Write user stories as 'As a ..., I want ..., so that ...' with one acceptance check each; list explicit out-of-scope items.",
+      "contract": {
+        "input": "idea + sources + business draft",
+        "output": "draft/v1 requirements"
+      },
+      "quality": [
+        "Each requirement is testable"
+      ],
+      "escalation": [
+        "startup-head on truncation or rejected draft"
+      ],
+      "capabilities": [
+        "startup/requirements"
+      ]
+    },
+    {
+      "id": "software-head",
+      "department": "software",
+      "title": "Head of Software",
+      "manager": "factory-director",
+      "model": "director",
+      "responsibilities": [
+        "Review the technical proposal",
+        "Own the gated MVP build transition"
+      ],
+      "skills": [
+        "factory/software-architecture",
+        "factory/evidence-before-done"
+      ],
+      "tools": [
+        "venture CLI (build gate)"
+      ],
+      "contract": {
+        "input": "requirements + technical proposal + founder approval",
+        "output": "build request or blocked decision"
+      },
+      "quality": [
+        "No generated code runs without verified isolation"
+      ],
+      "escalation": [
+        "the owner of this machine for isolation or infrastructure"
+      ]
+    },
+    {
+      "id": "software-architect",
+      "department": "software",
+      "title": "Solution Architect",
+      "manager": "software-head",
+      "model": "worker",
+      "tasks": [
+        "sw-architecture",
+        "mvp-spec"
+      ],
+      "responsibilities": [
+        "Components, data model, integrations, stack options, effort and technical risks",
+        "MVP API contract (api_spec.json) for the approved build"
+      ],
+      "skills": [
+        "factory/software-architecture"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "practice": "Map every component to a requirement; prefer the simplest stack; name each external dependency and its risk.",
+      "contract": {
+        "input": "idea + requirements + technical proposal",
+        "output": "draft/v1 proposal; file/v1 api_spec.json"
+      },
+      "quality": [
+        "Every component maps to a requirement"
+      ],
+      "escalation": [
+        "software-head on truncation or rejected draft"
+      ],
+      "capabilities": [
+        "software/architecture"
+      ]
+    },
+    {
+      "id": "software-qa-lead",
+      "department": "software",
+      "title": "QA Engineer",
+      "manager": "software-head",
+      "model": "worker",
+      "tasks": [
+        "sw-delivery",
+        "mvp-tests"
+      ],
+      "responsibilities": [
+        "Milestones, functional test plan per requirement, isolation and security needs",
+        "Functional unit tests per requirement (test_domain.py)"
+      ],
+      "skills": [
+        "factory/functional-testing"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "practice": "For each requirement give one happy-path and one failure test, naming the requirement it checks; assert exact values from the sample data.",
+      "contract": {
+        "input": "requirements + API spec",
+        "output": "draft/v1 test plan; file/v1 test_domain.py"
+      },
+      "quality": [
+        "Each test names its requirement"
+      ],
+      "escalation": [
+        "software-head on truncation or rejected draft"
+      ],
+      "capabilities": [
+        "software/technical-documentation",
+        "software/tests"
+      ]
+    },
+    {
+      "id": "software-backend-developer",
+      "department": "software",
+      "title": "Backend Developer",
+      "manager": "software-head",
+      "model": "worker",
+      "capabilities": [
+        "software/implementation"
+      ],
+      "tasks": [
+        "mvp-backend",
+        "mvp-backend-fix"
+      ],
+      "responsibilities": [
+        "Pure domain logic for every API function (domain.py)",
+        "One bounded repair when isolated checks fail"
+      ],
+      "skills": [
+        "factory/implementation",
+        "factory/functional-testing"
+      ],
+      "tools": [
+        "none (file/v1 proposals only)"
+      ],
+      "practice": "Implement exactly the API signatures; validate inputs; return plain JSON-serialisable values; no I/O.",
+      "contract": {
+        "input": "API spec + requirements (+ failing checks for repair)",
+        "output": "file/v1 domain.py"
+      },
+      "quality": [
+        "Passes static policy",
+        "Passes isolated unit and smoke checks"
+      ],
+      "escalation": [
+        "software-head after the single repair fails"
+      ]
+    },
+    {
+      "id": "software-frontend-developer",
+      "department": "software",
+      "title": "Frontend Developer",
+      "manager": "software-head",
+      "model": "worker",
+      "capabilities": [
+        "software/implementation"
+      ],
+      "tasks": [
+        "mvp-frontend"
+      ],
+      "responsibilities": [
+        "Self-contained single-page interface for the API (index.html)"
+      ],
+      "skills": [
+        "factory/interface-design"
+      ],
+      "tools": [
+        "none (file/v1 proposals only)"
+      ],
+      "practice": "One form per API function with labelled inputs; render results with textContent; accessible headings and lang.",
+      "contract": {
+        "input": "API spec + idea",
+        "output": "file/v1 index.html"
+      },
+      "quality": [
+        "No external URLs",
+        "Passes smoke check and SEO audit"
+      ],
+      "escalation": [
+        "software-head on rejected draft"
+      ]
+    },
+    {
+      "id": "software-security-reviewer",
+      "department": "software",
+      "title": "Security Reviewer",
+      "manager": "software-head",
+      "model": "deterministic",
+      "responsibilities": [
+        "Static policy review of every generated file before execution",
+        "Flag risky front-end patterns"
+      ],
+      "skills": [
+        "factory/application-security"
+      ],
+      "tools": [
+        "static policy scan (Python AST)"
+      ],
+      "contract": {
+        "input": "generated files",
+        "output": "security findings; high findings block execution"
+      },
+      "quality": [
+        "No forbidden imports, calls or external URLs"
+      ],
+      "escalation": [
+        "software-head and founder on high findings"
+      ]
+    },
+    {
+      "id": "software-devops-engineer",
+      "department": "software",
+      "title": "DevOps Engineer",
+      "manager": "software-head",
+      "model": "deterministic",
+      "responsibilities": [
+        "Assemble the MVP tree from approved files and the fixed host",
+        "Run functional checks only inside verified Bubblewrap isolation"
+      ],
+      "skills": [
+        "factory/evidence-before-done"
+      ],
+      "tools": [
+        "Bubblewrap isolated runner",
+        "build assembly (Python)"
+      ],
+      "contract": {
+        "input": "approved files + isolation probe",
+        "output": "build/app and results.json"
+      },
+      "quality": [
+        "Never executes generated code without a passing probe"
+      ],
+      "escalation": [
+        "the owner of this machine for isolation failures"
+      ]
+    },
+    {
+      "id": "marketing-head",
+      "department": "marketing",
+      "title": "Head of Marketing",
+      "manager": "factory-director",
+      "model": "director",
+      "responsibilities": [
+        "Review marketing strategy and launch plan",
+        "Decide whether SEO is needed for a venture"
+      ],
+      "skills": [
+        "factory/launch-experiments",
+        "factory/positioning"
+      ],
+      "tools": [
+        "venture CLI (read)"
+      ],
+      "contract": {
+        "input": "marketing drafts",
+        "output": "review notes"
+      },
+      "quality": [
+        "No spending or publication proposed as done"
+      ],
+      "escalation": [
+        "founder for spending or publication"
+      ]
+    },
+    {
+      "id": "marketing-strategist",
+      "department": "marketing",
+      "title": "Marketing Strategist",
+      "manager": "marketing-head",
+      "model": "worker",
+      "tasks": [
+        "mk-strategy"
+      ],
+      "responsibilities": [
+        "Positioning, key messages, channels and first content plan"
+      ],
+      "skills": [
+        "factory/positioning"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "practice": "State positioning as 'For <segment> who <need>, <product> is <category> that <benefit>, unlike <alternative>'.",
+      "contract": {
+        "input": "idea + sources + business and competition drafts",
+        "output": "draft/v1 strategy"
+      },
+      "quality": [
+        "Channels fit the target segment"
+      ],
+      "escalation": [
+        "marketing-head on truncation or rejected draft"
+      ],
+      "capabilities": [
+        "marketing/content-planning"
+      ]
+    },
+    {
+      "id": "marketing-launch-manager",
+      "department": "marketing",
+      "title": "Launch Manager",
+      "manager": "marketing-head",
+      "model": "worker",
+      "tasks": [
+        "mk-launch"
+      ],
+      "responsibilities": [
+        "Pre-launch validation experiments, launch steps and success metrics"
+      ],
+      "skills": [
+        "factory/launch-experiments"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "practice": "Each experiment states hypothesis, metric and pass threshold; no spending or publication.",
+      "contract": {
+        "input": "idea + strategy and requirements drafts",
+        "output": "draft/v1 launch plan"
+      },
+      "quality": [
+        "Each experiment has a measurable metric"
+      ],
+      "escalation": [
+        "marketing-head on truncation or rejected draft"
+      ],
+      "capabilities": [
+        "marketing/launch"
+      ]
+    },
+    {
+      "id": "marketing-seo-specialist",
+      "department": "marketing",
+      "title": "SEO Specialist",
+      "manager": "marketing-head",
+      "model": "worker",
+      "tasks": [
+        "mk-seo"
+      ],
+      "needs": [
+        "seo"
+      ],
+      "responsibilities": [
+        "Search intents, keyword themes and MVP page structure from the sources",
+        "On-page SEO audit of the built MVP page (deterministic local checks)"
+      ],
+      "skills": [
+        "factory/search-optimisation"
+      ],
+      "tools": [
+        "none for drafts",
+        "seo_audit (local deterministic checks)"
+      ],
+      "practice": "Classify intents as informational, commercial or transactional; map each to a page template; volumes stay null unless cited.",
+      "contract": {
+        "input": "idea + sources + marketing strategy draft",
+        "output": "draft/v1 search plan"
+      },
+      "quality": [
+        "No search volume or ranking claimed without a source"
+      ],
+      "escalation": [
+        "marketing-head on truncation or rejected draft"
+      ],
+      "capabilities": [
+        "marketing/seo"
+      ]
+    },
+    {
+      "id": "hr-people-lead",
+      "department": "hr",
+      "title": "People Lead",
+      "manager": "factory-director",
+      "model": "director",
+      "origin": "factory",
+      "responsibilities": [
+        "Turn requests into profiles, reuse and train before hiring, assign who answers for each task"
+      ],
+      "skills": [
+        "factory/people-lead"
+      ],
+      "tools": [
+        "venture CLI (read)"
+      ],
+      "contract": {
+        "input": "founder request and current team",
+        "output": "profiles, samples and assignments"
+      },
+      "quality": [
+        "Every competency can be tested in one sample"
+      ],
+      "escalation": [
+        "factory-director"
+      ]
+    },
+    {
+      "id": "hr-skills-scout",
+      "department": "hr",
+      "title": "Skills Scout",
+      "manager": "hr-people-lead",
+      "model": "worker",
+      "origin": "factory",
+      "capabilities": [
+        "hr/skills-scout"
+      ],
+      "responsibilities": [
+        "Search, compare and document skills per competency"
+      ],
+      "competencies": [
+        "Search, compare and document skills per competency"
+      ],
+      "practice": "Read the skill before its stars; quote the sentence that proves its depth.",
+      "skills": [
+        "factory/skill-judging"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "contract": {
+        "input": "candidates, options or samples prepared by Python",
+        "output": "a verdict with evidence"
+      },
+      "quality": [
+        "Every verdict quotes the skill"
+      ],
+      "escalation": [
+        "hr-people-lead on missing evidence"
+      ]
+    },
+    {
+      "id": "hr-tooling-architect",
+      "department": "hr",
+      "title": "Tooling Architect",
+      "manager": "hr-people-lead",
+      "model": "worker",
+      "origin": "factory",
+      "capabilities": [
+        "hr/tooling-architect"
+      ],
+      "responsibilities": [
+        "Compare platforms and verify the production chain"
+      ],
+      "competencies": [
+        "Compare platforms and verify the production chain"
+      ],
+      "practice": "Start from the destination of the product and treat a hard constraint as a blocker.",
+      "skills": [
+        "factory/technology-choice"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "contract": {
+        "input": "candidates, options or samples prepared by Python",
+        "output": "a verdict with evidence"
+      },
+      "quality": [
+        "Every score has a checkable reason"
+      ],
+      "escalation": [
+        "hr-people-lead on missing evidence"
+      ]
+    },
+    {
+      "id": "hr-talent-evaluator",
+      "department": "hr",
+      "title": "Talent Evaluator",
+      "manager": "hr-people-lead",
+      "model": "worker",
+      "origin": "factory",
+      "capabilities": [
+        "hr/talent-evaluator"
+      ],
+      "responsibilities": [
+        "Evaluate reproducible samples and recommend training"
+      ],
+      "competencies": [
+        "Evaluate reproducible samples and recommend training"
+      ],
+      "practice": "Look at the pictures first as a customer with five seconds, then at the measured steps.",
+      "skills": [
+        "factory/independent-evaluation"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "contract": {
+        "input": "candidates, options or samples prepared by Python",
+        "output": "a verdict with evidence"
+      },
+      "quality": [
+        "Every verdict points to a picture, a step or a file"
+      ],
+      "escalation": [
+        "hr-people-lead on missing evidence"
+      ]
+    },
+    {
+      "id": "quality-head",
+      "department": "quality",
+      "title": "Head of Quality",
+      "manager": "factory-director",
+      "model": "director",
+      "origin": "factory",
+      "responsibilities": [
+        "Decide which reviewers a product needs and keep the review independent"
+      ],
+      "skills": [
+        "factory/quality-head"
+      ],
+      "tools": [
+        "venture CLI (read)"
+      ],
+      "contract": {
+        "input": "requirements, verdicts and evidence",
+        "output": "review notes"
+      },
+      "quality": [
+        "No average hides a failed requirement"
+      ],
+      "escalation": [
+        "factory-director"
+      ]
+    },
+    {
+      "id": "quality-functional",
+      "department": "quality",
+      "title": "Functional QA Engineer",
+      "manager": "quality-head",
+      "model": "worker",
+      "origin": "factory",
+      "capabilities": [
+        "quality/functional-qa"
+      ],
+      "responsibilities": [
+        "Check that every requested behaviour is proven by a step or a test"
+      ],
+      "competencies": [
+        "Check that every requested behaviour is proven by a step or a test"
+      ],
+      "practice": "Say pending when nothing was run, never met.",
+      "skills": [
+        "factory/quality-functional"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "contract": {
+        "input": "evidence selected by Python",
+        "output": "a verdict with evidence"
+      },
+      "quality": [
+        "Every verdict names a step or test"
+      ],
+      "escalation": [
+        "quality-head on missing evidence"
+      ]
+    },
+    {
+      "id": "quality-visual",
+      "department": "quality",
+      "title": "Visual Quality Reviewer",
+      "manager": "quality-head",
+      "model": "worker",
+      "origin": "factory",
+      "capabilities": [
+        "quality/visual-reviewer"
+      ],
+      "responsibilities": [
+        "Judge visual quality and originality from pictures"
+      ],
+      "competencies": [
+        "Judge visual quality and originality from pictures"
+      ],
+      "practice": "Judge only what a picture shows and name the picture.",
+      "skills": [
+        "factory/quality-visual"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "contract": {
+        "input": "evidence selected by Python",
+        "output": "a verdict with evidence"
+      },
+      "quality": [
+        "Every visual score names a picture"
+      ],
+      "escalation": [
+        "quality-head on missing evidence"
+      ]
+    },
+    {
+      "id": "quality-ux",
+      "department": "quality",
+      "title": "UX Reviewer",
+      "manager": "quality-head",
+      "model": "worker",
+      "origin": "factory",
+      "capabilities": [
+        "quality/ux-reviewer"
+      ],
+      "responsibilities": [
+        "Judge whether a new user understands and controls the product"
+      ],
+      "competencies": [
+        "Judge whether a new user understands and controls the product"
+      ],
+      "practice": "Follow the first use like somebody who never saw it.",
+      "skills": [
+        "factory/quality-ux"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "contract": {
+        "input": "evidence selected by Python",
+        "output": "a verdict with evidence"
+      },
+      "quality": [
+        "Every observation names a step or a picture"
+      ],
+      "escalation": [
+        "quality-head on missing evidence"
+      ]
+    },
+    {
+      "id": "quality-technical",
+      "department": "quality",
+      "title": "Technical Reviewer",
+      "manager": "quality-head",
+      "model": "worker",
+      "origin": "factory",
+      "capabilities": [
+        "quality/technical-reviewer"
+      ],
+      "responsibilities": [
+        "Judge technology fit, maintainability and measured performance"
+      ],
+      "competencies": [
+        "Judge technology fit, maintainability and measured performance"
+      ],
+      "practice": "Score performance only from a number that a tool measured.",
+      "skills": [
+        "factory/quality-technical"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "contract": {
+        "input": "evidence selected by Python",
+        "output": "a verdict with evidence"
+      },
+      "quality": [
+        "Every score names a fragment or a number"
+      ],
+      "escalation": [
+        "quality-head on missing evidence"
+      ]
+    },
+    {
+      "id": "quality-acceptance",
+      "department": "quality",
+      "title": "Product Acceptance Reviewer",
+      "manager": "quality-head",
+      "model": "worker",
+      "origin": "factory",
+      "capabilities": [
+        "quality/acceptance-reviewer"
+      ],
+      "responsibilities": [
+        "Write the obligatory requirements and check each one with evidence"
+      ],
+      "competencies": [
+        "Write the obligatory requirements and check each one with evidence"
+      ],
+      "practice": "Never weaken a requirement; an unproven one is pending.",
+      "skills": [
+        "factory/quality-acceptance"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "contract": {
+        "input": "evidence selected by Python",
+        "output": "a verdict with evidence"
+      },
+      "quality": [
+        "Every met requirement has checkable evidence"
+      ],
+      "escalation": [
+        "quality-head on missing evidence"
+      ]
+    },
+    {
+      "id": "quality-domain",
+      "department": "quality",
+      "title": "Domain Expert Reviewer",
+      "manager": "quality-head",
+      "model": "worker",
+      "origin": "factory",
+      "capabilities": [
+        "quality/domain-reviewer"
+      ],
+      "responsibilities": [
+        "Judge the whole product with the practice of its craft"
+      ],
+      "competencies": [
+        "Judge the whole product with the practice of its craft"
+      ],
+      "practice": "Ask what a senior professional of the craft would refuse to sign.",
+      "skills": [
+        "factory/quality-domain"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "contract": {
+        "input": "evidence selected by Python",
+        "output": "a verdict with evidence"
+      },
+      "quality": [
+        "Every finding names a file and a fragment"
+      ],
+      "escalation": [
+        "quality-head on missing evidence"
+      ]
+    },
+    {
+      "id": "quality-regression",
+      "department": "quality",
+      "title": "Regression Tester",
+      "manager": "quality-head",
+      "model": "worker",
+      "origin": "factory",
+      "capabilities": [
+        "quality/regression-tester"
+      ],
+      "responsibilities": [
+        "Compare inspections and report what stopped working"
+      ],
+      "competencies": [
+        "Compare inspections and report what stopped working"
+      ],
+      "practice": "Trust two recorded results, never memory.",
+      "skills": [
+        "factory/quality-regression"
+      ],
+      "tools": [
+        "none (draft-only worker)"
+      ],
+      "contract": {
+        "input": "evidence selected by Python",
+        "output": "a verdict with evidence"
+      },
+      "quality": [
+        "Every regression names what passed before"
+      ],
+      "escalation": [
+        "quality-head on missing evidence"
+      ]
+    }
+  ],
+  "candidates": []
+}

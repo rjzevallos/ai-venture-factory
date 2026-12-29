@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -130 1400 1360" role="img" aria-labelledby="titulo descripcion" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#22282d">
+  <title id="titulo">Sección norte-sur de la vivienda conceptual</title>
+  <desc id="descripcion">Sección con dos plantas de 2,70 m libres, altura total de 6,30 m, aleros sur de 0,60 m, escalera esquemática y rayos de sol alto y bajo según una latitud supuesta.</desc>
+
+  <rect id="fondo" x="0" y="-130" width="1400" height="1360" fill="#ffffff"/>
+
+  <g id="encabezado">
+    <text x="40" y="-82" font-size="28" font-weight="bold">Sección norte-sur A–A′</text>
+    <text x="40" y="-54" font-size="16" fill="#55606a">Vivienda conceptual de 120 m² construidos en dos plantas · cotas en metros · propuesta por validar por técnico</text>
+  </g>
+
+  <!-- Escala del dibujo: 100 unidades = 1 m. X = 400 + 100·y; Y = 830 − 100·z -->
+  <g id="interiores">
+    <rect x="430" y="230" width="540" height="270" fill="#f6f4ef"/>
+    <rect x="430" y="530" width="540" height="270" fill="#f6f4ef"/>
+    <rect x="880" y="500" width="90" height="30" fill="#f6f4ef"/>
+  </g>
+
+  <g id="sol-bajo-invierno">
+    <g fill="#4a90c4" fill-opacity="0.2">
+      <polygon points="100,130 760,460 760,500 610,500 100,245"/>
+      <polygon points="100,430 760,760 760,800 430,800 100,635"/>
+    </g>
+    <g fill="none" stroke="#2a6f9e" stroke-width="2" stroke-dasharray="12 6">
+      <path d="M100 130L760 460"/>
+      <path d="M100 245L610 500"/>
+      <path d="M100 430L760 760"/>
+      <path d="M100 635L430 800"/>
+    </g>
+    <circle cx="55" cy="150" r="22" fill="#a9d0ea" stroke="#2a6f9e" stroke-width="2"/>
+  </g>
+
+  <g id="sol-alto-verano">
+    <g fill="none" stroke="#d9730d" stroke-width="2.5">
+      <path d="M289.3 60L340 230L400 431"/>
+      <path d="M328.3 60L370 200"/>
+      <path d="M199.9 60L340 530L420.5 800"/>
+      <path d="M238.8 60L370 500"/>
+    </g>
+    <circle cx="262" cy="12" r="22" fill="#ffc04d" stroke="#d9730d" stroke-width="2"/>
+  </g>
+
+  <g id="escalera">
+    <rect x="880" y="500" width="90" height="112.5" fill="#e3d3bb"/>
+    <path d="M880 500H970M880 518.75H970M880 537.5H970M880 556.25H970M880 575H970M880 593.75H970" fill="none" stroke="#7a5c35" stroke-width="1.5"/>
+    <rect x="880" y="612.5" width="90" height="30" fill="#8a6a42" stroke="#4d3a20" stroke-width="1.5"/>
+  </g>
+
+  <g id="barandillas" fill="#ffffff" stroke="#7a5c35" stroke-width="1.5" stroke-dasharray="5 3">
+    <rect x="871" y="400" width="8" height="100"/>
+    <rect x="871" y="530" width="8" height="82"/>
+  </g>
+
+  <g id="forjados" fill="#414a52">
+    <rect id="forjado-suelo" x="400" y="800" width="600" height="30"/>
+    <rect id="forjado-intermedio-y-alero" x="340" y="500" width="540" height="30"/>
+    <rect id="forjado-intermedio-borde-norte" x="970" y="500" width="30" height="30"/>
+    <rect id="cubierta-y-alero" x="340" y="200" width="660" height="30"/>
+  </g>
+
+  <g id="muros" fill="#6d7780">
+    <rect x="400" y="530" width="30" height="50"/>
+    <rect x="400" y="410" width="30" height="90"/>
+    <rect x="400" y="230" width="30" height="50"/>
+    <rect x="970" y="530" width="30" height="270"/>
+    <rect x="970" y="360" width="30" height="140"/>
+    <rect x="970" y="230" width="30" height="50"/>
+    <rect x="760" y="530" width="10" height="270"/>
+    <rect x="760" y="230" width="10" height="270"/>
+  </g>
+
+  <g id="ventanas" fill="none" stroke="#2b8c8c" stroke-width="3">
+    <path d="M415 580V800"/>
+    <path d="M415 280V410"/>
+    <path d="M985 280V360"/>
+  </g>
+
+  <path id="linea-base" d="M60 830H1040" fill="none" stroke="#22282d" stroke-width="2"/>
+
+  <g id="rotulos" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">
+    <text x="620" y="265" font-weight="bold">Dormitorio</text>
+    <text x="620" y="285" font-size="13">Planta alta</text>
+    <text x="610" y="570" font-weight="bold">Salón-comedor</text>
+    <text x="610" y="590" font-size="13">Planta baja</text>
+    <text x="820" y="345" font-weight="bold">Pasillo</text>
+    <text x="820" y="690" font-weight="bold">Paso</text>
+    <text x="925" y="425" font-size="13">Hueco de</text>
+    <text x="925" y="442" font-size="13">escalera</text>
+    <text x="925" y="670" font-weight="bold">Escalera</text>
+    <text x="300" y="860" font-weight="bold">SUR</text>
+    <text x="1040" y="860" font-weight="bold">NORTE</text>
+  </g>
+
+  <g id="rotulos-sol" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">
+    <text x="296" y="8" font-size="17" font-weight="bold" fill="#a85205">Sol alto (verano), ≈ 73°</text>
+    <text x="296" y="29" fill="#a85205">Esquema según latitud supuesta (40° N)</text>
+    <text x="20" y="335" font-weight="bold" fill="#1f5a82">Sol bajo (invierno), ≈ 27°</text>
+    <text x="20" y="356" font-size="14" fill="#1f5a82">Esquema según latitud</text>
+    <text x="20" y="375" font-size="14" fill="#1f5a82">supuesta (40° N)</text>
+  </g>
+
+  <g id="cotas-lineas" fill="none" stroke="#55606a" stroke-width="1.2">
+    <path stroke-width="0.7" d="M1006 200H1210M1006 230H1068M1006 500H1068M1006 530H1068M1006 800H1068M1046 830H1210"/>
+    <path d="M1060 200V830M1200 200V830"/>
+    <path d="M1054 206l12 -12M1054 236l12 -12M1054 506l12 -12M1054 536l12 -12M1054 806l12 -12M1054 836l12 -12M1194 206l12 -12M1194 836l12 -12"/>
+    <path stroke-width="0.7" d="M340 194V155M400 194V155"/>
+    <path d="M340 163H400M334 169l12 -12M394 169l12 -12"/>
+    <path stroke-width="0.7" d="M340 836V888M400 836V933M430 836V888M760 836V888M770 836V888M870 836V888M880 836V888M970 836V888M1000 836V933"/>
+    <path d="M340 880H1000M400 925H1000"/>
+    <path d="M335 885l10 -10M395 885l10 -10M425 885l10 -10M755 885l10 -10M765 885l10 -10M865 885l10 -10M875 885l10 -10M965 885l10 -10M995 885l10 -10M394 931l12 -12M994 931l12 -12"/>
+  </g>
+
+  <g id="cotas-textos" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">
+    <text x="410" y="168" font-weight="bold">Alero 0,60 m</text>
+    <text x="1072" y="220">0,30</text>
+    <text x="1072" y="370" font-weight="bold">2,70 m libres</text>
+    <text x="1072" y="520">0,30</text>
+    <text x="1072" y="670" font-weight="bold">2,70 m libres</text>
+    <text x="1072" y="820">0,30</text>
+    <text x="1212" y="512" font-size="18" font-weight="bold">6,30 m</text>
+    <text x="1212" y="532" font-size="14">alto total</text>
+    <g font-size="12" text-anchor="middle">
+      <text x="370" y="900">0,60</text>
+      <text x="415" y="900">0,30</text>
+      <text x="595" y="900">3,30</text>
+      <text x="765" y="900">0,10</text>
+      <text x="820" y="900">1,00</text>
+      <text x="875" y="900">0,10</text>
+      <text x="925" y="900">0,90</text>
+      <text x="985" y="900">0,30</text>
+    </g>
+    <text x="700" y="946" text-anchor="middle" font-weight="bold">6,00 m de fondo</text>
+  </g>
+
+  <g id="perfil-escalera">
+    <text x="40" y="985" font-size="16" font-weight="bold">Perfil longitudinal de la escalera (a mitad de escala)</text>
+    <path d="M340 1165v-9.375h-14v-9.375h-14v-9.375h-14v-9.375h-14v-9.375h-14v-9.375h-14v-9.375h-14v-9.375h-14v-9.375h-14v-9.375h-14v-9.375h-14v-9.375h-14v-9.375h-14v-9.375h-14v-9.375h-14v-9.375V1033L327 1165Z" fill="#e3d3bb" stroke="#4d3a20" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M85 1015H130M85 1165H390" fill="none" stroke="#22282d" stroke-width="2.5"/>
+    <path d="M205 1005V1172" fill="none" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="10 4 2 4"/>
+    <text x="212" y="1015" font-size="13" fill="#b3261e">Corte A–A′</text>
+    <g fill="none" stroke="#55606a" stroke-width="1.2">
+      <path d="M70 1015V1165M65 1020l10 -10M65 1170l10 -10"/>
+      <path d="M130 1185H340M125 1190l10 -10M335 1190l10 -10"/>
+    </g>
+    <text x="62" y="1095" font-size="13" text-anchor="end">3,00</text>
+    <text x="235" y="1204" font-size="13" text-anchor="middle">4,20 (15 huellas × 0,28)</text>
+    <text x="85" y="1204" font-size="12" text-anchor="middle">OESTE</text>
+    <text x="385" y="1204" font-size="12" text-anchor="middle">ESTE</text>
+    <text x="345" y="1100" font-size="13">16 contrahuellas</text>
+    <text x="345" y="1117" font-size="13">de 0,1875 m</text>
+  </g>
+
+  <g id="notas" font-size="14">
+    <text x="500" y="985" font-size="16" font-weight="bold">Notas</text>
+    <text x="500" y="1012">1. Corte en x = 6,10 m, mirando al oeste. La escalera sube hacia el fondo de la vista.</text>
+    <text x="500" y="1036">2. Altura: 0,30 + 2,70 + 0,30 + 2,70 + 0,30 = 6,30 m. Cantos de forjado por validar por técnico.</text>
+    <text x="500" y="1060">3. Sol: la latitud de 40° N es un supuesto del dibujo, no un dato del proyecto.</text>
+    <text x="518" y="1080">Altura solar a mediodía en los solsticios: 90° − 40° ± 23,4° (≈ 73° y ≈ 27°).</text>
+    <text x="500" y="1104">4. En este esquema, el sol alto no alcanza la ventana de la planta alta y solo incide en la parte</text>
+    <text x="518" y="1124">inferior del hueco de la planta baja; el sol bajo entra en ambas plantas. Eficacia por validar.</text>
+    <text x="500" y="1148">5. Losa de escalera y barandillas: grosor y altura solo gráficos, sin dimensionar.</text>
+    <text x="500" y="1172">6. Dibujo conceptual, no proyecto técnico: debe revisarlo un técnico colegiado.</text>
+  </g>
+</svg>

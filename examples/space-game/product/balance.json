@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "title": "Rescoldo",
+    "description": "Única fuente de números de la muestra jugable. Ningún otro archivo debe repetir estos valores.",
+    "units": {
+      "distance": "px",
+      "speed": "px/s",
+      "acceleration": "px/s²",
+      "time": "s",
+      "angle": "grados",
+      "turn_speed": "grados/s",
+      "fuel": "unidades",
+      "hull": "puntos"
+    },
+    "axes": "La nave empieza en (0,0) mirando a +X; +Y apunta hacia abajo, como en Godot 2D.",
+    "assumptions_note": "Las rutas listadas en 'assumptions' son supuestos por validar jugando; el resto procede del material aprobado."
+  },
+  "ship": {
+    "start": { "x": 0, "y": 0, "rotation_deg": 0 },
+    "max_speed": 420,
+    "turn_speed_deg": 200,
+    "linear_damp": 0.4,
+    "collision_radius": 16
+  },
+  "fuel": {
+    "start": 10,
+    "max": 10,
+    "burn_per_second": 1,
+    "burn_only_while_thrusting": true,
+    "reserve_thrust_ratio": 0.3,
+    "refill_per_ice": 2,
+    "empty_causes_defeat": false
+  },
+  "upgrades": {
+    "start_level": 1,
+    "max_level": 2,
+    "engine": {
+      "name": "Motor",
+      "cost": { "iron": 3 },
+      "thrust_by_level": { "1": 300, "2": 400 },
+      "effect_text": "Más empuje: aceleras antes, con la misma velocidad máxima.",
+      "decision": "Acelerar y esquivar mejor."
+    },
+    "hull": {
+      "name": "Casco",
+      "cost": { "iron": 3 },
+      "max_hull_by_level": { "1": 3, "2": 5 },
+      "hull_restored_on_upgrade": 2,
+      "effect_text": "Más casco: aguantas dos choques más.",
+      "decision": "Arriesgarse cerca de los cazadores."
+    },
+    "cannon": {
+      "name": "Cañón",
+      "cost": { "iron": 3 },
+      "fire_interval_by_level": { "1": 0.3, "2": 0.18 },
+      "effect_text": "Más cadencia: disparas más seguido, con el mismo daño.",
+      "decision": "Despejar el cristal en lugar de esquivar."
+    }
+  },
+  "projectile": {
+    "damage": 1,
+    "speed": 900,
+    "lifetime": 0.8,
+    "collision_radius": 4
+  },
+  "collision": {
+    "hull_damage": 1,
+    "min_speed": 100,
+    "speed_is_relative": true,
+    "invulnerability_time": 1.0,
+    "damaging_objects": ["drone", "asteroid"]
+  },
+  "resources": {
+    "iron": {
+      "name": "Hierro",
+      "extraction_per_second": 2,
+      "start_amount": 0,
+      "use": "Paga las mejoras de motor, casco y cañón.",
+      "decision": "Qué mejora notar primero al pilotar."
+    },
+    "ice": {
+      "name": "Hielo",
+      "extraction_per_second": 1,
+      "start_amount": 0,
+      "use": "Solo repone combustible.",
+      "decision": "Desviarse a repostar o seguir con empuje reducido."
+    },
+    "crystal": {
+      "name": "Cristal",
+      "extraction_per_second": 0.5,
+      "start_amount": 0,
+      "use": "Enciende la baliza.",
+      "decision": "Esquivar a los cazadores o combatirlos para extraer."
+    }
+  },
+  "extraction": {
+    "radius": 240,
+    "radius_measured_from": "planet_center",
+    "requires_holding_action": "mine",
+    "planets_are_inexhaustible": true
+  },
+  "planets": [
+    {
+      "id": "planet_iron",
+      "name": "Planeta de hierro",
+      "resource": "iron",
+      "silhouette": "craters",
+      "silhouette_text": "Cráteres",
+      "position": { "x": -90, "y": -150 },
+      "visual_radius": 90
+    },
+    {
+      "id": "planet_ice",
+      "name": "Planeta de hielo",
+      "resource": "ice",
+      "silhouette": "ring",
+      "silhouette_text": "Anillo",
+      "position": { "x": 300, "y": 1000 },
+      "visual_radius": 100
+    },
+    {
+      "id": "planet_crystal",
+      "name": "Planeta de cristal",
+      "resource": "crystal",
+      "silhouette": "prisms",
+      "silhouette_text": "Prismas",
+      "position": { "x": 1500, "y": -700 },
+      "visual_radius": 100
+    }
+  ],
+  "beacon": {
+    "name": "Baliza",
+    "position": { "x": 560, "y": -150 },
+    "activation_radius": 120,
+    "cost": { "crystal": 3 }
+  },
+  "drone_types": {
+    "inert": {
+      "name": "Dron inerte",
+      "health": 2,
+      "speed": 0,
+      "detection_range": 0,
+      "can_shoot": false,
+      "collision_radius": 18
+    },
+    "hunter": {
+      "name": "Dron cazador",
+      "health": 2,
+      "speed": 260,
+      "detection_range": 450,
+      "can_shoot": false,
+      "collision_radius": 18
+    }
+  },
+  "drones": [
+    {
+      "id": "drone_practice",
+      "type": "inert",
+      "position": { "x": 350, "y": 0 }
+    },
+    {
+      "id": "drone_hunter_1",
+      "type": "hunter",
+      "position": { "x": 1340, "y": -620 }
+    },
+    {
+      "id": "drone_hunter_2",
+      "type": "hunter",
+      "position": { "x": 1580, "y": -540 }
+    }
+  ],
+  "asteroids": [
+    {
+      "id": "asteroid_1",
+      "name": "Asteroide",
+      "position": { "x": 650, "y": 0 },
+      "collision_radius": 40,
+      "destructible": false
+    }
+  ],
+  "outcome": {
+    "victory": {
+      "condition": "deliver_crystals_to_beacon",
+      "text": "Baliza encendida. Has ganado."
+    },
+    "defeat": {
+      "condition": "hull_zero",
+      "hull_threshold": 0,
+      "text": "Casco destruido. Inténtalo de nuevo."
+    }
+  },
+  "assumptions": [
+    {
+      "paths": ["ship.turn_speed_deg", "ship.linear_damp"],
+      "reason": "Supuesto: giro ágil y frenado suave para que el cambio de empuje se note al pilotar."
+    },
+    {
+      "paths": [
+        "ship.collision_radius",
+        "projectile.collision_radius",
+        "drone_types.inert.collision_radius",
+        "drone_types.hunter.collision_radius",
+        "asteroids[0].collision_radius",
+        "planets[*].visual_radius"
+      ],
+      "reason": "Supuesto: tamaños legibles; los planetas quedan dentro de su radio de extracción y no dañan la nave."
+    },
+    {
+      "paths": ["fuel.max", "fuel.burn_only_while_thrusting"],
+      "reason": "Supuesto: el depósito empieza lleno y solo se gasta al acelerar, de modo que extraer y planear no consumen."
+    },
+    {
+      "paths": ["upgrades.hull.hull_restored_on_upgrade"],
+      "reason": "Supuesto: la mejora suma al casco actual los dos puntos ganados, sin reparar daños anteriores."
+    },
+    {
+      "paths": ["projectile.lifetime"],
+      "reason": "Supuesto: limita el alcance del disparo y supera el alcance de detección de los cazadores."
+    },
+    {
+      "paths": ["collision.speed_is_relative", "collision.invulnerability_time"],
+      "reason": "Supuesto: se mide la velocidad relativa y se evita perder varios puntos en un solo contacto."
+    },
+    {
+      "paths": [
+        "resources.iron.start_amount",
+        "resources.ice.start_amount",
+        "resources.crystal.start_amount",
+        "extraction.radius_measured_from",
+        "extraction.planets_are_inexhaustible"
+      ],
+      "reason": "Supuesto: se empieza sin recursos y los planetas no se agotan, para no bloquear la partida."
+    },
+    {
+      "paths": ["beacon.activation_radius"],
+      "reason": "Supuesto: distancia cómoda para entregar los cristales sin tocar el asteroide."
+    },
+    {
+      "paths": ["drone_types.hunter.speed"],
+      "reason": "Supuesto: más lentos que la nave a velocidad máxima, para que esquivar sea una opción real."
+    },
+    {
+      "paths": ["drones[1].position", "drones[2].position"],
+      "reason": "Supuesto: posiciones concretas para 'junto al cristal', ambas dentro de su radio de extracción."
+    },
+    {
+      "paths": ["asteroids[0].destructible"],
+      "reason": "Supuesto: el asteroide es un obstáculo que se esquiva; la vida 2 se aplica solo a los drones."
+    }
+  ]
+}

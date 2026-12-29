@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" lang="es" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Fichas recortables del arrecife</title>
+  <desc id="descripcion">Hoja A4 vertical a escala real, 1 unidad = 1 mm. Contiene 5 marcadores de vida numerados de 12 mm, cada uno con el animal y el color de su zona (1 pez amarillo, 2 tortuga verde, 3 estrella de mar naranja, 4 cangrejo rojo, 5 pulpo morado), 5 escudos de 15 mm y 1 marcador de turno de 15 mm, todos con línea de corte discontinua.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #111111; }
+    .h1 { font-size: 11px; font-weight: bold; }
+    .h2 { font-size: 7px; font-weight: bold; }
+    .p { font-size: 5px; }
+    .etq { font-size: 5px; font-weight: bold; text-anchor: middle; }
+    .num { font-size: 3px; font-weight: bold; text-anchor: middle; }
+    .corte { fill: #ffffff; stroke: #111111; stroke-width: 0.3; stroke-dasharray: 1.2 0.7; }
+    .fondo { fill-opacity: 0.18; stroke-width: 0.5; }
+    .animal { stroke: #111111; stroke-width: 0.3; stroke-linejoin: round; stroke-linecap: round; }
+    .z1 { fill: #ffd23f; }
+    .z2 { fill: #2f9e58; }
+    .z3 { fill: #ff9330; }
+    .z4 { fill: #e8463c; }
+    .z5 { fill: #a56be0; }
+    .b1 { stroke: #ffd23f; }
+    .b2 { stroke: #2f9e58; }
+    .b3 { stroke: #ff9330; }
+    .b4 { stroke: #e8463c; }
+    .b5 { stroke: #a56be0; }
+    .linea { fill: none; stroke: #111111; stroke-width: 0.3; stroke-linecap: round; }
+    .pata { fill: none; stroke-width: 0.8; stroke-linecap: round; }
+    .blanco { fill: #ffffff; stroke: #111111; stroke-width: 0.15; }
+    .negro { fill: #111111; }
+    .escudo { fill: #1f5fa8; stroke: #111111; stroke-width: 0.5; stroke-linejoin: round; }
+    .mitad { fill: #ffffff; }
+    .ola { fill: #0b6e78; stroke: #111111; stroke-width: 0.4; stroke-linejoin: round; }
+    .mar { fill: none; stroke: #111111; stroke-width: 0.6; stroke-linecap: round; }
+    .regla { fill: none; stroke: #111111; stroke-width: 0.4; }
+    .sep { fill: none; stroke: #777777; stroke-width: 0.25; }
+  </style>
+
+  <rect width="210" height="297" fill="#ffffff"/>
+
+  <g id="cabecera">
+    <text class="h1" x="15" y="26">Fichas recortables</text>
+    <text class="p" x="15" y="36">Imprime a una cara, al 100 %, sin ajustar a la página.</text>
+    <text class="p" x="15" y="43">Recorta por la línea discontinua. La medida es el diámetro.</text>
+    <path class="sep" d="M15 50H195"/>
+  </g>
+
+  <g id="marcadores-vida">
+    <text class="h2" x="15" y="62">5 marcadores de vida · 12 mm</text>
+    <text class="p" x="15" y="70">Uno por zona, sobre su casilla de vida. Empiezan en la casilla 2.</text>
+    <text class="p" x="15" y="77">Animal, color y número: la zona. Casilla que tapa: la vida.</text>
+
+    <g id="vida-1" transform="translate(35 92)">
+      <circle class="corte" r="6"/>
+      <circle class="fondo z1 b1" r="5.1"/>
+      <g id="animal-pez">
+        <path class="animal z1" d="M1.6-1L4-2.8V0.8Z"/>
+        <path class="animal z1" d="M-1.6-2.7Q-0.4-4.3 1-2.5Z"/>
+        <ellipse class="animal z1" cx="-0.7" cy="-1" rx="2.9" ry="1.9"/>
+        <path class="linea" d="M-0.7-2.4Q0-1-0.7 0.4M0.8-1.9Q1.3-1 0.8-0.1"/>
+        <circle class="blanco" cx="-2.2" cy="-1.4" r="0.5"/>
+        <circle class="negro" cx="-2.3" cy="-1.4" r="0.25"/>
+      </g>
+      <text class="num" x="0" y="4.3">1</text>
+    </g>
+
+    <g id="vida-2" transform="translate(70 92)">
+      <circle class="corte" r="6"/>
+      <circle class="fondo z2 b2" r="5.1"/>
+      <g id="animal-tortuga">
+        <path class="animal z2" d="M1-2.4Q1.6-4.2 3-4Q2.9-2.8 1.8-1.8Z"/>
+        <path class="animal z2" d="M1 0.4Q1.6 2.2 3 2Q2.9 0.8 1.8-0.2Z"/>
+        <path class="animal z2" d="M-1.4-2.2Q-2.4-3.5-3.3-3Q-3-2-2.2-1.6Z"/>
+        <path class="animal z2" d="M-1.4 0.2Q-2.4 1.5-3.3 1Q-3 0-2.2-0.4Z"/>
+        <circle class="animal z2" cx="3.1" cy="-1" r="0.95"/>
+        <ellipse class="animal z2" cx="-0.1" cy="-1" rx="2.6" ry="1.9"/>
+        <path class="linea" d="M-1.1-1L-0.6-1.9H0.4L0.9-1L0.4-0.1H-0.6ZM-1.1-1H-2.7M0.9-1H2.5M-0.6-1.9L-1-2.7M0.4-1.9L0.8-2.7M-0.6-0.1L-1 0.7M0.4-0.1L0.8 0.7"/>
+        <circle class="negro" cx="3.4" cy="-1.4" r="0.2"/>
+        <circle class="negro" cx="3.4" cy="-0.6" r="0.2"/>
+      </g>
+      <text class="num" x="0" y="4.3">2</text>
+    </g>
+
+    <g id="vida-3" transform="translate(105 92)">
+      <circle class="corte" r="6"/>
+      <circle class="fondo z3 b3" r="5.1"/>
+      <g id="animal-estrella">
+        <path class="animal z3" d="M0-4.2L0.9-2.2L3.1-2L1.45-0.5L1.9 1.6L0 0.5L-1.9 1.6L-1.45-0.5L-3.1-2L-0.9-2.2Z"/>
+        <circle class="negro" cx="0" cy="-3" r="0.2"/>
+        <circle class="negro" cx="2" cy="-1.6" r="0.2"/>
+        <circle class="negro" cx="-2" cy="-1.6" r="0.2"/>
+        <circle class="negro" cx="1.2" cy="0.6" r="0.2"/>
+        <circle class="negro" cx="-1.2" cy="0.6" r="0.2"/>
+        <circle class="negro" cx="0" cy="-1" r="0.3"/>
+      </g>
+      <text class="num" x="0" y="4.3">3</text>
+    </g>
+
+    <g id="vida-4" transform="translate(140 92)">
+      <circle class="corte" r="6"/>
+      <circle class="fondo z4 b4" r="5.1"/>
+      <g id="animal-cangrejo">
+        <path class="linea" d="M-2-0.9L-3.1-2M2-0.9L3.1-2M-2.1-0.2L-3.8-0.4M2.1-0.2L3.8-0.4M-2 0.3L-3.6 0.9M2 0.3L3.6 0.9M-1.6 0.7L-2.7 1.8M1.6 0.7L2.7 1.8M-0.7-1.6V-2.5M0.7-1.6V-2.5"/>
+        <path class="animal z4" d="M-3-2.6L-3.2-3.9A1.1 1.1 0 1 0-2-2.9Z"/>
+        <path class="animal z4" d="M3-2.6L3.2-3.9A1.1 1.1 0 1 1 2-2.9Z"/>
+        <ellipse class="animal z4" cx="0" cy="-0.3" rx="2.4" ry="1.5"/>
+        <circle class="blanco" cx="-0.7" cy="-2.6" r="0.45"/>
+        <circle class="blanco" cx="0.7" cy="-2.6" r="0.45"/>
+        <circle class="negro" cx="-0.7" cy="-2.6" r="0.2"/>
+        <circle class="negro" cx="0.7" cy="-2.6" r="0.2"/>
+        <path class="linea" d="M-0.8 0.1Q0 0.8 0.8 0.1"/>
+      </g>
+      <text class="num" x="0" y="4.3">4</text>
+    </g>
+
+    <g id="vida-5" transform="translate(175 92)">
+      <circle class="corte" r="6"/>
+      <circle class="fondo z5 b5" r="5.1"/>
+      <g id="animal-pulpo">
+        <path class="pata b5" d="M-1.4-0.9Q-2.2 0.4-3.7-0.5M1.4-0.9Q2.2 0.4 3.7-0.5M-1-0.6Q-1.4 1.4-3 1.2M1-0.6Q1.4 1.4 3 1.2M-0.4-0.6Q-0.3 1-1.1 1.6M0.4-0.6Q0.3 1 1.1 1.6"/>
+        <path class="animal z5" d="M-1.6-0.6C-1.5-1.3-2.1-1.7-2.1-2.6C-2.1-3.7-1.1-4.4 0-4.4C1.1-4.4 2.1-3.7 2.1-2.6C2.1-1.7 1.5-1.3 1.6-0.6Q0 0.1-1.6-0.6Z"/>
+        <circle class="blanco" cx="-0.75" cy="-2" r="0.5"/>
+        <circle class="blanco" cx="0.75" cy="-2" r="0.5"/>
+        <circle class="negro" cx="-0.75" cy="-1.9" r="0.25"/>
+        <circle class="negro" cx="0.75" cy="-1.9" r="0.25"/>
+      </g>
+      <text class="num" x="0" y="4.3">5</text>
+    </g>
+
+    <text class="etq" x="35" y="105">Zona 1</text>
+    <text class="etq" x="70" y="105">Zona 2</text>
+    <text class="etq" x="105" y="105">Zona 3</text>
+    <text class="etq" x="140" y="105">Zona 4</text>
+    <text class="etq" x="175" y="105">Zona 5</text>
+    <path class="sep" d="M15 112H195"/>
+  </g>
+
+  <g id="escudos">
+    <text class="h2" x="15" y="124">5 escudos · 15 mm</text>
+    <text class="p" x="15" y="132">Máximo uno por zona. Anula 1 daño en su zona y se retira.</text>
+
+    <g id="escudo-1" transform="translate(35 149)">
+      <circle class="corte" r="7.5"/>
+      <path class="escudo" d="M0-5.6C1.6-4.5 3.2-4.1 4.6-4V0C4.6 3 2.6 4.8 0 5.9C-2.6 4.8-4.6 3-4.6 0V-4C-3.2-4.1-1.6-4.5 0-5.6Z"/>
+      <path class="mitad" d="M0-4.3C1.2-3.5 2.4-3.2 3.6-3V0C3.6 2.3 2 3.8 0 4.7Z"/>
+    </g>
+    <g id="escudo-2" transform="translate(70 149)">
+      <circle class="corte" r="7.5"/>
+      <path class="escudo" d="M0-5.6C1.6-4.5 3.2-4.1 4.6-4V0C4.6 3 2.6 4.8 0 5.9C-2.6 4.8-4.6 3-4.6 0V-4C-3.2-4.1-1.6-4.5 0-5.6Z"/>
+      <path class="mitad" d="M0-4.3C1.2-3.5 2.4-3.2 3.6-3V0C3.6 2.3 2 3.8 0 4.7Z"/>
+    </g>
+    <g id="escudo-3" transform="translate(105 149)">
+      <circle class="corte" r="7.5"/>
+      <path class="escudo" d="M0-5.6C1.6-4.5 3.2-4.1 4.6-4V0C4.6 3 2.6 4.8 0 5.9C-2.6 4.8-4.6 3-4.6 0V-4C-3.2-4.1-1.6-4.5 0-5.6Z"/>
+      <path class="mitad" d="M0-4.3C1.2-3.5 2.4-3.2 3.6-3V0C3.6 2.3 2 3.8 0 4.7Z"/>
+    </g>
+    <g id="escudo-4" transform="translate(140 149)">
+      <circle class="corte" r="7.5"/>
+      <path class="escudo" d="M0-5.6C1.6-4.5 3.2-4.1 4.6-4V0C4.6 3 2.6 4.8 0 5.9C-2.6 4.8-4.6 3-4.6 0V-4C-3.2-4.1-1.6-4.5 0-5.6Z"/>
+      <path class="mitad" d="M0-4.3C1.2-3.5 2.4-3.2 3.6-3V0C3.6 2.3 2 3.8 0 4.7Z"/>
+    </g>
+    <g id="escudo-5" transform="translate(175 149)">
+      <circle class="corte" r="7.5"/>
+      <path class="escudo" d="M0-5.6C1.6-4.5 3.2-4.1 4.6-4V0C4.6 3 2.6 4.8 0 5.9C-2.6 4.8-4.6 3-4.6 0V-4C-3.2-4.1-1.6-4.5 0-5.6Z"/>
+      <path class="mitad" d="M0-4.3C1.2-3.5 2.4-3.2 3.6-3V0C3.6 2.3 2 3.8 0 4.7Z"/>
+    </g>
+    <path class="sep" d="M15 166H195"/>
+  </g>
+
+  <g id="turno">
+    <text class="h2" x="15" y="178">1 marcador de turno · 15 mm</text>
+    <text class="p" x="15" y="186">Señala el turno en curso, de 1 a 18. Empieza en la casilla 1.</text>
+
+    <g id="turno-1" transform="translate(35 203)">
+      <circle class="corte" r="7.5"/>
+      <path class="ola" d="M-5.4 3C-4.5-1-2-4.6 1.6-4.6C4-4.6 5.2-2.8 4.6-1.2C4-2.4 2.6-2.6 1.8-1.6C0.8-0.2 2 2 5.4 3Z"/>
+      <path class="mar" d="M-4 4.6Q-2 3.6 0 4.6T4 4.6"/>
+    </g>
+    <path class="sep" d="M15 220H195"/>
+  </g>
+
+  <g id="comprobacion">
+    <text class="h2" x="15" y="232">Comprueba la escala</text>
+    <text class="p" x="15" y="240">Esta línea debe medir 63 mm, como el ancho de una carta.</text>
+    <path class="regla" d="M15 252H78M15 248.5V255.5M78 248.5V255.5"/>
+    <text class="etq" x="46.5" y="262">63 mm</text>
+  </g>
+</svg>

@@ -1,0 +1,550 @@
+{
+ "idea": "Quiero diseñar una casa pequeña y luminosa para un terreno en pendiente, con planos y una maqueta digital.",
+ "evidence": [
+  {
+   "url": "https://www.self-build.co.uk/designing-sloping-site/",
+   "title": "How to Design a Home for a Sloping Site – The Key Considerations to Note - Build It",
+   "excerpt": "If the house has been designed to merge into the slope, there will be some areas of the dwelling left without windows because the retaining walls adjoin the ground – particularly at the back of the lowest storey. Rooms that do not need daylight are best suited to this zone, such as bathrooms or storage areas."
+  },
+  {
+   "url": "https://tomlinsonconsultants.co.nz/insights/architectural-design-and-building-design/designing-a-house-on-a-difficult-or-sloping-site/",
+   "title": "Designing a House on a Difficult or Sloping Site | Tomlinson Consultants",
+   "excerpt": "A suspended floor may be preferable where cutting into the slope would create excessive retaining or disrupt drainage. A split level may provide efficient spatial use and minimise the vertical extent of foundation work, although the arrangement must suit the household's accessibility needs."
+  },
+  {
+   "url": "https://www.narm.org.uk/new/wp-content/uploads/2021/06/NTD12-2018.pdf",
+   "title": "An introduction to natural daylight design in domestic properties",
+   "excerpt": "It is therefore recommended that wherever possible, the glazing to floor area ratio should be between 20% and 25% in order to satisfy both the recommendations and the restrictions of the Building Regulations whilst providing the maximum amount of natural daylight without compromising the energy efficiency of the home."
+  },
+  {
+   "url": "https://www.gleneira.vic.gov.au/media/13349/01-1-daylight-2022.pdf",
+   "title": "Sustainable Design Assessment in the Planning Process - 1.1 Daylight",
+   "excerpt": "It is therefore recommended to locate windows as high as possible and to avoid fully glazed facades due to unnecessary heat gains during summer and heat losses during winter. Ideally an optimal window size balances access to daylight with these heat gains and losses. A good ‘rule of thumb’ is to design window area (m 2) to be approximately 20% of the room’s floor area."
+  },
+  {
+   "url": "https://www.coam.org/media/Default%20Files/mi-coam/docs/2015/contenido-documental-de-los-proyectos-para-visado-ENERO-2011.pdf",
+   "title": "PROYECTO BÁSICO (PREVIO A PROYECTO DE EJECUCIÓN) - Colegio Oficial de Arquitectos de Madrid",
+   "excerpt": "Su contenido es suficiente para solicitar, una vez obtenido el preceptivo visado colegial, la licencia municipal u otras autorizaciones administrativas, pero insuficiente para llevar a cabo la construcción"
+  },
+  {
+   "url": "https://www2.ctav.es/ficheros/GuiaRedaccion/PROYECTO_BASICO.pdf",
+   "title": "PROYECTO BÁSICO_Mayo 2025 (Colegio Territorial de Arquitectos de Valencia)",
+   "excerpt": "4. Planta general: - Acotadas, - Indicación de escala y de usos, - Reflejando los elementos fijos y los de mobiliario cuando sea preciso para la comprobación de la funcionalidad de los espacios 5. Cubiertas: - Pendientes, puntos de recogida de aguas, etc 6. Alzado/Sección - Acotados, con indicación de escala y cotas de altura de plantas, - Cantos de forjado, - Alturas totales, para comprobar el cumplimiento de los requisitos urbanísticos y funcionales."
+  }
+ ],
+ "proposal": {
+  "deliverables": [
+   {
+    "acceptance": [
+     "ROOMS is a list of plain dictionaries in metres",
+     "Functions compute floor area, glazing ratio per room, overlaps and stair riser"
+    ],
+    "depends_on": [
+     "house-concept"
+    ],
+    "employee": "architecture-technologist",
+    "id": "house-data",
+    "objective": "Write the single source of dimensions: rooms with level, position, width, depth and glazing, slope and floor levels, plus functions for areas, glazing ratio, overlaps and stair riser.",
+    "path": "house_data.py",
+    "type": "code/python-module"
+   },
+   {
+    "acceptance": [
+     "One test per rule",
+     "A failing room is named in the message"
+    ],
+    "depends_on": [
+     "house-data"
+    ],
+    "employee": "software-qa-lead",
+    "id": "house-data-tests",
+    "objective": "Test that the house data are coherent: no overlapping rooms, 20-25% glazing in habitable rooms, a comfortable stair riser and total area below 90 square metres.",
+    "path": "test_house_data.py",
+    "type": "code/python-tests"
+   },
+   {
+    "acceptance": [
+     "Room dimensions match house_data.py",
+     "North arrow, scale bar and floor level are visible"
+    ],
+    "depends_on": [
+     "house-data"
+    ],
+    "employee": "architecture-technologist",
+    "id": "plan-lower",
+    "objective": "Draw the dimensioned lower floor plan at a stated scale with rooms, walls, doors, windows, stair, areas, level, north arrow and scale bar, labelled in Spanish.",
+    "path": "planta-inferior.svg",
+    "type": "image/svg"
+   },
+   {
+    "acceptance": [
+     "Room dimensions match house_data.py",
+     "North arrow, scale bar and floor level are visible"
+    ],
+    "depends_on": [
+     "house-data"
+    ],
+    "employee": "architecture-technologist",
+    "id": "plan-upper",
+    "objective": "Draw the dimensioned upper floor plan at the same scale with rooms, walls, doors, windows, stair, areas, level, north arrow and scale bar, labelled in Spanish.",
+    "path": "planta-superior.svg",
+    "type": "image/svg"
+   },
+   {
+    "acceptance": [
+     "Floor levels match house_data.py",
+     "Natural ground and finished floors are distinguished"
+    ],
+    "depends_on": [
+     "house-data",
+     "slope-strategy"
+    ],
+    "employee": "architecture-technologist",
+    "id": "section",
+    "objective": "Draw the cross section along the slope with natural ground line, both half levels, retaining wall, drainage, roof, heights and winter and summer sun angles, labelled in Spanish.",
+    "path": "seccion-ladera.svg",
+    "type": "image/svg"
+   },
+   {
+    "acceptance": [
+     "One layer per level",
+     "Room outlines match house_data.py"
+    ],
+    "depends_on": [
+     "house-data"
+    ],
+    "employee": "architecture-technologist",
+    "id": "plan-cad",
+    "objective": "Write the outline of the rooms of both levels as DXF entities in metres, one layer per level, so that an architect can continue the drawing.",
+    "path": "plantas.dxf",
+    "type": "cad/dxf"
+   },
+   {
+    "acceptance": [
+     "The slope, level difference and wall height are named parameters",
+     "Dimensions match house_data.py"
+    ],
+    "depends_on": [
+     "house-data"
+    ],
+    "employee": "architecture-modeller",
+    "id": "model-parametric",
+    "objective": "Write the parametric massing model: sloping ground, both half levels, walls with window openings, roof and terrace, with a parameter for the slope angle.",
+    "path": "maqueta-casa.scad",
+    "type": "cad/openscad"
+   },
+   {
+    "acceptance": [
+     "The model rotates with pointer and keyboard",
+     "Roof and each level can be hidden",
+     "The rooms show their name and area"
+    ],
+    "depends_on": [
+     "house-data"
+    ],
+    "employee": "architecture-modeller",
+    "id": "model-viewer",
+    "objective": "Build a self-contained page that shows the house on its slope in 3D and lets the founder rotate, zoom, hide the roof and pick a level, with texts in Spanish.",
+    "path": "maqueta-digital.html",
+    "type": "web/html-app"
+   },
+   {
+    "acceptance": [
+     "Assumptions are separated from sourced statements",
+     "It says that a licensed architect must develop and sign the project"
+    ],
+    "depends_on": [
+     "house-concept",
+     "daylight-criteria",
+     "slope-strategy",
+     "drawing-scope",
+     "house-data"
+    ],
+    "employee": "architecture-designer",
+    "id": "dossier",
+    "objective": "Write the concept dossier in Spanish: decisions and reasons, table of rooms and areas, daylight, slope strategy, assumptions, site data to obtain and questions for the architect.",
+    "path": "dossier-concepto.md",
+    "type": "doc/markdown"
+   }
+  ],
+  "departments": [
+   {
+    "acceptance": [
+     "Plans, section and model use the same dimensions",
+     "Every room can be found in the plans and in the model"
+    ],
+    "competencies": [
+     "residential space planning",
+     "dimensioned architectural drawing",
+     "parametric 3D modelling"
+    ],
+    "deliverables": [
+     "Concept dossier",
+     "House data",
+     "Floor plans",
+     "Section",
+     "DXF drawing",
+     "Digital model"
+    ],
+    "dependencies": [
+     "site"
+    ],
+    "id": "architecture",
+    "inputs": [
+     "Founder idea",
+     "Site and daylight criteria",
+     "Recorded sources"
+    ],
+    "name": "Architecture and Digital Model",
+    "responsibilities": [
+     "Decide the spaces of the house and how they meet the slope",
+     "Turn the decisions into dimensioned drawings and a digital model"
+    ]
+   },
+   {
+    "acceptance": [
+     "Every criterion can be checked on a drawing",
+     "Unknown site data are listed as questions, not assumed as facts"
+    ],
+    "competencies": [
+     "foundations and drainage on slopes",
+     "daylight and passive solar design"
+    ],
+    "deliverables": [
+     "Slope strategy",
+     "Daylight criteria"
+    ],
+    "dependencies": [],
+    "id": "site",
+    "inputs": [
+     "Founder idea",
+     "Recorded sources"
+    ],
+    "name": "Site, Ground and Daylight",
+    "responsibilities": [
+     "Decide how the house can sit on sloping ground",
+     "Set measurable daylight criteria for each room"
+    ]
+   }
+  ],
+  "disciplines": [
+   "residential architecture",
+   "geotechnics and foundations",
+   "daylight and energy",
+   "technical drawing",
+   "3D modelling",
+   "design verification"
+  ],
+  "employees": [
+   {
+    "competencies": [
+     "small house space planning",
+     "split-level design"
+    ],
+    "department": "architecture",
+    "id": "architecture-designer",
+    "practice": "Start from the terrain and the daily routine; every square metre needs a use, and circulation stays under 15% of the floor area.",
+    "quality": [],
+    "responsibilities": [
+     "Define the rooms, areas and split-level layout"
+    ],
+    "role": "designer",
+    "skills": [],
+    "title": "Residential Architect"
+   },
+   {
+    "competencies": [
+     "dimensioned plans and sections",
+     "CAD drawing conventions"
+    ],
+    "department": "architecture",
+    "id": "architecture-technologist",
+    "practice": "One source of dimensions: never redraw a measure by eye; every drawing carries north, scale, levels and units.",
+    "quality": [],
+    "responsibilities": [
+     "Keep one set of dimensions and draw it at scale"
+    ],
+    "role": "technologist",
+    "skills": [],
+    "title": "Architectural Technologist and Draughtsperson"
+   },
+   {
+    "competencies": [
+     "parametric solid modelling",
+     "interactive 3D presentation"
+    ],
+    "department": "architecture",
+    "id": "architecture-modeller",
+    "practice": "Model from named parameters in metres and compare the overall dimensions with the plans before adding detail.",
+    "quality": [],
+    "responsibilities": [
+     "Build the digital model from the shared dimensions"
+    ],
+    "role": "modeller",
+    "skills": [],
+    "title": "Architectural 3D Modeller"
+   },
+   {
+    "competencies": [
+     "foundations on slopes",
+     "retaining walls and drainage"
+    ],
+    "department": "site",
+    "id": "site-engineer",
+    "practice": "Give no foundation solution without naming the ground data it depends on, and always lead water away before retaining soil.",
+    "quality": [],
+    "responsibilities": [
+     "Compare ways to found the house on the slope and list the site checks"
+    ],
+    "role": "engineer",
+    "skills": [],
+    "title": "Ground and Foundations Engineer"
+   },
+   {
+    "competencies": [
+     "residential daylight design",
+     "solar control"
+    ],
+    "department": "site",
+    "id": "site-daylight",
+    "practice": "Express brightness as a ratio or a position that can be measured on a plan, and balance winter gain with summer overheating.",
+    "quality": [],
+    "responsibilities": [
+     "Set glazing, height and orientation criteria per room"
+    ],
+    "role": "daylight",
+    "skills": [],
+    "title": "Daylight and Passive Solar Consultant"
+   }
+  ],
+  "product": "Diseño conceptual de una casa pequeña y luminosa en ladera: dossier, planos acotados, sección, DXF y maqueta digital navegable y paramétrica",
+  "professional_review": true,
+  "reuse": [
+   "software-qa-lead"
+  ],
+  "tasks": [
+   {
+    "acceptance": [
+     "One recommendation is stated with its reason.",
+     "The ground data still unknown are named."
+    ],
+    "depends_on": [],
+    "employee": "site-engineer",
+    "id": "slope-strategy",
+    "objective": "Compare a level platform, a split level and a suspended floor for a small house on a slope, recommend one for the concept and state what it depends on.",
+    "sources": 2
+   },
+   {
+    "acceptance": [
+     "Each criterion has a number or a position that a drawing can show.",
+     "Summer overheating is addressed."
+    ],
+    "depends_on": [],
+    "employee": "site-daylight",
+    "id": "daylight-criteria",
+    "objective": "Set measurable daylight criteria for living, kitchen, bedrooms and bathroom: glazing to floor ratio, window height and orientation.",
+    "sources": 4
+   },
+   {
+    "acceptance": [
+     "Each item names a drawing or an annotation.",
+     "The limit between concept and signed project is explicit."
+    ],
+    "depends_on": [],
+    "employee": "architecture-technologist",
+    "id": "drawing-scope",
+    "objective": "Decide which plans, levels, dimensions and annotations a concept drawing set for this house needs, and what is left for the signed project.",
+    "sources": "all"
+   },
+   {
+    "acceptance": [
+     "The rooms and the level of each one are stated.",
+     "Rooms without daylight are only bathrooms or storage."
+    ],
+    "depends_on": [
+     "slope-strategy",
+     "daylight-criteria"
+    ],
+    "employee": "architecture-designer",
+    "id": "house-concept",
+    "objective": "Define the concept of the house: rooms on each half level, approximate areas, position of stair and services, and how light enters from the downhill side.",
+    "sources": 2
+   }
+  ],
+  "tool_gaps": [
+   {
+    "limitation": "No site data exist here; slope and levels are parameters to replace with a survey.",
+    "needed_for": "real slope, soil, water and foundations",
+    "tool": "Topographic and geotechnical survey"
+   },
+   {
+    "limitation": "Only the glazing ratio is computed; no lux or daylight factor is simulated.",
+    "needed_for": "proving that the house is bright",
+    "tool": "Daylight simulation (climate based)"
+   },
+   {
+    "limitation": "The files are a concept; a licensed architect must develop and sign the project.",
+    "needed_for": "basic and execution project for the building licence",
+    "tool": "BIM editor and structural calculation"
+   }
+  ]
+ },
+ "skills": [
+  {
+   "skill": "slope-foundation-concept",
+   "employee": [
+    "site-engineer"
+   ],
+   "content": "---\nname: slope-foundation-concept\ndescription: Choose how a small building meets sloping ground at concept stage, and name the ground data each option needs.\n---\n# Slope and foundation concept\n\n1. Compute the fall under the house: slope x depth of the building. Under 0.5 m a level platform is reasonable; 0.5 to 1.8 m suggests a split level; above that compare piers with an excavated storey. Treat these bands as starting assumptions.\n2. Compare the options by cut volume, retained height, access and drainage, never by looks alone.\n3. Balance cut and fill, and never rest foundations on loose fill.\n4. Send surface water around the uphill side with a drain and a free outlet before you draw the retaining wall.\n5. List what is unknown: topographic survey, soil bearing, water table, neighbours, access for machines.\n6. State which result would change the recommendation.\n\nDone when one option is recommended, its fall and retained height are in metres, and every missing datum has an owner.\n"
+  },
+  {
+   "skill": "residential-daylight-criteria",
+   "employee": [
+    "site-daylight"
+   ],
+   "content": "---\nname: residential-daylight-criteria\ndescription: Turn \"a bright house\" into ratios, heights and orientations that can be measured on a plan and a section.\n---\n# Residential daylight criteria\n\n1. For each habitable room set glazing area divided by floor area; start at 20% and justify anything outside 20 to 25%.\n2. Keep room depth under about 2.5 times the window head height; high windows light the back of the room.\n3. Give living spaces light from two sides. Put bathrooms, stores and plant against the retained ground.\n4. In the northern hemisphere place main glazing to the south within 30 degrees; use a horizontal overhang there and external shutters to east and west.\n5. Check summer: name the shading of every large window and one cross ventilation path.\n6. Mark each number as sourced or as a design assumption.\n\nDone when every room has ratio, head height, orientation and shading. A ratio is not a lux simulation: say so.\n"
+  },
+  {
+   "skill": "dimensioned-concept-drawings",
+   "employee": [
+    "architecture-technologist"
+   ],
+   "content": "---\nname: dimensioned-concept-drawings\ndescription: Produce plans and sections from one table of dimensions so that every drawing of the set agrees.\n---\n# Dimensioned concept drawings\n\n1. Fix the axes first: x across the slope, y downhill, z up, units metres, level 0.00 at the entrance floor.\n2. Take every measure from the shared table. If a measure is missing, add it to the table before drawing.\n3. Use one scale for all plans. In vector drawings use 1 unit = 1 cm of building and put the scale in the title.\n4. Draw in this order: walls thick, openings, stair with direction of ascent, dimensions outside, names and areas inside.\n5. Every sheet carries title, level, north arrow, graphic scale and the note \"Concept, not for construction\".\n6. The section shows natural ground dashed, finished ground solid, slab levels, ceiling heights and drainage.\n\nCheck: outer dimensions equal the sum of the inner ones, areas equal width x depth, and the stair rises exactly the level difference.\n"
+  },
+  {
+   "skill": "small-house-planning",
+   "employee": [
+    "architecture-designer"
+   ],
+   "content": "---\nname: small-house-planning\ndescription: Plan a small split-level house from daily routines, with few corridors and one clear relation between levels and terrain.\n---\n# Small house planning\n\n1. Write one line per daily routine: arrive, cook, eat, rest, work, wash, store. Each room must serve at least one.\n2. Put arrival, kitchen and living on the level with the best light and view; group bathroom, laundry and store against the ground.\n3. Use a half flight of stairs between levels and make it part of the living space instead of a corridor.\n4. Stack wet rooms and keep one structural span under 5 m.\n5. Give areas in square metres and sum them; circulation stays under 15%.\n6. Offer the step-free route or state clearly that the split level prevents it.\n\nDone when each room has level, area, neighbours and light, and the open questions for the client are listed.\n"
+  },
+  {
+   "skill": "massing-model-from-parameters",
+   "employee": [
+    "architecture-modeller"
+   ],
+   "content": "---\nname: massing-model-from-parameters\ndescription: Build an architectural massing model from named parameters and show it so that a non technical client can explore it.\n---\n# Massing model from parameters\n\n1. Declare slope, levels, wall thickness, wall height and roof first; no unexplained number later in the file.\n2. Build in the order ground, slabs, walls, openings, roof, terrace, one module or function per part.\n3. Subtract window openings with a small overlap so that no zero-thickness face remains.\n4. Keep the ground as a separate solid and cut it where the lower level enters the slope.\n5. For the client view: slow rotation by pointer and keyboard, buttons to hide roof and levels, room name and area always readable.\n6. Compare overall width, depth and level difference with the plans before finishing.\n\nDone when changing the slope parameter moves ground and levels together and nothing floats.\n"
+  }
+ ],
+ "drafts": {
+  "daylight-criteria": {
+   "items": [
+    {
+     "claim": "Size glazing in living, kitchen and bedrooms between 20% and 25% of each floor area.",
+     "evidence_ids": [
+      "e3",
+      "e4"
+     ]
+    },
+    {
+     "claim": "Place window heads at 2.30 m or higher and avoid a fully glazed facade, because of summer gain and winter loss.",
+     "evidence_ids": [
+      "e4"
+     ]
+    },
+    {
+     "claim": "Put the bathroom and storage against the retained ground, where windows are not possible.",
+     "evidence_ids": [
+      "e1"
+     ]
+    },
+    {
+     "claim": "Assumption: main glazing faces downhill and south, shaded in summer by a 0.80 m overhang; verify the orientation of the plot.",
+     "evidence_ids": [
+      "idea"
+     ]
+    }
+   ]
+  },
+  "drawing-scope": {
+   "items": [
+    {
+     "claim": "Draw both floor plans with dimensions, scale, room uses and fixed elements plus the furniture needed to check the spaces.",
+     "evidence_ids": [
+      "e6"
+     ]
+    },
+    {
+     "claim": "Draw a section along the slope with floor levels, slab thickness and total height.",
+     "evidence_ids": [
+      "e6"
+     ]
+    },
+    {
+     "claim": "The signed basic project is enough to apply for the licence but not enough to build; this concept is earlier than both.",
+     "evidence_ids": [
+      "e5"
+     ]
+    }
+   ]
+  },
+  "house-concept": {
+   "items": [
+    {
+     "claim": "Upper half level at 0.00: entrance, kitchen and living, one continuous 7.0 x 4.0 m space open downhill, with a store against the ground.",
+     "evidence_ids": [
+      "e1"
+     ]
+    },
+    {
+     "claim": "Lower half level at -1.40: two bedrooms on the downhill front, bathroom and laundry against the retained ground.",
+     "evidence_ids": [
+      "e1",
+      "e2"
+     ]
+    },
+    {
+     "claim": "A stair of eight risers of 17.5 cm joins both levels inside the living space, without a corridor.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Floor area about 64 square metres in total; wet rooms are stacked on the uphill side.",
+     "evidence_ids": [
+      "idea"
+     ]
+    }
+   ]
+  },
+  "slope-strategy": {
+   "items": [
+    {
+     "claim": "Recommend a split level: it follows the ground, uses space efficiently and keeps foundation work shallow, provided a half flight of stairs suits the household.",
+     "evidence_ids": [
+      "e2"
+     ]
+    },
+    {
+     "claim": "Keep a suspended floor as the alternative if the survey shows that cutting would need excessive retaining or would disturb drainage.",
+     "evidence_ids": [
+      "e2"
+     ]
+    },
+    {
+     "claim": "Assume a 20% slope and 7 m of building depth, a fall of 1.4 m, matched by a 1.40 m level difference; replace both with a topographic survey.",
+     "evidence_ids": [
+      "idea"
+     ]
+    },
+    {
+     "claim": "Still unknown: soil bearing capacity, water table, rock, neighbouring walls and machine access.",
+     "evidence_ids": [
+      "idea"
+     ]
+    }
+   ]
+  }
+ },
+ "files": {
+  "dossier": "# Casa pequeña y luminosa en ladera: dossier de concepto\n\nEste documento reúne las decisiones de concepto. No es un proyecto: un arquitecto colegiado debe desarrollarlo y firmarlo antes de pedir licencia o construir.\n\n## La casa en una idea\n\nDos medios niveles separados por 1,40 m siguen la pendiente. Arriba están la entrada, el estar y la cocina. Abajo, los dormitorios salen al jardín casi a ras del terreno. Una escalera de ocho peldaños une ambos niveles.\n\n## Estancias y superficies\n\n| Estancia | Nivel | Medidas (m) | Superficie (m²) | Vidrio / suelo |\n| --- | --- | --- | --- | --- |\n| Almacén | superior | 2,8 × 1,2 | 3,4 | sin ventana |\n| Entrada | superior | 4,2 × 1,2 | 5,0 | 20 % |\n| Estar-cocina | superior | 7,0 × 4,0 | 28,0 | 22 % |\n| Baño | inferior | 2,4 × 2,0 | 4,8 | sin ventana |\n| Lavadero | inferior | 1,8 × 2,0 | 3,6 | sin ventana |\n| Escalera | inferior | 2,8 × 2,0 | 5,6 | sin ventana |\n| Dormitorio 1 | inferior | 3,5 × 3,0 | 10,5 | 23 % |\n| Dormitorio 2 | inferior | 3,5 × 3,0 | 10,5 | 23 % |\n\nLa superficie útil suma 71,4 m². El primer borrador hablaba de unos 64 m²: la diferencia viene de sumar escalera, lavadero y almacén.\n\n## Decisiones y motivos\n\n### Terreno\n\n- Se elige el medio nivel porque aprovecha el espacio y reduce la profundidad de la cimentación (fuente e2: Tomlinson Consultants).\n- La alternativa es un forjado elevado sobre pilares, si cortar el terreno exigiera demasiada contención o alterara el drenaje (e2).\n- El agua se recoge ladera arriba y detrás del muro intermedio, con salida libre.\n\n### Luz\n\n- Las estancias principales tienen entre un 20 y un 25 % de vidrio respecto al suelo (e3: NARM; e4: Glen Eira City Council).\n- El estar recibe luz por una banda alta sobre la cubierta inferior y por una ventana lateral. Las ventanas altas reparten mejor la luz y evitan una fachada toda de vidrio (e4).\n- Baño, lavadero y almacén ocupan la zona contra el terreno, donde no hay ventanas (e1: Build It). Necesitan ventilación mecánica.\n\n## Supuestos sin comprobar\n\n1. Pendiente uniforme del 20 % y jardín hacia el sur.\n2. Terreno a +0,60 m junto a la fachada norte.\n3. Suelo capaz de recibir una cimentación superficial y nivel freático profundo.\n4. Una pareja o familia de tres personas. La escalera impide un recorrido sin peldaños.\n\n## Datos que hay que conseguir\n\n- Levantamiento topográfico con lindes y curvas de nivel.\n- Estudio geotécnico: resistencia, agua y estabilidad de la ladera.\n- Condiciones urbanísticas de la parcela: retranqueos, altura y ocupación.\n- Orientación real, sombras de vecinos y acceso de maquinaria.\n\n## Preguntas para el arquitecto\n\n1. ¿El muro intermedio de 0,96 m de tierra puede formar parte de la estructura?\n2. ¿Hace falta una entrada accesible o un dormitorio en el nivel superior?\n3. ¿Qué protección solar conviene para los huecos del sur en verano?\n\n## Qué contiene la entrega\n\nPlantas de ambos niveles, sección por la ladera, dibujo DXF para continuar en un programa CAD, modelo paramétrico y maqueta digital para el navegador. La luz se ha estimado solo con la proporción de vidrio: no se ha simulado.\n",
+  "house-data": "\"\"\"Datos de la casa en metros: x a lo ancho, y ladera abajo (sur), z hacia arriba.\"\"\"\n\nSLOPE = 0.20          # supuesto: sustituir por el levantamiento topografico\nGROUND_AT_NORTH = 0.60  # cota del terreno en y = 0\nLEVELS = {'superior': 0.00, 'inferior': -1.40}\nWALL_HEIGHT = {'superior': 2.70, 'inferior': 2.50}\nSTAIR = {'risers': 8, 'tread': 0.28}\nWALL = 0.30\n\n\ndef _room(name, level, x, y, w, d, glazing, habitable):\n    return {'name': name, 'level': level, 'x': x, 'y': y, 'w': w, 'd': d,\n            'glazing': glazing, 'habitable': habitable}\n\n\nROOMS = [\n    _room('Almacen', 'superior', 0.0, 0.0, 2.8, 1.2, 0.0, False),\n    _room('Entrada', 'superior', 2.8, 0.0, 4.2, 1.2, 1.0, False),\n    _room('Estar-cocina', 'superior', 0.0, 1.2, 7.0, 4.0, 6.2, True),\n    _room('Bano', 'inferior', 0.0, 5.2, 2.4, 2.0, 0.0, False),\n    _room('Lavadero', 'inferior', 2.4, 5.2, 1.8, 2.0, 0.0, False),\n    _room('Escalera', 'inferior', 4.2, 5.2, 2.8, 2.0, 0.0, False),\n    _room('Dormitorio 1', 'inferior', 0.0, 7.2, 3.5, 3.0, 2.4, True),\n    _room('Dormitorio 2', 'inferior', 3.5, 7.2, 3.5, 3.0, 2.4, True),\n]\n\n\ndef area(room):\n    return round(room['w'] * room['d'], 2)\n\n\ndef total_area(rooms=None):\n    return round(sum(area(r) for r in (ROOMS if rooms is None else rooms)), 2)\n\n\ndef glazing_ratio(room):\n    \"\"\"Superficie acristalada dividida por superficie util.\"\"\"\n    return room['glazing'] / area(room)\n\n\ndef overlaps(rooms=None):\n    \"\"\"Pares de estancias del mismo nivel que se pisan.\"\"\"\n    rooms = ROOMS if rooms is None else rooms\n    found = []\n    for i, a in enumerate(rooms):\n        for b in rooms[i + 1:]:\n            if (a['level'] == b['level']\n                    and min(a['x'] + a['w'], b['x'] + b['w']) - max(a['x'], b['x']) > 1e-6\n                    and min(a['y'] + a['d'], b['y'] + b['d']) - max(a['y'], b['y']) > 1e-6):\n                found.append((a['name'], b['name']))\n    return found\n\n\ndef riser():\n    return (LEVELS['superior'] - LEVELS['inferior']) / STAIR['risers']\n\n\ndef ground(y):\n    \"\"\"Cota del terreno natural a la distancia y.\"\"\"\n    return round(GROUND_AT_NORTH - SLOPE * y, 3)\n",
+  "house-data-tests": "import unittest\n\nimport house_data as house\n\n\nclass HouseDataTests(unittest.TestCase):\n    def test_rooms_do_not_overlap(self):\n        self.assertEqual(house.overlaps(), [])\n\n    def test_an_overlap_would_be_reported_by_name(self):\n        first = dict(house.ROOMS[0])\n        second = dict(first, name='Copia', x=first['x'] + 0.5)\n        self.assertEqual(house.overlaps([first, second]), [(first['name'], 'Copia')])\n\n    def test_habitable_rooms_have_20_to_25_percent_glazing(self):\n        for room in house.ROOMS:\n            if room['habitable']:\n                with self.subTest(room=room['name']):\n                    self.assertGreaterEqual(house.glazing_ratio(room), 0.20, room['name'])\n                    self.assertLessEqual(house.glazing_ratio(room), 0.25, room['name'])\n\n    def test_rooms_without_glazing_are_not_habitable(self):\n        for room in house.ROOMS:\n            if room['glazing'] == 0:\n                self.assertFalse(room['habitable'], room['name'])\n\n    def test_stair_is_comfortable_and_fits_its_room(self):\n        self.assertAlmostEqual(house.riser(), 0.175)\n        step = 2 * house.riser() + house.STAIR['tread']\n        self.assertTrue(0.60 <= step <= 0.64, step)\n        run = (house.STAIR['risers'] - 1) * house.STAIR['tread']\n        stair = next(r for r in house.ROOMS if r['name'] == 'Escalera')\n        self.assertLessEqual(run, stair['d'])\n\n    def test_total_area_is_below_90_square_metres(self):\n        self.assertAlmostEqual(house.total_area(), 71.4)\n        self.assertLess(house.total_area(), 90)\n\n    def test_lower_floor_meets_the_ground_at_the_garden(self):\n        end = max(r['y'] + r['d'] for r in house.ROOMS)\n        self.assertLessEqual(abs(house.ground(end) - house.LEVELS['inferior']), 0.10)\n\n\nif __name__ == '__main__':\n    unittest.main()\n",
+  "model-parametric": "// Maqueta paramétrica de la casa en ladera. Metros. x: ancho, y: ladera abajo (sur), z: altura.\n// Las medidas coinciden con house_data.py. La pendiente es un supuesto: cámbiela con el levantamiento.\nslope = 0.20;            // caída del terreno por metro\nground_north = 0.60;     // cota del terreno en y = 0\nlevel_upper = 0.00;\nlevel_lower = -1.40;     // la diferencia de nivel son 8 peldaños de 0.175\nwidth = 7.00;\ndepth_upper = 5.20;\ndepth_lower = 5.00;\nwall = 0.30;\nheight_upper = 2.70;\nheight_lower = 2.50;\nslab = 0.30;\nshow_roof = true;\neps = 0.02;\n\nmodule ground() {\n  margin = 4;\n  length_y = depth_upper + depth_lower + 2 * margin;\n  color(\"tan\") difference() {\n    translate([-margin, 0, 0]) rotate([90, 0, 90])\n      linear_extrude(width + 2 * margin)\n        polygon([[-margin, -5], [length_y - margin, -5],\n                 [length_y - margin, ground_north - slope * (length_y - margin)],\n                 [-margin, ground_north + slope * margin]]);\n    // excavación de cada medio nivel\n    translate([-wall, -wall, level_upper - slab]) cube([width + 2 * wall, depth_upper + wall, 6]);\n    translate([-wall, depth_upper - eps, level_lower - slab]) cube([width + 2 * wall, depth_lower + wall, 6]);\n  }\n}\n\n// Caja abierta: suelo y cuatro muros por fuera de la superficie útil.\nmodule shell(depth, height) {\n  difference() {\n    translate([-wall, -wall, -slab]) cube([width + 2 * wall, depth + 2 * wall, height + slab]);\n    cube([width, depth, height + eps]);\n  }\n}\n\nmodule opening(x, y, z, w, h) {\n  translate([x, y - wall - eps, z]) cube([w, 2 * wall + 2 * eps, h]);\n}\n\nmodule side_opening(y, z, w, h) {\n  translate([-wall - eps, y, z]) cube([wall + 2 * eps, w, h]);\n}\n\nmodule upper_floor() {\n  translate([0, 0, level_upper]) difference() {\n    shell(depth_upper, height_upper);\n    opening(1.2, depth_upper + wall / 2, 1.50, 4.6, 1.0);  // banda alta al sur\n    opening(3.4, 0, 0, 0.8, 2.1);                          // puerta de entrada\n    opening(5.4, 0, 1.2, 1.0, 1.0);\n    side_opening(2.2, 0.1, 0.8, 2.0);                      // ventana lateral del estar\n    opening(6.0, depth_upper + wall / 2, -slab - eps, 0.85, 2.1); // paso a la escalera\n  }\n}\n\nmodule lower_floor() {\n  translate([0, depth_upper + wall, level_lower]) difference() {\n    shell(depth_lower - wall, height_lower);\n    for (x = [0.95, 4.85]) opening(x, depth_lower - wall / 2, 0.1, 1.2, 2.0);\n    opening(6.0, -wall / 2, 0, 0.85, height_lower + eps);\n  }\n}\n\nmodule stair() {\n  rise = (level_upper - level_lower) / 8;\n  for (n = [0 : 6])\n    translate([6.0, depth_upper + wall + n * 0.28, level_lower]) cube([0.85, 0.28, rise * (7 - n)]);\n}\n\nmodule roof(depth, z, overhang) {\n  color(\"dimgray\") translate([-0.4, -0.3, z]) cube([width + 0.8, depth + 0.3 + overhang, slab]);\n}\n\nmodule terrace() {\n  color(\"peru\") translate([0, depth_upper + depth_lower + wall, level_lower - 0.15]) cube([width, 2.4, 0.15]);\n}\n\nground();\ncolor(\"white\") { upper_floor(); lower_floor(); }\ncolor(\"silver\") stair();\nterrace();\nif (show_roof) {\n  roof(depth_upper, level_upper + height_upper, 0.8);\n  translate([0, depth_upper + wall, 0]) roof(depth_lower - wall, level_lower + height_lower, 0.8);\n}\n",
+  "model-viewer": "<!doctype html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Maqueta digital de la casa en ladera</title>\n<style>\n:root{color-scheme:light}\n*{box-sizing:border-box}\nbody{margin:0;font:16px/1.45 system-ui,sans-serif;color:#22303a;background:#eef2f3}\nmain{max-width:1040px;margin:auto;padding:16px}\nh1{font-size:1.4rem;margin:0 0 4px}\np{margin:4px 0 12px}\ncanvas{display:block;width:100%;height:min(62vh,560px);background:linear-gradient(#cfe4ef,#f6f8f6);border-radius:10px;touch-action:none;cursor:grab}\ncanvas:focus-visible,button:focus-visible{outline:3px solid #0b6e99;outline-offset:2px}\n.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}\nbutton{font:inherit;padding:8px 14px;border:1px solid #58707e;border-radius:8px;background:#fff;cursor:pointer}\nbutton[aria-pressed=true]{background:#0b5a7d;color:#fff}\ntable{border-collapse:collapse;width:100%;background:#fff}\nth,td{text-align:left;padding:6px 10px;border-bottom:1px solid #d5dde1}\n.note{font-size:.9rem;color:#4a5a63}\n</style>\n</head>\n<body>\n<main>\n<h1>Casa en ladera: maqueta digital</h1>\n<p>Arrastre para girar, use la rueda para acercar. Con teclado: flechas para girar, + y − para acercar.</p>\n<canvas id=\"view\" tabindex=\"0\" role=\"img\" aria-label=\"Maqueta tridimensional de una casa de dos medios niveles sobre un terreno en pendiente\"></canvas>\n<div class=\"bar\">\n<button id=\"roof\" aria-pressed=\"true\">Cubierta</button>\n<button id=\"superior\" aria-pressed=\"true\">Nivel superior</button>\n<button id=\"inferior\" aria-pressed=\"true\">Nivel inferior</button>\n<button id=\"land\" aria-pressed=\"true\">Terreno</button>\n<button id=\"reset\">Vista inicial</button>\n</div>\n<table><thead><tr><th>Estancia</th><th>Nivel</th><th>Superficie</th><th>Vidrio / suelo</th></tr></thead><tbody id=\"rooms\"></tbody></table>\n<p class=\"note\">Concepto con una pendiente supuesta del 20 %. No sirve para construir: un arquitecto colegiado debe desarrollar y firmar el proyecto.</p>\n</main>\n<script>\n'use strict';\n// Medidas de house_data.py: nombre, nivel, x, y, ancho, fondo, vidrio en m2\nconst ROOMS = [\n  ['Almacén', 'superior', 0, 0, 2.8, 1.2, 0], ['Entrada', 'superior', 2.8, 0, 4.2, 1.2, 1],\n  ['Estar-cocina', 'superior', 0, 1.2, 7, 4, 6.2], ['Baño', 'inferior', 0, 5.2, 2.4, 2, 0],\n  ['Lavadero', 'inferior', 2.4, 5.2, 1.8, 2, 0], ['Escalera', 'inferior', 4.2, 5.2, 2.8, 2, 0],\n  ['Dormitorio 1', 'inferior', 0, 7.2, 3.5, 3, 2.4], ['Dormitorio 2', 'inferior', 3.5, 7.2, 3.5, 3, 2.4]];\nconst Z = { superior: 0, inferior: -1.4 }, H = { superior: 2.7, inferior: 2.5 };\nconst ground = (y) => 0.6 - 0.2 * y;\nconst show = { roof: true, superior: true, inferior: true, land: true };\nconst start = { yaw: 0.7, pitch: 0.5, zoom: 1 };\nlet cam = { ...start };\nconst canvas = document.getElementById('view'), ctx = canvas.getContext('2d');\n\nfunction scene() {\n  const faces = [], labels = [];\n  const quad = (pts, color, line = 'rgba(30,45,55,.55)', bias = 0) => faces.push({ pts, color, line, bias });\n  // Un tramo de muro entre dos puntos, partido en paños para ordenar bien la profundidad.\n  const wall = (x1, y1, x2, y2, z1, z2, color) => {\n    const n = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / 1.2));\n    for (let i = 0; i < n; i += 1) {\n      const a = i / n, b = (i + 1) / n, p = (t) => [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t];\n      quad([[...p(a), z1], [...p(b), z1], [...p(b), z2], [...p(a), z2]], color, color);\n    }\n  };\n  if (show.land) {\n    const holes = (x, y) => x >= 0 && x < 7 && y >= 0 && y < 10;\n    for (let x = -3; x < 10; x += 1) for (let y = -3; y < 14; y += 1) {\n      if (!holes(x, y)) quad([[x, y, ground(y)], [x + 1, y, ground(y)], [x + 1, y + 1, ground(y + 1)], [x, y + 1, ground(y + 1)]],\n        (x + y) % 2 ? '#a9bd84' : '#b3c68f', '#9db17a', -0.6);\n    }\n  }\n  for (const [name, level, x, y, w, d] of ROOMS) {\n    if (!show[level]) continue;\n    const z = Z[level], open = name === 'Escalera' || name === 'Entrada';\n    quad([[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]], level === 'superior' ? '#ead9bd' : '#dcc7a5', '#7d6a4c', -0.8);\n    const top = z + (show.roof ? H[level] : 1.1);\n    if (x > 0) wall(x, y, x, y + d, z, top, '#d9d7d0');\n    if (y > 0 && y !== 5.2 && !open) wall(x, y, x + w, y, z, top, '#e2e0da');\n    labels.push([`${name} · ${(w * d).toFixed(1).replace('.', ',')} m²`, [x + w / 2, y + d / 2, z + 0.2]]);\n  }\n  const shell = (level, y0, y1) => {\n    if (!show[level]) return;\n    const z = Z[level], t = z + H[level], glass = 'rgba(70,150,190,.55)';\n    wall(0, y0, 7, y0, z, t, '#f4f2ec');\n    wall(0, y0, 0, y1, z, t, '#e6e3da');\n    wall(7, y0, 7, y1, z, t, '#efece4');\n    if (level === 'superior') {\n      wall(0, y1, 7, y1, z, z + 1.5, '#fbfaf6'); wall(1.2, y1, 5.8, y1, z + 1.5, z + 2.5, glass);\n      wall(0, y1, 1.2, y1, z + 1.5, t, '#fbfaf6'); wall(5.8, y1, 7, y1, z + 1.5, t, '#fbfaf6'); wall(1.2, y1, 5.8, y1, z + 2.5, t, '#fbfaf6');\n      quad([[-0.02, 2.2, 0.1], [-0.02, 3, 0.1], [-0.02, 3, 2.1], [-0.02, 2.2, 2.1]], glass, '#2c6d8a', 0.3);\n    } else {\n      let from = 0;\n      for (const x of [0.95, 4.85]) {\n        wall(from, y1, x, y1, z, t, '#fbfaf6'); wall(x, y1, x + 1.2, y1, z + 0.1, z + 2.1, glass);\n        wall(x, y1, x + 1.2, y1, z + 2.1, t, '#fbfaf6'); from = x + 1.2;\n      }\n      wall(from, y1, 7, y1, z, t, '#fbfaf6');\n      quad([[0, y1, z], [7, y1, z], [7, y1 + 2.4, z], [0, y1 + 2.4, z]], '#c19a6b', '#8b6a43', -0.3);\n      for (let n = 0; n < 8; n += 1) {\n        const y = 5.2 + n * 0.28, h = -0.175 * (n + 1);\n        quad([[6, y, h], [6.85, y, h], [6.85, y + 0.28, h], [6, y + 0.28, h]], '#b9b4a8', '#666');\n      }\n    }\n  };\n  shell('superior', 0, 5.2); shell('inferior', 5.2, 10.2);\n  if (show.roof) {\n    const slab = (y0, y1, z) => {\n      for (let x = -0.4; x < 7.3; x += 1.3) for (let k = 0; k < 4; k += 1) {\n        const a = y0 + (y1 - y0) * k / 4, b = y0 + (y1 - y0) * (k + 1) / 4;\n        quad([[x, a, z], [x + 1.3, a, z], [x + 1.3, b, z], [x, b, z]], '#6d7b83', '#6d7b83', 0.5);\n      }\n      wall(-0.4, y1, 7.4, y1, z - 0.3, z, '#56636a'); wall(-0.4, y0, -0.4, y1, z - 0.3, z, '#4d5960'); wall(7.4, y0, 7.4, y1, z - 0.3, z, '#5e6b72');\n    };\n    if (show.superior) slab(-0.3, 6, 3);\n    if (show.inferior) slab(5.2, 11, 1.4);\n  }\n  return { faces, labels };\n}\n\nfunction draw() {\n  const ratio = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;\n  canvas.width = w * ratio; canvas.height = h * ratio;\n  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);\n  ctx.clearRect(0, 0, w, h);\n  const scale = Math.min(w, h * 1.5) / 19 * cam.zoom;\n  const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);\n  const project = ([x, y, z]) => {\n    const a = x - 3.5, b = 5.1 - y, c = z;       // origen en el centro de la casa; b crece hacia el norte\n    const u = a * cy + b * sy, v = -a * sy + b * cy;\n    return [w / 2 + u * scale, h / 2 - (c * cp + v * sp) * scale + 10, v * cp - c * sp];\n  };\n  const { faces, labels } = scene();\n  const ready = faces.map((f) => {\n    const p = f.pts.map(project);\n    return { ...f, p, depth: p.reduce((s, q) => s + q[2], 0) / p.length - f.bias };\n  }).sort((m, n) => n.depth - m.depth);\n  for (const f of ready) {\n    ctx.beginPath();\n    f.p.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));\n    ctx.closePath();\n    ctx.fillStyle = f.color; ctx.fill();\n    ctx.strokeStyle = f.line; ctx.lineWidth = 0.8; ctx.stroke();\n  }\n  ctx.font = '600 13px system-ui, sans-serif'; ctx.textAlign = 'center';\n  if (!show.roof) for (const [text, at] of labels) {\n    const q = project(at);\n    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.strokeText(text, q[0], q[1]);\n    ctx.fillStyle = '#1d2b33'; ctx.fillText(text, q[0], q[1]);\n  }\n}\n\nfunction turn(dx, dy) {\n  cam.yaw += dx; cam.pitch = Math.max(0.12, Math.min(1.45, cam.pitch + dy)); draw();\n}\nfunction zoom(k) { cam.zoom = Math.max(0.5, Math.min(3, cam.zoom * k)); draw(); }\n\nlet last = null;\ncanvas.addEventListener('pointerdown', (e) => { last = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });\ncanvas.addEventListener('pointermove', (e) => {\n  if (!last) return;\n  turn((e.clientX - last[0]) * -0.008, (e.clientY - last[1]) * 0.006); last = [e.clientX, e.clientY];\n});\nfor (const name of ['pointerup', 'pointercancel']) canvas.addEventListener(name, () => { last = null; });\ncanvas.addEventListener('wheel', (e) => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.1 : 0.9); }, { passive: false });\ncanvas.addEventListener('keydown', (e) => {\n  const moves = { ArrowLeft: [0.12, 0], ArrowRight: [-0.12, 0], ArrowUp: [0, 0.08], ArrowDown: [0, -0.08] };\n  if (moves[e.key]) { e.preventDefault(); turn(...moves[e.key]); }\n  if (e.key === '+') zoom(1.1);\n  if (e.key === '-') zoom(0.9);\n});\nfor (const key of Object.keys(show)) {\n  const button = document.getElementById(key);\n  button.addEventListener('click', () => { show[key] = !show[key]; button.setAttribute('aria-pressed', String(show[key])); draw(); });\n}\ndocument.getElementById('reset').addEventListener('click', () => { cam = { ...start }; draw(); });\nconst body = document.getElementById('rooms');\nfor (const [name, level, , , w, d, glass] of ROOMS) {\n  const row = body.insertRow(), ratio = glass ? `${Math.round(100 * glass / (w * d))} %` : 'sin ventana';\n  for (const text of [name, level, `${(w * d).toFixed(1).replace('.', ',')} m²`, ratio]) row.insertCell().textContent = text;\n}\nwindow.addEventListener('resize', draw);\ndraw();\n</script>\n</body>\n</html>\n",
+  "plan-cad": "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n9\n$INSUNITS\n70\n6\n0\nENDSEC\n0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n2\n0\nLAYER\n2\nPLANTA_SUPERIOR\n70\n0\n62\n1\n6\nCONTINUOUS\n0\nLAYER\n2\nPLANTA_INFERIOR\n70\n0\n62\n5\n6\nCONTINUOUS\n0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nLINE\n8\nPLANTA_SUPERIOR\n10\n0.000\n20\n-0.000\n30\n0.000\n11\n2.800\n21\n-0.000\n31\n0.000\n0\nLINE\n8\nPLANTA_SUPERIOR\n10\n2.800\n20\n-0.000\n30\n0.000\n11\n2.800\n21\n-1.200\n31\n0.000\n0\nLINE\n8\nPLANTA_SUPERIOR\n10\n2.800\n20\n-1.200\n30\n0.000\n11\n0.000\n21\n-1.200\n31\n0.000\n0\nLINE\n8\nPLANTA_SUPERIOR\n10\n0.000\n20\n-1.200\n30\n0.000\n11\n0.000\n21\n-0.000\n31\n0.000\n0\nTEXT\n8\nPLANTA_SUPERIOR\n10\n0.150\n20\n-0.600\n30\n0.000\n40\n0.200\n1\nAlmacen 3.36 m2\n0\nLINE\n8\nPLANTA_SUPERIOR\n10\n2.800\n20\n-0.000\n30\n0.000\n11\n7.000\n21\n-0.000\n31\n0.000\n0\nLINE\n8\nPLANTA_SUPERIOR\n10\n7.000\n20\n-0.000\n30\n0.000\n11\n7.000\n21\n-1.200\n31\n0.000\n0\nLINE\n8\nPLANTA_SUPERIOR\n10\n7.000\n20\n-1.200\n30\n0.000\n11\n2.800\n21\n-1.200\n31\n0.000\n0\nLINE\n8\nPLANTA_SUPERIOR\n10\n2.800\n20\n-1.200\n30\n0.000\n11\n2.800\n21\n-0.000\n31\n0.000\n0\nTEXT\n8\nPLANTA_SUPERIOR\n10\n2.950\n20\n-0.600\n30\n0.000\n40\n0.200\n1\nEntrada 5.04 m2\n0\nLINE\n8\nPLANTA_SUPERIOR\n10\n0.000\n20\n-1.200\n30\n0.000\n11\n7.000\n21\n-1.200\n31\n0.000\n0\nLINE\n8\nPLANTA_SUPERIOR\n10\n7.000\n20\n-1.200\n30\n0.000\n11\n7.000\n21\n-5.200\n31\n0.000\n0\nLINE\n8\nPLANTA_SUPERIOR\n10\n7.000\n20\n-5.200\n30\n0.000\n11\n0.000\n21\n-5.200\n31\n0.000\n0\nLINE\n8\nPLANTA_SUPERIOR\n10\n0.000\n20\n-5.200\n30\n0.000\n11\n0.000\n21\n-1.200\n31\n0.000\n0\nTEXT\n8\nPLANTA_SUPERIOR\n10\n0.150\n20\n-3.200\n30\n0.000\n40\n0.200\n1\nEstar-cocina 28.00 m2\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n0.000\n20\n-5.200\n30\n-1.400\n11\n2.400\n21\n-5.200\n31\n-1.400\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n2.400\n20\n-5.200\n30\n-1.400\n11\n2.400\n21\n-7.200\n31\n-1.400\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n2.400\n20\n-7.200\n30\n-1.400\n11\n0.000\n21\n-7.200\n31\n-1.400\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n0.000\n20\n-7.200\n30\n-1.400\n11\n0.000\n21\n-5.200\n31\n-1.400\n0\nTEXT\n8\nPLANTA_INFERIOR\n10\n0.150\n20\n-6.200\n30\n-1.400\n40\n0.200\n1\nBano 4.80 m2\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n2.400\n20\n-5.200\n30\n-1.400\n11\n4.200\n21\n-5.200\n31\n-1.400\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n4.200\n20\n-5.200\n30\n-1.400\n11\n4.200\n21\n-7.200\n31\n-1.400\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n4.200\n20\n-7.200\n30\n-1.400\n11\n2.400\n21\n-7.200\n31\n-1.400\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n2.400\n20\n-7.200\n30\n-1.400\n11\n2.400\n21\n-5.200\n31\n-1.400\n0\nTEXT\n8\nPLANTA_INFERIOR\n10\n2.550\n20\n-6.200\n30\n-1.400\n40\n0.200\n1\nLavadero 3.60 m2\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n4.200\n20\n-5.200\n30\n-1.400\n11\n7.000\n21\n-5.200\n31\n-1.400\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n7.000\n20\n-5.200\n30\n-1.400\n11\n7.000\n21\n-7.200\n31\n-1.400\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n7.000\n20\n-7.200\n30\n-1.400\n11\n4.200\n21\n-7.200\n31\n-1.400\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n4.200\n20\n-7.200\n30\n-1.400\n11\n4.200\n21\n-5.200\n31\n-1.400\n0\nTEXT\n8\nPLANTA_INFERIOR\n10\n4.350\n20\n-6.200\n30\n-1.400\n40\n0.200\n1\nEscalera 5.60 m2\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n0.000\n20\n-7.200\n30\n-1.400\n11\n3.500\n21\n-7.200\n31\n-1.400\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n3.500\n20\n-7.200\n30\n-1.400\n11\n3.500\n21\n-10.200\n31\n-1.400\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n3.500\n20\n-10.200\n30\n-1.400\n11\n0.000\n21\n-10.200\n31\n-1.400\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n0.000\n20\n-10.200\n30\n-1.400\n11\n0.000\n21\n-7.200\n31\n-1.400\n0\nTEXT\n8\nPLANTA_INFERIOR\n10\n0.150\n20\n-8.700\n30\n-1.400\n40\n0.200\n1\nDormitorio 1 10.50 m2\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n3.500\n20\n-7.200\n30\n-1.400\n11\n7.000\n21\n-7.200\n31\n-1.400\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n7.000\n20\n-7.200\n30\n-1.400\n11\n7.000\n21\n-10.200\n31\n-1.400\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n7.000\n20\n-10.200\n30\n-1.400\n11\n3.500\n21\n-10.200\n31\n-1.400\n0\nLINE\n8\nPLANTA_INFERIOR\n10\n3.500\n20\n-10.200\n30\n-1.400\n11\n3.500\n21\n-7.200\n31\n-1.400\n0\nTEXT\n8\nPLANTA_INFERIOR\n10\n3.650\n20\n-8.700\n30\n-1.400\n40\n0.200\n1\nDormitorio 2 10.50 m2\n0\nENDSEC\n0\nEOF\n",
+  "plan-lower": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 660\" font-family=\"sans-serif\">\n<title>Planta inferior: dormitorios y baño</title>\n<style>.w{fill:none;stroke:#222;stroke-width:8}.i{fill:#fff;stroke:#222;stroke-width:4}.d{stroke:#777;stroke-width:1}.v{stroke:#fff;stroke-width:7}.g{stroke:#1677a8;stroke-width:3}.s{stroke:#555;stroke-width:1.5;fill:none}</style>\n<rect width=\"900\" height=\"100%\" fill=\"#fff\"/>\n<text x=\"40\" y=\"34\" font-size=\"20\" text-anchor=\"start\">Planta inferior: dormitorios y baño</text>\n<text x=\"40\" y=\"56\" font-size=\"12\" text-anchor=\"start\">Nivel -1,40 m · Superficie útil 35,0 m² · Cotas en metros · Concepto, no apto para construir</text>\n<rect class=\"i\" x=\"110\" y=\"110\" width=\"192\" height=\"160\"/>\n<text x=\"206\" y=\"187\" font-size=\"13\" text-anchor=\"middle\">Baño</text>\n<text x=\"206\" y=\"203\" font-size=\"11\" text-anchor=\"middle\">2,4 × 2,0 · 4,8 m²</text>\n<rect class=\"i\" x=\"302\" y=\"110\" width=\"144\" height=\"160\"/>\n<text x=\"374\" y=\"187\" font-size=\"13\" text-anchor=\"middle\">Lavadero</text>\n<text x=\"374\" y=\"203\" font-size=\"11\" text-anchor=\"middle\">1,8 × 2,0 · 3,6 m²</text>\n<rect class=\"i\" x=\"446\" y=\"110\" width=\"224\" height=\"160\"/>\n<rect class=\"i\" x=\"110\" y=\"270\" width=\"280\" height=\"240\"/>\n<text x=\"250\" y=\"387\" font-size=\"13\" text-anchor=\"middle\">Dormitorio 1</text>\n<text x=\"250\" y=\"403\" font-size=\"11\" text-anchor=\"middle\">3,5 × 3,0 · 10,5 m²</text>\n<rect class=\"i\" x=\"390\" y=\"270\" width=\"280\" height=\"240\"/>\n<text x=\"530\" y=\"387\" font-size=\"13\" text-anchor=\"middle\">Dormitorio 2</text>\n<text x=\"530\" y=\"403\" font-size=\"11\" text-anchor=\"middle\">3,5 × 3,0 · 10,5 m²</text>\n<rect class=\"w\" x=\"110\" y=\"110\" width=\"560\" height=\"400\"/>\n<line class=\"v\" x1=\"186\" y1=\"510\" x2=\"282\" y2=\"510\"/><line class=\"g\" x1=\"186\" y1=\"510\" x2=\"282\" y2=\"510\"/>\n<line class=\"v\" x1=\"498\" y1=\"510\" x2=\"594\" y2=\"510\"/><line class=\"g\" x1=\"498\" y1=\"510\" x2=\"594\" y2=\"510\"/>\n<path class=\"s\" d=\"M582 110h80\"/>\n<path class=\"s\" d=\"M582 132.4h80\"/>\n<path class=\"s\" d=\"M582 154.8h80\"/>\n<path class=\"s\" d=\"M582 177.2h80\"/>\n<path class=\"s\" d=\"M582 199.6h80\"/>\n<path class=\"s\" d=\"M582 222h80\"/>\n<path class=\"s\" d=\"M582 244.4h80\"/>\n<path class=\"s\" d=\"M582 266.8h80\"/>\n<path class=\"s\" d=\"M622 266V118m-6 10l6 -10l6 10\"/><text x=\"514\" y=\"182\" font-size=\"13\" text-anchor=\"middle\">Paso y escalera</text><text x=\"514\" y=\"198\" font-size=\"11\" text-anchor=\"middle\">2,8 × 2,0 · 5,6 m²</text>\n<line class=\"v\" x1=\"302\" y1=\"238\" x2=\"302\" y2=\"174\"/><path class=\"s\" d=\"M302 238L238 238A64 64 0 0 1 302 174\"/>\n<line class=\"v\" x1=\"446\" y1=\"174\" x2=\"446\" y2=\"238\"/><path class=\"s\" d=\"M446 174L382 174A64 64 0 0 0 446 238\"/>\n<line class=\"v\" x1=\"310\" y1=\"270\" x2=\"374\" y2=\"270\"/><path class=\"s\" d=\"M310 270L310 334A64 64 0 0 0 374 270\"/>\n<line class=\"v\" x1=\"462\" y1=\"270\" x2=\"526\" y2=\"270\"/><path class=\"s\" d=\"M462 270L462 334A64 64 0 0 0 526 270\"/>\n<rect class=\"s\" x=\"174\" y=\"414\" width=\"120\" height=\"72\" rx=\"4\"/>\n<rect class=\"s\" x=\"470\" y=\"414\" width=\"120\" height=\"72\" rx=\"4\"/>\n<text x=\"390\" y=\"96\" font-size=\"11\" text-anchor=\"middle\">Muro contra el terreno, con drenaje</text>\n<path class=\"d\" d=\"M110 544H670M110 538v12M670 538v12\"/><text x=\"390\" y=\"539\" font-size=\"12\" text-anchor=\"middle\">7,00</text>\n<path class=\"d\" d=\"M76 110V270M70 110h12M70 270h12\"/><text x=\"70\" y=\"194\" font-size=\"12\" text-anchor=\"end\">2,00</text>\n<path class=\"d\" d=\"M76 270V510M70 270h12M70 510h12\"/><text x=\"70\" y=\"394\" font-size=\"12\" text-anchor=\"end\">3,00</text>\n<path class=\"d\" d=\"M704 110V510\"/><text x=\"710\" y=\"310\" font-size=\"12\" text-anchor=\"start\">5,00</text>\n<path d=\"M820 140l-14 44l14 -10l14 10z\" fill=\"#222\"/><text x=\"820\" y=\"132\" font-size=\"16\" text-anchor=\"middle\">N</text><text x=\"820\" y=\"206\" font-size=\"11\" text-anchor=\"middle\">ladera abajo: sur</text>\n<path d=\"M110 588h80v8h-80zM270 588h80v8h-80z\" fill=\"#222\"/><path class=\"s\" d=\"M110 588h400v8h-400z\"/><text x=\"110\" y=\"612\" font-size=\"11\" text-anchor=\"middle\">0</text><text x=\"190\" y=\"612\" font-size=\"11\" text-anchor=\"middle\">1</text><text x=\"510\" y=\"612\" font-size=\"11\" text-anchor=\"middle\">5 m</text><text x=\"560\" y=\"598\" font-size=\"11\" text-anchor=\"start\">Imprimir a 1:100 con 1 m = 80 unidades</text>\n</svg>",
+  "plan-upper": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 676\" font-family=\"sans-serif\">\n<title>Planta superior: entrada, estar y cocina</title>\n<style>.w{fill:none;stroke:#222;stroke-width:8}.i{fill:#fff;stroke:#222;stroke-width:4}.d{stroke:#777;stroke-width:1}.v{stroke:#fff;stroke-width:7}.g{stroke:#1677a8;stroke-width:3}.s{stroke:#555;stroke-width:1.5;fill:none}</style>\n<rect width=\"900\" height=\"100%\" fill=\"#fff\"/>\n<text x=\"40\" y=\"34\" font-size=\"20\" text-anchor=\"start\">Planta superior: entrada, estar y cocina</text>\n<text x=\"40\" y=\"56\" font-size=\"12\" text-anchor=\"start\">Nivel ±0,00 m · Superficie útil 36,4 m² · Cotas en metros · Concepto, no apto para construir</text>\n<rect class=\"i\" x=\"110\" y=\"110\" width=\"224\" height=\"96\"/>\n<text x=\"222\" y=\"155\" font-size=\"13\" text-anchor=\"middle\">Almacén</text>\n<text x=\"222\" y=\"171\" font-size=\"11\" text-anchor=\"middle\">2,8 × 1,2 · 3,4 m²</text>\n<rect class=\"i\" x=\"334\" y=\"110\" width=\"336\" height=\"96\"/>\n<text x=\"502\" y=\"155\" font-size=\"13\" text-anchor=\"middle\">Entrada</text>\n<text x=\"502\" y=\"171\" font-size=\"11\" text-anchor=\"middle\">4,2 × 1,2 · 5,0 m²</text>\n<rect class=\"i\" x=\"110\" y=\"206\" width=\"560\" height=\"320\"/>\n<text x=\"390\" y=\"363\" font-size=\"13\" text-anchor=\"middle\">Estar-cocina</text>\n<text x=\"390\" y=\"379\" font-size=\"11\" text-anchor=\"middle\">7,0 × 4,0 · 28,0 m²</text>\n<rect class=\"w\" x=\"110\" y=\"110\" width=\"560\" height=\"416\"/>\n<line class=\"v\" x1=\"206\" y1=\"526\" x2=\"574\" y2=\"526\"/><line class=\"g\" x1=\"206\" y1=\"526\" x2=\"574\" y2=\"526\"/>\n<line class=\"v\" x1=\"110\" y1=\"286\" x2=\"110\" y2=\"350\"/><line class=\"g\" x1=\"110\" y1=\"286\" x2=\"110\" y2=\"350\"/>\n<line class=\"v\" x1=\"542\" y1=\"110\" x2=\"622\" y2=\"110\"/><line class=\"g\" x1=\"542\" y1=\"110\" x2=\"622\" y2=\"110\"/>\n<line class=\"v\" x1=\"382\" y1=\"110\" x2=\"446\" y2=\"110\"/><path class=\"s\" d=\"M382 110L382 174A64 64 0 0 0 446 110\"/>\n<line class=\"v\" x1=\"190\" y1=\"206\" x2=\"254\" y2=\"206\"/><path class=\"s\" d=\"M190 206L190 270A64 64 0 0 0 254 206\"/>\n<line class=\"v\" x1=\"462\" y1=\"206\" x2=\"638\" y2=\"206\"/>\n<line class=\"v\" x1=\"590\" y1=\"526\" x2=\"658\" y2=\"526\"/><text x=\"623.6\" y=\"510\" font-size=\"10\" text-anchor=\"middle\">Baja 8 × 17,5 cm</text>\n<path class=\"s\" d=\"M122 218h48M278 218h170v48h-170z\"/><text x=\"362\" y=\"247.6\" font-size=\"11\" text-anchor=\"middle\">Cocina</text><rect class=\"s\" x=\"182\" y=\"398\" width=\"150\" height=\"60\" rx=\"8\"/><text x=\"258\" y=\"434\" font-size=\"11\" text-anchor=\"middle\">Sofá</text><rect class=\"s\" x=\"486\" y=\"358\" width=\"110\" height=\"66\"/><text x=\"542\" y=\"396.4\" font-size=\"11\" text-anchor=\"middle\">Mesa</text>\n<text x=\"390\" y=\"514\" font-size=\"11\" text-anchor=\"middle\">Banda alta de ventanas 4,60 × 1,00 (alféizar 1,50)</text>\n<path class=\"d\" d=\"M110 560H670M110 554v12M670 554v12\"/><text x=\"390\" y=\"555\" font-size=\"12\" text-anchor=\"middle\">7,00</text>\n<path class=\"d\" d=\"M76 110V206M70 110h12M70 206h12\"/><text x=\"70\" y=\"162\" font-size=\"12\" text-anchor=\"end\">1,20</text>\n<path class=\"d\" d=\"M76 206V526M70 206h12M70 526h12\"/><text x=\"70\" y=\"370\" font-size=\"12\" text-anchor=\"end\">4,00</text>\n<path class=\"d\" d=\"M704 110V526\"/><text x=\"710\" y=\"318\" font-size=\"12\" text-anchor=\"start\">5,20</text>\n<path d=\"M820 140l-14 44l14 -10l14 10z\" fill=\"#222\"/><text x=\"820\" y=\"132\" font-size=\"16\" text-anchor=\"middle\">N</text><text x=\"820\" y=\"206\" font-size=\"11\" text-anchor=\"middle\">ladera abajo: sur</text>\n<path d=\"M110 604h80v8h-80zM270 604h80v8h-80z\" fill=\"#222\"/><path class=\"s\" d=\"M110 604h400v8h-400z\"/><text x=\"110\" y=\"628\" font-size=\"11\" text-anchor=\"middle\">0</text><text x=\"190\" y=\"628\" font-size=\"11\" text-anchor=\"middle\">1</text><text x=\"510\" y=\"628\" font-size=\"11\" text-anchor=\"middle\">5 m</text><text x=\"560\" y=\"614\" font-size=\"11\" text-anchor=\"start\">Imprimir a 1:100 con 1 m = 80 unidades</text>\n</svg>",
+  "section": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 560\" font-family=\"sans-serif\">\n<title>Sección por la ladera</title>\n<rect width=\"900\" height=\"560\" fill=\"#fff\"/>\n<text x=\"40\" y=\"34\" font-size=\"20\" text-anchor=\"start\">Sección longitudinal por la ladera</text>\n<text x=\"40\" y=\"56\" font-size=\"12\" text-anchor=\"start\">Cotas en metros · Pendiente supuesta del 20 % · Concepto, no apto para construir</text>\n<polygon points=\"30,270 150,294 150,348 462,348 462,432 762,432 762,416.4 870,438 870,522 30,522\" fill=\"#e6d9c3\"/>\n<path d=\"M30 270L870 438\" stroke=\"#8a5a2b\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/><text x=\"36\" y=\"262.8\" font-size=\"11\" text-anchor=\"start\">Terreno natural</text>\n<rect x=\"150\" y=\"330\" width=\"312\" height=\"18\" fill=\"#444\"/>\n<rect x=\"462\" y=\"414\" width=\"300\" height=\"18\" fill=\"#444\"/>\n<path d=\"M150 330V168M462 414V240M462 180V168M762 414V408M762 288V264\" stroke=\"#222\" stroke-width=\"10\"/>\n<path d=\"M462 240V180M762 408V288\" stroke=\"#1677a8\" stroke-width=\"4\"/>\n<rect x=\"132\" y=\"150\" width=\"378\" height=\"18\" fill=\"#777\"/>\n<rect x=\"462\" y=\"246\" width=\"348\" height=\"18\" fill=\"#777\"/>\n<path d=\"M462 330v10.5h16.8v10.5h16.8v10.5h16.8v10.5h16.8v10.5h16.8v10.5h16.8v10.5h16.8v10.5\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/>\n<circle cx=\"129\" cy=\"342\" r=\"7\" fill=\"#fff\" stroke=\"#1677a8\" stroke-width=\"3\"/><circle cx=\"450\" cy=\"423\" r=\"7\" fill=\"#fff\" stroke=\"#1677a8\" stroke-width=\"3\"/><text x=\"120\" y=\"369\" font-size=\"11\" text-anchor=\"middle\">Dren con salida libre</text>\n<text x=\"306\" y=\"252\" font-size=\"13\" text-anchor=\"middle\">Estar-cocina</text>\n<text x=\"306\" y=\"322.8\" font-size=\"12\" text-anchor=\"middle\">±0,00</text>\n<text x=\"642\" y=\"342\" font-size=\"13\" text-anchor=\"middle\">Dormitorios</text>\n<text x=\"642\" y=\"406.8\" font-size=\"12\" text-anchor=\"middle\">−1,40</text>\n<text x=\"564\" y=\"210\" font-size=\"11\" text-anchor=\"start\">Ventana alta: cabeza a 2,50</text>\n<path d=\"M210 330V168\" stroke=\"#777\"/><text x=\"216\" y=\"249\" font-size=\"12\" text-anchor=\"start\">2,70</text>\n<path d=\"M714 414V264\" stroke=\"#777\"/><text x=\"720\" y=\"339\" font-size=\"12\" text-anchor=\"start\">2,50</text>\n<path d=\"M462 240l183 -91\" stroke=\"#d98200\" stroke-width=\"2\"/>\n<text x=\"650.567\" y=\"148.976\" font-size=\"11\" text-anchor=\"start\">Sol de invierno 26,5°</text>\n<path d=\"M510 150l34 -115\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<text x=\"550.082\" y=\"34.9416\" font-size=\"11\" text-anchor=\"start\">Sol de verano 73,5°</text>\n<text x=\"40\" y=\"545\" font-size=\"11\" text-anchor=\"start\">Ángulos solares a mediodía para latitud 40° N (supuesto). Verificar terreno, orientación y muro con técnicos competentes.</text>\n<path d=\"M150 500H762\" stroke=\"#777\"/><text x=\"456\" y=\"495\" font-size=\"12\" text-anchor=\"middle\">10,20</text><text x=\"48\" y=\"515\" font-size=\"11\" text-anchor=\"start\">Norte, ladera arriba</text><text x=\"870\" y=\"515\" font-size=\"11\" text-anchor=\"end\">Sur, jardín</text>\n</svg>"
+ }
+}

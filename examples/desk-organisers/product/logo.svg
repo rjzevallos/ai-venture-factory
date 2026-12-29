@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 842 256" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Encajia</title>
+  <desc id="descripcion">Logotipo en una tinta: una E maciza cuyo brazo central es una pieza separada que encaja en su hueco, junto al nombre Encajia. Nombre candidato, pendiente de búsqueda en el registro de marcas.</desc>
+  <g fill="#1F4D3F">
+    <g id="simbolo">
+      <path id="pieza-base" d="M46 40H200A8 8 0 0 1 208 48V72A8 8 0 0 1 200 80H96V94H60V162H96V176H200A8 8 0 0 1 208 184V208A8 8 0 0 1 200 216H46A14 14 0 0 1 32 202V54A14 14 0 0 1 46 40Z"/>
+      <rect id="pieza-central" x="74" y="108" width="118" height="40" rx="8"/>
+    </g>
+    <g id="nombre">
+      <path id="letra-1-e" d="M256 68H326V89H278V117H320V138H278V167H326V188H256Z"/>
+      <path id="letra-2-n" d="M346 104H383A37 37 0 0 1 420 141V188H398V141A15 15 0 0 0 368 141V188H346Z"/>
+      <path id="letra-3-c" d="M511.41 115.59A43 43 0 1 0 511.41 176.41L495.85 160.85A21 21 0 1 1 495.85 131.15Z"/>
+      <g id="letra-4-a">
+        <path fill-rule="evenodd" d="M524 146A43 43 0 1 1 610 146A43 43 0 1 1 524 146ZM546 146A21 21 0 1 0 588 146A21 21 0 1 0 546 146Z"/>
+        <rect x="591" y="104" width="22" height="84"/>
+      </g>
+      <g id="letra-5-j">
+        <path d="M635 104H657V198A28 28 0 0 1 629 226H617V204H629A6 6 0 0 0 635 198Z"/>
+        <rect x="634" y="66" width="24" height="24" rx="6"/>
+      </g>
+      <g id="letra-6-i">
+        <rect x="681" y="104" width="22" height="84"/>
+        <rect x="680" y="66" width="24" height="24" rx="6"/>
+      </g>
+      <g id="letra-7-a">
+        <path fill-rule="evenodd" d="M721 146A43 43 0 1 1 807 146A43 43 0 1 1 721 146ZM743 146A21 21 0 1 0 785 146A21 21 0 1 0 743 146Z"/>
+        <rect x="788" y="104" width="22" height="84"/>
+      </g>
+    </g>
+  </g>
+</svg>

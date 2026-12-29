@@ -1,0 +1,676 @@
+<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8">
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encajia · Compón tu organizador de escritorio (muestra)</title>
+<style>
+:root{
+  --pino:#1F4D3F;--pino-osc:#12302A;--pino-medio:#34695A;--albaricoque:#F2A65A;
+  --papel:#FBF8F2;--mesa:#EADFCB;--linea:#D3C5AB;--blanco:#fff;--error:#8E2A1C;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--papel);color:var(--pino-osc);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 16px}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font-size:clamp(1.625rem,5vw,2.75rem);line-height:1.12;letter-spacing:-.02em;color:var(--pino);max-width:18ch}
+h2{font-size:1.375rem;line-height:1.25;color:var(--pino)}
+h3{font-size:1rem;color:var(--pino)}
+.aviso{background:var(--pino-osc);color:#fff;font-size:.9375rem}
+.aviso p{padding-top:10px;padding-bottom:10px}
+.cabecera{padding-top:16px;padding-bottom:24px;display:grid;grid-template-columns:minmax(0,1fr) 38%;grid-template-areas:"logo logo" "titulo vista" "intro intro" "pie pie";column-gap:12px;align-items:center}
+.logo{grid-area:logo;display:block;width:172px;height:auto;margin-bottom:16px}
+.cabecera h1{grid-area:titulo}
+.vista{grid-area:vista;display:block;width:100%;height:auto}
+.vista text{display:none}
+.intro{grid-area:intro;margin-top:12px;max-width:60ch;font-size:1.0625rem}
+.pie{grid-area:pie;margin-top:8px;max-width:66ch}
+button{font:inherit;font-weight:600;color:var(--pino);background:var(--blanco);border:2px solid var(--pino);border-radius:10px;min-height:46px;padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:hover:not(:disabled){background:#E6EFEA}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{color:#626D68;border-color:#B9C0BC;background:#F1F0EB;cursor:not-allowed}
+button.fuerte{background:var(--pino);color:#fff}
+button.fuerte:hover:not(:disabled){background:var(--pino-osc)}
+button.fuerte:disabled{background:#F1F0EB;color:#626D68}
+:focus-visible{outline:3px solid var(--albaricoque);outline-offset:2px;box-shadow:0 0 0 2px var(--pino-osc)}
+.taller{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"tools" "price" "board" "detail"}
+.tools{grid-area:tools}
+.price{grid-area:price}
+.board{grid-area:board;min-width:0}
+.detail{grid-area:detail}
+.fila{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fila>.add{flex:1 1 140px;line-height:1.3}
+.price{background:var(--pino);color:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.price .rot{font-size:.875rem;display:block}
+#total{display:block;font-size:2.25rem;line-height:1.1;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.llaves{text-align:right}
+#keys{display:block;font-size:1.5rem;line-height:1.3;font-weight:700;color:var(--albaricoque)}
+.mesa{position:relative;width:100%;aspect-ratio:6/4;border-radius:6px;background-color:var(--mesa);
+  background-image:linear-gradient(to right,var(--linea) 1px,transparent 1px),linear-gradient(to bottom,var(--linea) 1px,transparent 1px);
+  background-size:16.6667% 25%;box-shadow:0 0 0 5px #C9B793,0 10px 24px rgba(18,48,42,.16);margin:17px 0 16px}
+.marco{padding:0 5px}
+.vacia{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 16px 4%;pointer-events:none}
+.vacia svg{position:absolute;inset:0;width:100%;height:100%}
+.vacia p{position:relative;max-width:34ch;font-size:.9375rem;line-height:1.35;font-weight:600}
+.module{position:absolute;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:6px;transition:left .15s,top .15s}
+.module>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.module.sel{outline:2px solid var(--pino-osc);outline-offset:1px;z-index:2}
+.module:focus-visible{outline:3px solid var(--albaricoque);outline-offset:0;box-shadow:0 0 0 5px var(--pino-osc);z-index:3}
+.module.arrastra{cursor:grabbing;z-index:6;opacity:.88;transition:none}
+.module .nombre{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:#fff;font-size:.75rem;line-height:1.2;font-weight:600;pointer-events:none}
+.module .remove{position:absolute;top:5px;right:5px;width:24px;height:24px;min-height:0;padding:0;border:0;border-radius:50%;background:#fff;color:var(--pino-osc);font-size:1.125rem;line-height:1;display:grid;place-items:center;z-index:1}
+#keylayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#drop{position:absolute;border:3px dashed var(--pino);border-radius:6px;pointer-events:none;z-index:5}
+#drop.mal{border-color:var(--error);background:rgba(142,42,28,.18)}
+.nota{font-size:.875rem;color:#3D524A}
+#status{min-height:3em;margin-top:4px;font-weight:600}
+.mandos .fila{margin-top:6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mandos button{padding:6px 2px;font-size:.9375rem}
+.caja{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:16px}
+#summary{margin-top:8px;font-weight:600;overflow-wrap:anywhere}
+#lines{list-style:none;padding:0;margin:12px 0 0;border-top:1px solid var(--linea)}
+#lines li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--linea)}
+#lines span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.caja .nota{margin-top:12px}
+#order{width:100%;margin-top:16px}
+#receipt{margin-top:12px;padding:12px;border-left:5px solid var(--albaricoque);background:#FDF3E7}
+.encaje{margin-top:48px;padding:32px 0;background:#EDF2EE}
+.encaje .wrap{display:grid;gap:24px}
+.encaje svg{display:block;width:100%;height:auto}
+.encaje p{margin-top:12px;max-width:62ch}
+.pasos{list-style:none;padding:0;margin-top:12px;display:grid;gap:12px}
+.pasos li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:1px solid #C6D3CB;border-radius:14px;padding:12px}
+.pasos p{margin-top:0}
+.cierre{padding-top:32px;padding-bottom:40px;display:grid;gap:32px}
+table{border-collapse:collapse;width:100%;margin-top:12px}
+th,td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--linea);vertical-align:top}
+td:last-child,th:last-child{text-align:right;white-space:nowrap;padding-right:0}
+tbody th{font-weight:600}
+.cierre ul{padding-left:20px;margin-top:12px}
+.cierre li+li{margin-top:8px}
+@media(max-width:359.98px){
+  .mandos button{font-size:.8125rem}
+}
+@media(max-width:899.98px){
+  .add .punto{display:none}
+  .add .importe{display:block}
+  .module:not(.sel) .remove{display:none}
+}
+@media(min-width:640px){
+  .cabecera{grid-template-columns:minmax(0,1fr) 250px;grid-template-areas:"logo vista" "titulo vista" "intro vista" "pie vista";column-gap:32px}
+  .vista text{display:inline}
+  #status{min-height:1.5em}
+  .pasos{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .pasos li{grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;padding:16px}
+}
+@media(min-width:900px){
+  .wrap{padding-left:32px;padding-right:32px}
+  .cabecera{grid-template-columns:minmax(0,1fr) 300px}
+  .taller{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"tools price" "board detail";gap:20px 32px;align-items:start}
+  .price{align-self:stretch}
+  .fila>.add{flex:0 1 auto}
+  .mandos .fila{display:flex;gap:8px}
+  .mandos button{min-width:46px;padding:8px 12px;font-size:1rem}
+  .marco{max-width:max(480px,calc((100vh - 340px)*1.5))}
+  .module .nombre{font-size:1rem}
+  .module .remove{top:10px;right:10px;width:32px;height:32px;font-size:1.375rem}
+  .vacia p{font-size:1.0625rem}
+  .encaje .wrap{grid-template-columns:1fr 1fr;align-items:center;gap:32px 48px}
+  .montaje{grid-column:1/-1}
+  .cierre{grid-template-columns:1fr 1fr;gap:48px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aviso" role="note"><p class="wrap"><strong>Página de muestra.</strong> No cobra, no envía pedidos y no guarda datos.</p></div>
+
+<header class="wrap cabecera">
+  <svg class="logo" viewBox="20 28 802 210" role="img" aria-label="Encajia">
+    <g fill="#1F4D3F">
+      <path d="M46 40H200A8 8 0 0 1 208 48V72A8 8 0 0 1 200 80H96V94H60V162H96V176H200A8 8 0 0 1 208 184V208A8 8 0 0 1 200 216H46A14 14 0 0 1 32 202V54A14 14 0 0 1 46 40Z"/>
+      <rect x="74" y="108" width="118" height="40" rx="8"/>
+      <path d="M256 68H326V89H278V117H320V138H278V167H326V188H256Z"/>
+      <path d="M346 104H383A37 37 0 0 1 420 141V188H398V141A15 15 0 0 0 368 141V188H346Z"/>
+      <path d="M511.41 115.59A43 43 0 1 0 511.41 176.41L495.85 160.85A21 21 0 1 1 495.85 131.15Z"/>
+      <path fill-rule="evenodd" d="M524 146A43 43 0 1 1 610 146A43 43 0 1 1 524 146ZM546 146A21 21 0 1 0 588 146A21 21 0 1 0 546 146Z"/>
+      <rect x="591" y="104" width="22" height="84"/>
+      <path d="M635 104H657V198A28 28 0 0 1 629 226H617V204H629A6 6 0 0 0 635 198Z"/>
+      <rect x="634" y="66" width="24" height="24" rx="6"/>
+      <rect x="681" y="104" width="22" height="84"/>
+      <rect x="680" y="66" width="24" height="24" rx="6"/>
+      <path fill-rule="evenodd" d="M721 146A43 43 0 1 1 807 146A43 43 0 1 1 721 146ZM743 146A21 21 0 1 0 785 146A21 21 0 1 0 743 146Z"/>
+      <rect x="788" y="104" width="22" height="84"/>
+    </g>
+  </svg>
+  <h1>Cada cosa encuentra su sitio en tu mesa</h1>
+  <svg class="vista" viewBox="0 0 224 226" role="img" aria-label="Vista en perspectiva de un vaso alto y una bandeja baja, unidos por un lado">
+    <defs>
+      <clipPath id="boca-bandeja"><path d="M52 7L143.8 60L103.9 83L12.1 30Z"/></clipPath>
+      <clipPath id="boca-vaso"><ellipse cx="0" cy="-60" rx="27.6" ry="15.9"/></clipPath>
+    </defs>
+    <g transform="translate(60 98)" stroke-linejoin="round">
+      <path d="M-58 32L0 66L104 126L164 91L104 56L0 0Z" fill="#EADFCB"/>
+      <path d="M-52 -60L0 -30V60L-52 30Z" fill="#34695A"/>
+      <path d="M0 -30L52 -60V0L0 30Z" fill="#285548"/>
+      <path d="M0 -90L52 -60L0 -30L-52 -60Z" fill="#6A9C8C"/>
+      <ellipse cx="0" cy="-60" rx="27.6" ry="15.9" fill="#285548"/>
+      <ellipse cx="0" cy="-46" rx="27.6" ry="15.9" fill="#12302A" clip-path="url(#boca-vaso)"/>
+      <path d="M0 30L104 90V120L0 60Z" fill="#1F4D3F"/>
+      <path d="M104 90L156 60V90L104 120Z" fill="#183D32"/>
+      <path d="M52 0L156 60L104 90L0 30Z" fill="#4A8270"/>
+      <g clip-path="url(#boca-bandeja)">
+        <path d="M52 7L143.8 60L103.9 83L12.1 30Z" fill="#12302A"/>
+        <path d="M52 7L143.8 60V86L52 33Z" fill="#2B5E4E"/>
+        <path d="M52 7L12.1 30V56L52 33Z" fill="#1F4D3F"/>
+      </g>
+      <path d="M-29.4 43V29L-22.5 33V47ZM22.5 73V59L29.4 63V77ZM74.5 103V89L81.4 93V107ZM126.4 107V93L133.4 89V103Z" fill="#0B201B"/>
+      <g fill="#12302A" font-family="system-ui,sans-serif" font-size="12" font-weight="600">
+        <text x="60" y="-56">Vaso</text><text x="104" y="22">Bandeja</text>
+      </g>
+    </g>
+  </svg>
+  <p class="intro">Organizadores modulares de escritorio: bandejas y vasos que se unen lado con lado con una llave. Compón aquí tu conjunto y mira cuánto costaría.</p>
+  <p class="nota pie">En el dibujo, vaso y bandeja unidos. La base sigue la retícula de esta muestra; las alturas son orientativas.</p>
+</header>
+
+<main>
+<div class="wrap taller">
+  <section class="tools" aria-labelledby="h-componer">
+    <h2 id="h-componer">Compón tu conjunto</h2>
+    <div class="fila">
+      <button type="button" id="add-tray" class="fuerte add">Añadir bandeja <span class="punto">· </span><span class="importe">14 €</span></button>
+      <button type="button" id="add-cup" class="fuerte add">Añadir vaso <span class="punto">· </span><span class="importe">10 €</span></button>
+    </div>
+  </section>
+
+  <section class="price" aria-label="Precio">
+    <div><span class="rot">Total, IVA incluido</span><strong id="total">0 €</strong></div>
+    <div class="llaves"><span class="rot">Llaves de unión</span><span id="keys">0</span></div>
+  </section>
+
+  <section class="board" aria-labelledby="h-mesa">
+    <h2 id="h-mesa">Tu mesa, a escala</h2>
+    <p id="status" role="status">Añade una bandeja o un vaso para empezar.</p>
+    <div class="mandos" role="group" aria-labelledby="chosen">
+      <h3 id="chosen">Ninguna pieza elegida</h3>
+      <div class="fila">
+        <button type="button" data-move="-1,0" aria-label="Mover a la izquierda">←</button>
+        <button type="button" data-move="0,-1" aria-label="Mover hacia arriba">↑</button>
+        <button type="button" data-move="0,1" aria-label="Mover hacia abajo">↓</button>
+        <button type="button" data-move="1,0" aria-label="Mover a la derecha">→</button>
+        <button type="button" id="rotate">Girar</button>
+        <button type="button" id="remove-chosen">Quitar</button>
+        <button type="button" id="undo">Deshacer</button>
+        <button type="button" id="clear" aria-label="Vaciar mesa">Vaciar</button>
+      </div>
+    </div>
+    <div class="marco">
+      <div class="mesa" id="table" role="group" aria-label="Mesa de composición" aria-describedby="ayuda">
+        <div class="vacia" id="empty">
+          <svg viewBox="0 0 360 240" aria-hidden="true">
+            <g fill="none" stroke="#34695A" stroke-width="1.5" stroke-dasharray="6 4">
+              <rect x="90" y="62" width="119" height="59" rx="4"/><rect x="210" y="62" width="59" height="59" rx="4"/><circle cx="239.5" cy="91.5" r="20"/>
+            </g>
+            <path d="M206 85.7L210 87.7L214 85.7V97.3L210 95.3L206 97.3Z" fill="#F2A65A"/>
+          </svg>
+          <p>La mesa está vacía. Empieza por añadir una bandeja o un vaso.</p>
+        </div>
+        <div id="drop" hidden></div>
+        <svg id="keylayer" viewBox="0 0 360 240" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <p class="nota" id="ayuda">Arrastra las piezas o muévelas con las flechas. Si dos comparten un lado, se añade una llave.</p>
+    <p class="nota">Vista desde arriba. Cada cuadro mide 60 × 60 mm; la mesa dibujada, 360 × 240 mm.</p>
+  </section>
+
+  <section class="detail caja" aria-labelledby="h-resumen">
+    <h2 id="h-resumen">Resumen</h2>
+    <p id="summary"></p>
+    <ul id="lines" aria-label="Desglose del precio"></ul>
+    <p class="nota" id="hint"></p>
+    <p class="nota" id="shipping"></p>
+    <button type="button" id="order" class="fuerte">Simular pedido</button>
+    <p id="receipt" role="status" hidden></p>
+    <p class="nota">Es una simulación: no te pediremos datos ni pago. Al recargar la página, la mesa vuelve a estar vacía.</p>
+  </section>
+</div>
+
+<section class="encaje" aria-labelledby="h-encaje">
+  <div class="wrap">
+    <svg viewBox="0 0 60 30" role="img" aria-label="Detalle ampliado: dos módulos con ranuras iguales, unidos por una llave de doble cola de milano">
+      <path d="M0 3H29.8V11L25.8 9V21L29.8 19V27H0Z" fill="#1F4D3F"/>
+      <path d="M60 3H30.2V11L34.2 9V21L30.2 19V27H60Z" fill="#34695A"/>
+      <path d="M26 9.2L30 11.2L34 9.2V20.8L30 18.8L26 20.8Z" fill="#F2A65A"/>
+      <g fill="#fff" font-family="system-ui,sans-serif" font-size="2.6" text-anchor="middle"><text x="12.5" y="16">Módulo</text><text x="47.5" y="16">Módulo</text></g>
+      <text x="30" y="15.7" font-family="system-ui,sans-serif" font-size="2.2" font-weight="700" text-anchor="middle" fill="#12302A">Llave</text>
+    </svg>
+    <div>
+      <h2 id="h-encaje">Una llave, cualquier lado</h2>
+      <p>Todos los módulos llevan las mismas ranuras, así que cualquier lado encaja con cualquier otro. Una llave suelta entra en las dos ranuras e impide que las piezas se separen en horizontal.</p>
+      <p>Las ranuras se abren por debajo. En el dibujo de la mesa las mostramos a la vista para que sepas dónde va cada llave.</p>
+      <p><strong>Ten en cuenta:</strong> el conjunto unido se desliza sobre la mesa, pero no se levanta. Para llevarlo a otro sitio, se desmonta.</p>
+      <p><strong>Aviso:</strong> La llave es una pieza pequeña, no apta para menores de 3 años.</p>
+    </div>
+    <div class="montaje">
+      <h3 id="h-montaje">Cómo se monta</h3>
+      <ol class="pasos" aria-labelledby="h-montaje">
+        <li>
+          <svg viewBox="0 0 160 104" role="img" aria-label="Llave de pie sobre la mesa, vista de lado">
+            <rect x="4" y="92" width="152" height="8" rx="2" fill="#C9B793"/>
+            <rect x="74" y="56" width="12" height="36" fill="#F2A65A" stroke="#12302A"/>
+            <path d="M80 56V92" stroke="#12302A" stroke-width=".8"/>
+          </svg>
+          <p><strong>1.</strong> Pon la llave de pie sobre la mesa.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 160 104" role="img" aria-label="Primer módulo bajado sobre la mitad izquierda de la llave, en corte">
+            <rect x="4" y="92" width="152" height="8" rx="2" fill="#C9B793"/>
+            <path d="M14 36H79.6V54H72.5V92H14Z" fill="#1F4D3F"/>
+            <rect x="74" y="56" width="12" height="36" fill="#F2A65A" stroke="#12302A"/>
+            <path d="M80 56V92" stroke="#12302A" stroke-width=".8"/>
+            <path d="M46 6V27M39 20L46 28L53 20" fill="none" stroke="#12302A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p><strong>2.</strong> Baja el primer módulo sobre media llave.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 160 104" role="img" aria-label="Segundo módulo bajado sobre la otra mitad de la llave, junto al primero, en corte">
+            <rect x="4" y="92" width="152" height="8" rx="2" fill="#C9B793"/>
+            <path d="M14 36H79.6V54H72.5V92H14Z" fill="#1F4D3F"/>
+            <path d="M146 36H80.4V54H87.5V92H146Z" fill="#34695A"/>
+            <rect x="74" y="56" width="12" height="36" fill="#F2A65A" stroke="#12302A"/>
+            <path d="M80 56V92" stroke="#12302A" stroke-width=".8"/>
+            <path d="M114 6V27M107 20L114 28L121 20" fill="none" stroke="#12302A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p><strong>3.</strong> Baja el segundo módulo sobre la otra media.</p>
+        </li>
+      </ol>
+      <p class="nota">Dibujos esquemáticos, vistos de lado y en corte. No están a escala.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap cierre">
+  <section aria-labelledby="h-precios">
+    <h2 id="h-precios">Precios propuestos</h2>
+    <table>
+      <thead><tr><th scope="col">Pieza</th><th scope="col">IVA incluido</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bandeja</th><td>14 €</td></tr>
+        <tr><th scope="row">Vaso</th><td>10 €</td></tr>
+        <tr><th scope="row">Llave</th><td>2 €</td></tr>
+        <tr><th scope="row">Conjunto: bandeja, vaso y llave<br><span class="nota">26 € por separado. Envío incluido.</span></th><td>24 €</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section aria-labelledby="h-pendiente">
+    <h2 id="h-pendiente">Lo que falta por comprobar</h2>
+    <ul>
+      <li>Los precios son hipótesis, no tarifas de venta.</li>
+      <li>«Encajia» es un nombre candidato: falta buscarlo en los registros de marcas.</li>
+      <li>El ajuste entre llave y ranura está pendiente de probar con piezas impresas.</li>
+      <li>Para esta muestra, la bandeja se dibuja con 120 × 60 mm de retícula y el vaso con 60 × 60 mm. No son medidas comerciales.</li>
+      <li>Las alturas de la vista en perspectiva son orientativas: falta contrastarlas con los modelos imprimibles.</li>
+    </ul>
+  </section>
+</div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var COLS = 6, ROWS = 4, STEP = 60, NS = "http://www.w3.org/2000/svg";
+  var PRICE = { tray: 14, cup: 10, key: 2, set: 24 };
+  var NAME = { tray: "Bandeja", cup: "Vaso" };
+  var items = [], history = [], nodes = {}, selected = null, nextId = 1;
+  var counter = { tray: 0, cup: 0 };
+  function $(id) { return document.getElementById(id); }
+  var table = $("table"), drop = $("drop"), keyLayer = $("keylayer");
+
+  function euro(n) { return (n < 0 ? "−" : "") + Math.abs(n) + " €"; }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  function find(id) { return items.find(function (i) { return i.id === id; }); }
+  function label(it) { return NAME[it.kind] + " " + it.num; }
+  function say(text) { $("status").textContent = text; }
+
+  function fits(x, y, w, h, ignore) {
+    if (x < 0 || y < 0 || x + w > COLS || y + h > ROWS) return false;
+    return !items.some(function (i) {
+      return i.id !== ignore && x < i.x + i.w && i.x < x + w && y < i.y + i.h && i.y < y + h;
+    });
+  }
+
+  // Punto de unión entre dos piezas vecinas, en mm, o null
+  function joint(a, b) {
+    var top = Math.max(a.y, b.y), left = Math.max(a.x, b.x);
+    if (top < Math.min(a.y + a.h, b.y + b.h)) {
+      if (a.x + a.w === b.x || b.x + b.w === a.x) return { x: left * STEP, y: (top + 0.5) * STEP, turn: 0 };
+    }
+    if (left < Math.min(a.x + a.w, b.x + b.w)) {
+      if (a.y + a.h === b.y || b.y + b.h === a.y) return { x: (left + 0.5) * STEP, y: top * STEP, turn: 90 };
+    }
+    return null;
+  }
+
+  function analyse() {
+    var joints = [], group = items.map(function (_, i) { return i; });
+    items.forEach(function (a, i) {
+      for (var j = i + 1; j < items.length; j++) {
+        var p = joint(a, items[j]);
+        if (p) {
+          joints.push(p);
+          var from = group[j], to = group[i];
+          group = group.map(function (g) { return g === from ? to : g; });
+        }
+      }
+    });
+    var t = items.filter(function (i) { return i.kind === "tray"; }).length;
+    var c = items.length - t, k = joints.length, sets = Math.min(t, c, k);
+    var separate = t * PRICE.tray + c * PRICE.cup + k * PRICE.key;
+    var saving = sets * (PRICE.tray + PRICE.cup + PRICE.key - PRICE.set);
+    return { joints: joints, groups: new Set(group).size, t: t, c: c, k: k, sets: sets, saving: saving, total: separate - saving };
+  }
+
+  function svgEl(tag, attrs, parent) {
+    var el = document.createElementNS(NS, tag);
+    Object.keys(attrs).forEach(function (n) { el.setAttribute(n, attrs[n]); });
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+
+  function drawPiece(svg, it) {
+    var W = it.w * STEP, H = it.h * STEP, i;
+    svg.textContent = "";
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svgEl("rect", { x: 0.2, y: 0.2, width: W - 0.4, height: H - 0.4, rx: 3, fill: it.kind === "tray" ? "#1F4D3F" : "#34695A" }, svg);
+    function slot(x, y, turn) {
+      svgEl("path", { d: "M-4 0.2H4L6 4.2H-6Z", fill: "#EADFCB", transform: "translate(" + x + " " + y + ") rotate(" + turn + ")" }, svg);
+    }
+    for (i = 0; i < it.w; i++) { slot((i + 0.5) * STEP, 0, 0); slot((i + 0.5) * STEP, H, 180); }
+    for (i = 0; i < it.h; i++) { slot(0, (i + 0.5) * STEP, 270); slot(W, (i + 0.5) * STEP, 90); }
+    if (it.kind === "tray") {
+      svgEl("rect", { x: 7, y: 7, width: W - 14, height: H - 14, rx: 4, fill: "#12302A" }, svg);
+    } else {
+      svgEl("circle", { cx: 30, cy: 30, r: 22.5, fill: "#12302A" }, svg);
+    }
+  }
+
+  function setBox(el, x, y, w, h) {
+    el.style.left = x / COLS * 100 + "%";
+    el.style.top = y / ROWS * 100 + "%";
+    el.style.width = w / COLS * 100 + "%";
+    el.style.height = h / ROWS * 100 + "%";
+  }
+
+  function createNode(it) {
+    var el = document.createElement("div");
+    el.className = "module";
+    el.tabIndex = 0;
+    el.setAttribute("role", "group");
+    el.dataset.kind = it.kind;
+    var svg = svgEl("svg", { "aria-hidden": "true" }, el);
+    var name = document.createElement("span");
+    name.className = "nombre";
+    name.textContent = label(it);
+    el.appendChild(name);
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "remove";
+    btn.textContent = "×";
+    btn.setAttribute("aria-label", "Quitar " + label(it));
+    btn.addEventListener("click", function (e) { e.stopPropagation(); removeItem(it.id); });
+    el.appendChild(btn);
+    el.addEventListener("focus", function () { select(it.id); });
+    el.addEventListener("keydown", function (e) {
+      if (e.target !== el) return;
+      var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (d) { e.preventDefault(); moveItem(it.id, d[0], d[1]); }
+      else if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); removeItem(it.id); }
+    });
+    enableDrag(el, it.id);
+    // La pieza más reciente va primero: es la elegida y la que muestra su × en móvil
+    table.insertBefore(el, table.querySelector(".module") || drop);
+    return { el: el, svg: svg };
+  }
+
+  function enableDrag(el, id) {
+    var drag = null;
+    el.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0 || e.target.closest(".remove")) return;
+      var it = find(id);
+      if (!it) return;
+      select(id);
+      drag = { px: e.clientX, py: e.clientY, cell: table.getBoundingClientRect().width / COLS, x: it.x, y: it.y, ok: true, moved: false };
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var it = find(id), dx = e.clientX - drag.px, dy = e.clientY - drag.py;
+      if (!it || (!drag.moved && Math.hypot(dx, dy) < 5)) return;
+      drag.moved = true;
+      el.classList.add("arrastra");
+      el.style.transform = "translate(" + dx + "px," + dy + "px)";
+      drag.x = Math.max(0, Math.min(COLS - it.w, Math.round(it.x + dx / drag.cell)));
+      drag.y = Math.max(0, Math.min(ROWS - it.h, Math.round(it.y + dy / drag.cell)));
+      drag.ok = fits(drag.x, drag.y, it.w, it.h, id);
+      setBox(drop, drag.x, drag.y, it.w, it.h);
+      drop.classList.toggle("mal", !drag.ok);
+      drop.hidden = false;
+    });
+    function finish(commit) {
+      if (!drag) return;
+      var d = drag, it = find(id);
+      drag = null;
+      drop.hidden = true;
+      el.classList.remove("arrastra");
+      el.style.transform = "";
+      if (!commit || !d.moved || !it) return;
+      if (!d.ok) { say("Ahí ya hay otra pieza. " + label(it) + " vuelve a su sitio."); return; }
+      if (d.x === it.x && d.y === it.y) return;
+      remember();
+      it.x = d.x; it.y = d.y;
+      changed(label(it) + " movida.", it);
+    }
+    el.addEventListener("pointerup", function () { finish(true); });
+    el.addEventListener("pointercancel", function () { finish(false); });
+  }
+
+  function remember() {
+    history.push(JSON.stringify(items));
+    if (history.length > 50) history.shift();
+  }
+
+  function changed(text, it) {
+    if (it && it.kind === "cup") text = text.replace("movida", "movido").replace("añadida", "añadido").replace("quitada", "quitado");
+    render();
+    say(text + " Total: " + $("total").textContent + ".");
+  }
+
+  function select(id) {
+    selected = id;
+    renderSelection();
+  }
+
+  function renderSelection() {
+    var it = find(selected);
+    if (!it) selected = null;
+    items.forEach(function (i) { nodes[i.id].el.classList.toggle("sel", i.id === selected); });
+    $("chosen").textContent = it ? "Pieza elegida: " + label(it) : "Ninguna pieza elegida";
+    document.querySelectorAll("[data-move]").forEach(function (b) { b.disabled = !it; });
+    $("rotate").disabled = !it || it.kind === "cup";
+    $("remove-chosen").disabled = !it;
+  }
+
+  function addLine(text, amount) {
+    var li = document.createElement("li"), a = document.createElement("span"), b = document.createElement("span");
+    a.textContent = text;
+    b.textContent = euro(amount);
+    li.append(a, b);
+    $("lines").appendChild(li);
+  }
+
+  function render() {
+    Object.keys(nodes).forEach(function (id) {
+      if (!find(Number(id))) { nodes[id].el.remove(); delete nodes[id]; }
+    });
+    items.forEach(function (it) {
+      var n = nodes[it.id] || (nodes[it.id] = createNode(it));
+      setBox(n.el, it.x, it.y, it.w, it.h);
+      drawPiece(n.svg, it);
+      n.el.setAttribute("aria-label", label(it) + ", columna " + (it.x + 1) + ", fila " + (it.y + 1));
+    });
+
+    var r = analyse();
+    keyLayer.textContent = "";
+    r.joints.forEach(function (p) {
+      svgEl("path", {
+        d: "M-4 -5.8L0 -3.8L4 -5.8V5.8L0 3.8L-4 5.8Z", fill: "#F2A65A", stroke: "#12302A", "stroke-width": 0.5,
+        transform: "translate(" + p.x + " " + p.y + ") rotate(" + p.turn + ")"
+      }, keyLayer);
+    });
+
+    var none = items.length === 0;
+    $("empty").hidden = !none;
+    $("total").textContent = euro(r.total);
+    $("keys").textContent = String(r.k);
+
+    var parts = [];
+    if (r.t) parts.push(plural(r.t, "bandeja", "bandejas"));
+    if (r.c) parts.push(plural(r.c, "vaso", "vasos"));
+    if (r.k) parts.push(plural(r.k, "llave", "llaves"));
+    var list = parts.length > 1 ? parts.slice(0, -1).join(", ") + " y " + parts[parts.length - 1] : parts[0];
+    $("summary").textContent = none ? "Aún no hay piezas en la mesa." : list + ". Total: " + euro(r.total) + ".";
+
+    $("lines").textContent = "";
+    $("lines").hidden = none;
+    if (r.t) addLine(plural(r.t, "bandeja", "bandejas") + " × 14 €", r.t * PRICE.tray);
+    if (r.c) addLine(plural(r.c, "vaso", "vasos") + " × 10 €", r.c * PRICE.cup);
+    if (r.k) addLine(plural(r.k, "llave", "llaves") + " × 2 €", r.k * PRICE.key);
+    if (r.sets) addLine("Ahorro por " + plural(r.sets, "conjunto", "conjuntos"), -r.saving);
+
+    var hint = "";
+    if (none) hint = "El conjunto de bandeja, vaso y llave cuesta 24 €.";
+    else if (r.groups > 1) hint = "Hay piezas separadas. Júntalas por un lado para unirlas con una llave.";
+    else if (!r.t) hint = "Añade una bandeja para formar un conjunto.";
+    else if (!r.c) hint = "Añade un vaso para formar un conjunto.";
+    else hint = "Todas las piezas están unidas.";
+    $("hint").textContent = hint;
+
+    var onlySets = r.sets > 0 && r.t === r.sets && r.c === r.sets && r.k === r.sets;
+    $("shipping").textContent = none ? "" : onlySets ? "Envío incluido en el precio del conjunto."
+      : (r.sets ? "El envío va incluido solo en el conjunto. " : "Envío no incluido. ") + "El de las piezas sueltas aún no tiene precio.";
+    $("shipping").hidden = none;
+
+    $("order").disabled = none;
+    $("clear").disabled = none;
+    $("undo").disabled = history.length === 0;
+    $("receipt").hidden = true;
+    renderSelection();
+  }
+
+  function findSpot(w, h) {
+    var best = null;
+    for (var y = 0; y <= ROWS - h; y++) {
+      for (var x = 0; x <= COLS - w; x++) {
+        if (!fits(x, y, w, h)) continue;
+        var box = { x: x, y: y, w: w, h: h };
+        var touches = items.some(function (i) { return joint(box, i); });
+        var score = Math.hypot(x + w / 2 - COLS / 2, (y + h / 2 - ROWS / 2) * 1.6) - x * 0.001;
+        if (items.length && !touches) score += 100;
+        if (!best || score < best.score) best = { x: x, y: y, w: w, h: h, score: score };
+      }
+    }
+    return best;
+  }
+
+  function addItem(kind) {
+    var spot = kind === "tray" ? findSpot(2, 1) || findSpot(1, 2) : findSpot(1, 1);
+    if (!spot) {
+      say("No queda sitio para " + (kind === "tray" ? "otra bandeja" : "otro vaso") + ". Mueve o quita una pieza.");
+      return;
+    }
+    remember();
+    var it = { id: nextId++, kind: kind, num: ++counter[kind], x: spot.x, y: spot.y, w: spot.w, h: spot.h };
+    items.push(it);
+    selected = it.id;
+    changed(label(it) + " añadida.", it);
+  }
+
+  function removeItem(id) {
+    var it = find(id);
+    if (!it) return;
+    remember();
+    items = items.filter(function (i) { return i.id !== id; });
+    var last = items[items.length - 1];
+    if (selected === id) selected = last ? last.id : null;
+    var hadFocus = nodes[id].el.contains(document.activeElement);
+    changed(label(it) + " quitada.", it);
+    if (hadFocus) {
+      if (last) nodes[last.id].el.focus({ preventScroll: true });
+      else $("add-tray").focus({ preventScroll: true });
+    }
+  }
+
+  function moveItem(id, dx, dy) {
+    var it = find(id);
+    if (!it) return;
+    var x = it.x + dx, y = it.y + dy;
+    while (x >= 0 && y >= 0 && x + it.w <= COLS && y + it.h <= ROWS) {
+      if (fits(x, y, it.w, it.h, id)) {
+        remember();
+        it.x = x; it.y = y;
+        changed(label(it) + " movida.", it);
+        return;
+      }
+      x += dx; y += dy;
+    }
+    say("No hay sitio hacia ese lado.");
+  }
+
+  function rotateItem() {
+    var it = find(selected);
+    if (!it || it.kind === "cup") return;
+    var spot = [[0, 0], [-1, 0], [0, -1], [1, 0], [0, 1]].find(function (o) {
+      return fits(it.x + o[0], it.y + o[1], it.h, it.w, it.id);
+    });
+    if (!spot) { say("No hay sitio para girar " + label(it) + "."); return; }
+    remember();
+    var w = it.w;
+    it.x += spot[0]; it.y += spot[1]; it.w = it.h; it.h = w;
+    changed(label(it) + " girada.", it);
+  }
+
+  $("add-tray").addEventListener("click", function () { addItem("tray"); });
+  $("add-cup").addEventListener("click", function () { addItem("cup"); });
+  document.querySelectorAll("[data-move]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = b.dataset.move.split(",").map(Number);
+      moveItem(selected, d[0], d[1]);
+    });
+  });
+  $("rotate").addEventListener("click", rotateItem);
+  $("remove-chosen").addEventListener("click", function () { removeItem(selected); });
+  $("undo").addEventListener("click", function () {
+    if (!history.length) return;
+    items = JSON.parse(history.pop());
+    if (!find(selected) && items.length) selected = items[items.length - 1].id;
+    changed("Último cambio deshecho.");
+  });
+  $("clear").addEventListener("click", function () {
+    if (!items.length) return;
+    remember();
+    items = [];
+    changed("Mesa vacía. Puedes deshacerlo.");
+  });
+  $("order").addEventListener("click", function () {
+    if (!items.length) return;
+    $("receipt").hidden = false;
+    $("receipt").textContent = "Pedido simulado: " + $("summary").textContent + " No se ha cobrado, enviado ni guardado nada.";
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

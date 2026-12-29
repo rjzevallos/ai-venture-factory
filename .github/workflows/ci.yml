@@ -1,0 +1,159 @@
+# Everything here is offline for the models: no account, no key and no quota. Tests with real models are run by a person
+# (docs/releasing.md).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests (Python ${{ matrix.python }}, Node ${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { python: "3.11", node: "22" }
+          - { python: "3.12", node: "24" }
+          - { python: "3.13", node: "24" }
+          - { python: "3.14", node: "24" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "${{ matrix.python }}" }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "${{ matrix.node }}" }
+      - name: Require Linux isolation without changing host policy
+        env:
+          PYTHONPATH: src
+        run: |
+          sudo apt-get update && sudo apt-get install -y bubblewrap
+          python -c 'from aifactory.broker.isolation import run_probe; p=run_probe(); print(p.reason); raise SystemExit(p.status != "observed")'
+      - run: python scripts/run_tests.py -v
+
+  portable:
+    name: Portable surfaces (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, windows-2025, macos-15-intel, macos-15]
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.13' }
+      - name: Install packaged resources (not native runtime acceptance)
+        run: python -m pip install .
+      - name: Validate the exported skill schema
+        run: python scripts/validate_skills.py
+      - name: Check the exported catalog pins
+        run: python scripts/pin_skills.py --check
+      - name: Verify the offline doctor platform gate
+        run: python -m unittest discover -s tests -p test_portable_doctor.py -v
+
+  quality:
+    name: Lint, format, skills and documentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.13" }
+      - run: pip install ruff==0.17.8
+      - name: Lint and format rules
+        run: ruff check src tests scripts skills
+      - name: Shell scripts
+        run: shellcheck install.sh scripts/*.sh
+      - name: Agent Skills standard
+        run: python scripts/validate_skills.py && python scripts/pin_skills.py --check
+      - name: Documentation
+        run: python scripts/check_docs.py
+
+  install:
+    name: Clean installation and skills
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "24" }
+      - name: Install, use and remove it
+        run: |
+          ./install.sh
+          export PATH="$HOME/.local/bin:$PATH"
+          aifactory --version
+          aifactory new "A fictional tea shop for cyclists" --no-start
+          aifactory list
+          aifactory employees
+          aifactory doctor --offline --json
+          python -m unittest discover -s tests -p test_no_provider_install.py -v
+          aifactory uninstall
+          test ! -e "$HOME/.local/bin/aifactory" && test -d "$HOME/ai-venture-factory/projects"
+      - name: Skills with the public installer
+        run: |
+          repository=$PWD; mkdir /tmp/try && cd /tmp/try
+          npx --yes skills@1.12.2 add "$repository" --list
+          npx --yes skills@1.12.2 add "$repository" --skill '*' -a claude-code -y
+          for entry in "$repository"/skills/*/SKILL.md; do
+            name=$(basename "$(dirname "$entry")")
+            test -r ".claude/skills/$name/SKILL.md" || exit 1
+          done
+
+  security:
+    name: Secrets and dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - name: Secrets, with the whole history
+        run: |
+          curl -sSfL -o gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum -c
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --no-banner --redact .
+      - name: Known vulnerabilities of the pinned packages
+        run: cd tools/skills-bridge && npm audit --package-lock-only --audit-level=high
+
+  packages:
+    name: Packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.13" }
+      - run: pip install build==1.4.0
+      - name: Build twice, with the same result
+        run: |
+          python scripts/build_release.py --out /tmp/one
+          python scripts/build_release.py --out /tmp/two
+          diff /tmp/one/SHA256SUMS /tmp/two/SHA256SUMS
+      - name: Use the packages from an empty folder
+        run: |
+          mkdir /tmp/clean && cd /tmp/clean
+          unzip -q /tmp/one/ai-venture-factory-v*.zip && bash ./ai-venture-factory-*/install.sh --no-init
+          python -m venv venv && venv/bin/pip install --no-index /tmp/one/*.whl
+          venv/bin/aifactory --version
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: packages, path: /tmp/one }

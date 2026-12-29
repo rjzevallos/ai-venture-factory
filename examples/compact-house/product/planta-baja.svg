@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256mm" height="224mm" viewBox="0 0 1280 1120" lang="es" role="img" aria-labelledby="titulo descripcion">
+<title id="titulo">Planta baja de la vivienda conceptual</title>
+<desc id="descripcion">Plano de planta baja de 10,00 por 6,00 metros con salón-comedor, cocina, aseo, lavadero, entrada-paso y escalera. Línea de corte A–A′ a 6,10 metros de la cara exterior oeste, con flechas hacia el oeste. Cien unidades del dibujo equivalen a un metro. Norte arriba.</desc>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#23282d}
+.c{text-anchor:middle}
+.e{text-anchor:end}
+.n{font-weight:bold;font-size:18px}
+.n2{font-weight:bold;font-size:14px}
+.n3{font-weight:bold;font-size:12px}
+.a{font-size:15px}
+.a2{font-size:13px}
+.d{font-size:11px;fill:#4a525a}
+.t{font-size:13px}
+.muro{fill:#3a4047}
+.suelo{fill:#fbf8f2}
+.humedo{fill:#e9f2f5}
+.paso{fill:#f3efe6}
+.mueble{fill:#ffffff;stroke:#8a9097;stroke-width:1.5}
+.linea{fill:none;stroke:#8a9097;stroke-width:1.5}
+.hoja{fill:#ffffff;stroke:#23282d;stroke-width:1.2}
+.arco{fill:none;stroke:#6b737b;stroke-width:1.2}
+.marco{fill:#ffffff;stroke:#23282d;stroke-width:1.5}
+.vidrio{fill:none;stroke:#2f7fa3;stroke-width:2}
+.cota{fill:none;stroke:#23282d;stroke-width:1}
+.marca{fill:none;stroke:#23282d;stroke-width:2}
+</style>
+<rect id="fondo" width="1280" height="1120" fill="#ffffff"/>
+
+<g id="titulo-plano">
+<text x="150" y="50" font-size="28" font-weight="bold">Planta baja</text>
+<text x="150" y="76" font-size="15">Vivienda conceptual de dos plantas, 120 m² construidos en total</text>
+</g>
+
+<g id="suelos">
+<rect class="suelo" x="180" y="180" width="940" height="540"/>
+<rect id="suelo-lavadero" class="humedo" x="180" y="180" width="160" height="200"/>
+<rect id="suelo-aseo" class="humedo" x="350" y="180" width="160" height="200"/>
+<rect id="suelo-paso" class="paso" x="520" y="180" width="600" height="200"/>
+</g>
+
+<g id="muros">
+<path id="muro-exterior" class="muro" fill-rule="evenodd" d="M150 150H1150V750H150ZM180 180V720H1120V180Z"/>
+<rect id="tabique-central" class="muro" x="180" y="380" width="940" height="10"/>
+<rect id="tabique-cocina-aseo" class="muro" x="510" y="180" width="10" height="540"/>
+<rect id="tabique-lavadero" class="muro" x="340" y="180" width="10" height="200"/>
+</g>
+
+<g id="ventanas">
+<g id="ventana-cocina"><rect class="marco" x="250" y="720" width="180" height="30"/><path class="vidrio" d="M251 732H429M251 738H429M340 732V738"/></g>
+<g id="ventana-salon"><rect class="marco" x="620" y="720" width="400" height="30"/><path class="vidrio" d="M621 732H1019M621 738H1019M820 732V738"/></g>
+<g id="ventana-lavadero"><rect class="marco" x="230" y="150" width="60" height="30"/><path class="vidrio" d="M231 162H289M231 168H289"/></g>
+<g id="ventana-aseo"><rect class="marco" x="400" y="150" width="60" height="30"/><path class="vidrio" d="M401 162H459M401 168H459"/></g>
+<text class="d c" x="340" y="770">Ventana 1,80 m</text>
+<text class="d c" x="820" y="770">Ventanal 4,00 m</text>
+<text class="d c" x="260" y="142">0,60 m</text>
+<text class="d c" x="430" y="142">0,60 m</text>
+</g>
+
+<g id="puertas">
+<g id="puerta-acceso"><rect class="paso" x="1119" y="285" width="32" height="90"/><path class="cota" d="M1120 285H1150M1120 375H1150"/><path class="arco" d="M1030 375A90 90 0 0 1 1120 285"/><rect class="hoja" x="1030" y="371" width="90" height="4"/></g>
+<g id="puerta-aseo"><rect class="humedo" x="509" y="290" width="12" height="80"/><path class="arco" d="M430 370A80 80 0 0 1 510 290"/><rect class="hoja" x="430" y="366" width="80" height="4"/></g>
+<g id="puerta-lavadero"><rect class="humedo" x="255" y="379" width="80" height="12"/><path class="arco" d="M255 380A80 80 0 0 1 335 300"/><rect class="hoja" x="331" y="300" width="4" height="80"/></g>
+<g id="puerta-cocina"><rect class="suelo" x="509" y="400" width="12" height="80"/><path class="arco" d="M430 400A80 80 0 0 0 510 480"/><rect class="hoja" x="430" y="400" width="80" height="4"/></g>
+<g id="puerta-salon"><rect class="suelo" x="545" y="379" width="80" height="12"/><path class="arco" d="M545 390A80 80 0 0 0 625 470"/><rect class="hoja" x="621" y="390" width="4" height="80"/></g>
+<path d="M1158 330L1176 320V340Z" fill="#b5482f"/>
+<path d="M1176 330H1225" stroke="#b5482f" stroke-width="3"/>
+<text class="n2 c" x="1200" y="310">Acceso</text>
+<text class="d c" x="1200" y="358">Puerta 0,90 m</text>
+</g>
+
+<g id="escalera">
+<rect x="610" y="180" width="420" height="90" fill="#ffffff"/>
+<path id="peldanos-bajo-corte" d="M1030 180V270M1002 180V270M974 180V270M946 180V270M918 180V270M890 180V270" fill="none" stroke="#23282d" stroke-width="1.3"/>
+<path id="peldanos-sobre-corte" d="M834 180V270M806 180V270M778 180V270M750 180V270M722 180V270M694 180V270M666 180V270M638 180V270M610 180V270" fill="none" stroke="#6b737b" stroke-width="1.1" stroke-dasharray="6 4"/>
+<path id="linea-corte" d="M880 180L868 218L876 222L858 230L866 234L850 270" fill="none" stroke="#23282d" stroke-width="1.6"/>
+<rect id="barandilla" x="610" y="270" width="420" height="10" fill="#b9a07a" stroke="#6d5a3a" stroke-width="1"/>
+<circle cx="1018" cy="255" r="4" fill="#b5482f"/>
+<path d="M1018 255H632" fill="none" stroke="#b5482f" stroke-width="2"/>
+<path d="M620 255L634 249V261Z" fill="#b5482f"/>
+<rect x="926" y="194" width="42" height="20" fill="#ffffff"/>
+<text class="n3 c" x="947" y="209">Sube</text>
+<rect x="622" y="183" width="124" height="60" fill="#ffffff"/>
+<text class="n2 c" x="684" y="198">Escalera · 3,78 m²</text>
+<text class="d c" x="684" y="212">4,20 × 0,90 m</text>
+<text class="d c" x="684" y="225">16 × 18,75 cm</text>
+<text class="d c" x="684" y="238">huella 28 cm</text>
+</g>
+
+<g id="muebles">
+<g id="muebles-cocina">
+<path class="mueble" d="M181 470H240V660H509V719H181Z"/>
+<rect class="mueble" x="181" y="405" width="59" height="60"/>
+<path class="linea" d="M186 412H235"/>
+<rect class="linea" x="187" y="530" width="46" height="58" rx="3"/>
+<circle class="linea" cx="200" cy="545" r="7"/><circle class="linea" cx="220" cy="545" r="7"/><circle class="linea" cx="200" cy="572" r="7"/><circle class="linea" cx="220" cy="572" r="7"/>
+<rect class="linea" x="305" y="670" width="70" height="38" rx="6"/>
+<path class="linea" d="M340 714V696"/>
+</g>
+<g id="muebles-lavadero">
+<rect class="mueble" x="184" y="181" width="60" height="59"/><circle class="linea" cx="214" cy="212" r="20"/>
+<rect class="mueble" x="250" y="181" width="60" height="59"/><rect class="linea" x="258" y="190" width="44" height="40" rx="6"/>
+</g>
+<g id="muebles-aseo">
+<rect class="mueble" x="364" y="181" width="38" height="17"/><ellipse class="mueble" cx="383" cy="219" rx="17" ry="21"/>
+<rect class="mueble" x="442" y="181" width="60" height="45"/><ellipse class="linea" cx="472" cy="205" rx="20" ry="13"/>
+</g>
+<g id="muebles-comedor">
+<rect class="mueble" x="590" y="513" width="40" height="40" rx="5"/><rect class="mueble" x="670" y="513" width="40" height="40" rx="5"/>
+<rect class="mueble" x="590" y="647" width="40" height="40" rx="5"/><rect class="mueble" x="670" y="647" width="40" height="40" rx="5"/>
+<rect class="mueble" x="570" y="555" width="160" height="90" rx="4"/>
+</g>
+<g id="muebles-salon">
+<rect class="mueble" x="800" y="440" width="90" height="220" rx="8"/>
+<path class="linea" d="M822 460V640M800 460H890M800 640H890M822 550H890"/>
+<rect class="mueble" x="930" y="500" width="60" height="100" rx="4"/>
+<rect class="mueble" x="1079" y="470" width="40" height="160"/>
+<path d="M1090 490V610" stroke="#4a525a" stroke-width="4"/>
+</g>
+</g>
+
+<g id="rotulos">
+<g id="rotulo-salon"><text class="n c" x="985" y="428">Salón-comedor</text><text class="a c" x="985" y="450">19,80 m²</text><text class="d c" x="985" y="468">6,00 × 3,30 m</text></g>
+<g id="rotulo-cocina"><text class="n c" x="375" y="545">Cocina</text><text class="a c" x="375" y="567">10,89 m²</text><text class="d c" x="375" y="585">3,30 × 3,30 m</text></g>
+<g id="rotulo-lavadero"><text class="n2 c" x="260" y="258">Lavadero</text><text class="a2 c" x="260" y="275">3,20 m²</text><text class="d c" x="260" y="290">1,60 × 2,00 m</text></g>
+<g id="rotulo-aseo"><text class="n2 c" x="430" y="258">Aseo</text><text class="a2 c" x="430" y="275">3,20 m²</text><text class="d c" x="430" y="290">1,60 × 2,00 m</text></g>
+<g id="rotulo-paso"><text class="n2 c" x="860" y="315">Entrada-paso</text><text class="a2 c" x="860" y="334">6,00 m²</text><text class="d c" x="860" y="351">6,00 × 1,00 m</text></g>
+<g id="rotulo-arranque"><text class="n3 c" x="1075" y="215">Arranque</text><text class="a2 c" x="1075" y="233">0,90 m²</text><text class="d c" x="1075" y="249">0,90 × 1,00 m</text></g>
+<g id="rotulo-rincon"><text class="n3 c" x="565" y="215">Rincón oeste</text><text class="a2 c" x="565" y="233">0,90 m²</text><text class="d c" x="565" y="249">0,90 × 1,00 m</text></g>
+</g>
+
+<g id="alero">
+<path d="M150 752V810H1150V752" fill="none" stroke="#6b737b" stroke-width="1.3" stroke-dasharray="10 6"/>
+<text class="d c" x="580" y="800">Proyección del alero, vuelo 0,60 m</text>
+</g>
+
+<g id="corte-a-a">
+<path id="traza-corte" d="M760 142V786" fill="none" stroke="#6b2f8a" stroke-width="1.6" stroke-dasharray="18 5 3 5"/>
+<path id="extremos-corte" d="M760 142V104H734M760 786V824H734" fill="none" stroke="#6b2f8a" stroke-width="3.5"/>
+<path id="flechas-corte" d="M720 104L736 97V111ZM720 824L736 817V831Z" fill="#6b2f8a"/>
+<text class="n c" x="706" y="110">A</text>
+<text class="n c" x="706" y="831">A′</text>
+<text class="d" x="775" y="112">Corte A–A′ a 6,10 m de la cara exterior oeste, visto hacia el oeste</text>
+</g>
+
+<g id="cotas">
+<path class="cota" d="M150 818V892M1150 818V892M180 826V846M510 826V846M520 826V846M1120 826V846M142 840H1158M142 885H1158"/>
+<path class="marca" d="M145 845L155 835M175 845L185 835M505 845L515 835M515 845L525 835M1115 845L1125 835M1145 845L1155 835M145 890L155 880M1145 890L1155 880"/>
+<text class="d c" x="165" y="833">0,30</text>
+<text class="d c" x="345" y="833">3,30</text>
+<text class="d c" x="515" y="859">0,10</text>
+<text class="d c" x="820" y="833">6,00</text>
+<text class="d c" x="1135" y="833">0,30</text>
+<text class="n c" x="650" y="878">10,00 m</text>
+<path class="cota" d="M142 150H53M142 750H53M114 180H94M114 380H94M114 390H94M114 720H94M100 142V758M60 142V758"/>
+<path class="marca" d="M95 155L105 145M95 185L105 175M95 385L105 375M95 395L105 385M95 725L105 715M95 755L105 745M55 155L65 145M55 755L65 745"/>
+<text class="d c" transform="translate(92 165) rotate(-90)">0,30</text>
+<text class="d c" transform="translate(92 280) rotate(-90)">2,00</text>
+<text class="d c" transform="translate(127 385) rotate(-90)">0,10</text>
+<text class="d c" transform="translate(92 555) rotate(-90)">3,30</text>
+<text class="d c" transform="translate(92 735) rotate(-90)">0,30</text>
+<text class="n c" transform="translate(50 450) rotate(-90)">6,00 m</text>
+</g>
+
+<g id="norte">
+<circle cx="1210" cy="105" r="34" fill="none" stroke="#23282d" stroke-width="1.5"/>
+<path d="M1210 71L1224 130L1210 119Z" fill="#23282d"/>
+<path d="M1210 71L1196 130L1210 119Z" fill="#ffffff" stroke="#23282d" stroke-width="1.2"/>
+<text class="n c" x="1210" y="62">N</text>
+<text class="d c" x="1210" y="157">Norte</text>
+</g>
+
+<g id="cuadro-superficies">
+<text class="n2" x="150" y="930">Superficies de la planta baja</text>
+<path class="cota" d="M150 938H650M150 1024H650"/>
+<text class="t" x="150" y="957">Salón-comedor</text><text class="t e" x="380" y="957">19,80 m²</text>
+<text class="t" x="150" y="977">Cocina</text><text class="t e" x="380" y="977">10,89 m²</text>
+<text class="t" x="150" y="997">Aseo</text><text class="t e" x="380" y="997">3,20 m²</text>
+<text class="t" x="150" y="1017">Lavadero</text><text class="t e" x="380" y="1017">3,20 m²</text>
+<text class="t" x="420" y="957">Entrada-paso</text><text class="t e" x="650" y="957">6,00 m²</text>
+<text class="t" x="420" y="977">Escalera</text><text class="t e" x="650" y="977">3,78 m²</text>
+<text class="t" x="420" y="997">Arranque</text><text class="t e" x="650" y="997">0,90 m²</text>
+<text class="t" x="420" y="1017">Rincón oeste</text><text class="t e" x="650" y="1017">0,90 m²</text>
+<text class="t" x="150" y="1043">Superficie útil</text><text class="t e" x="650" y="1043">48,67 m²</text>
+<text class="t" x="150" y="1063">Muros, tabiques y barandilla</text><text class="t e" x="650" y="1063">11,33 m²</text>
+<text class="n2" x="150" y="1085">Superficie construida</text><text class="n2 e" x="650" y="1085">60,00 m²</text>
+</g>
+
+<g id="escala-grafica">
+<text class="n2" x="720" y="930">Escala gráfica</text>
+<rect x="720" y="942" width="500" height="10" fill="#ffffff" stroke="#23282d" stroke-width="1.2"/>
+<path d="M720 942H820V952H720ZM920 942H1020V952H920ZM1120 942H1220V952H1120Z" fill="#23282d"/>
+<text class="d c" x="720" y="968">0</text><text class="d c" x="820" y="968">1</text><text class="d c" x="920" y="968">2</text><text class="d c" x="1020" y="968">3</text><text class="d c" x="1120" y="968">4</text><text class="d c" x="1220" y="968">5 m</text>
+<text class="d" x="720" y="988">Escala 1:50 si se imprime a 256 × 224 mm</text>
+</g>
+
+<g id="notas">
+<text class="n3" x="720" y="1014">Recorridos desde la entrada</text>
+<text class="d" x="720" y="1031">Entrada-paso → salón-comedor → cocina → lavadero</text>
+<text class="d" x="720" y="1047">Entrada-paso → aseo, rincón oeste o arranque → escalera</text>
+<text class="d" x="720" y="1069">Puertas interiores (0,80 m) y muebles: propuesta de este plano.</text>
+<text class="d" x="720" y="1085">Concepto, no proyecto técnico: debe validarlo un técnico colegiado.</text>
+</g>
+</svg>

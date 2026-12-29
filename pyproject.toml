@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-venture-factory"
+version = "0.1.0-alpha.1"
+description = "Write an idea; a virtual company of AI employees researches it, chooses the technology, hires specialists, builds a first version and has it judged independently."
+readme = "README.md"
+license = "Apache-2.0 AND MIT"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "rjzevallos" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["ai-agents", "claude-code", "agent-skills", "multi-agent", "startup", "mvp"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+
+[project.urls]
+Homepage = "https://github.com/rjzevallos/ai-venture-factory"
+
+[project.scripts]
+aifactory = "aifactory.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aifactory"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"config/company.json" = "aifactory/_data/config/company.json"
+"config/profiles.json" = "aifactory/_data/config/profiles.json"
+"session-commands" = "aifactory/_data/session-commands"
+"skills" = "aifactory/_data/skills"
+"scripts/install_components.sh" = "aifactory/_data/scripts/install_components.sh"
+"tools/floor" = "aifactory/_data/tools/floor"
+"tools/probes" = "aifactory/_data/tools/probes"
+"tools/skills-bridge/bridge.mjs" = "aifactory/_data/tools/skills-bridge/bridge.mjs"
+"tools/skills-bridge/package.json" = "aifactory/_data/tools/skills-bridge/package.json"
+"tools/skills-bridge/package-lock.json" = "aifactory/_data/tools/skills-bridge/package-lock.json"
+"tools/skills-bridge/package-lock.sha256" = "aifactory/_data/tools/skills-bridge/package-lock.sha256"
+"LICENSE" = "aifactory/_data/LICENSE"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/config", "/session-commands", "/.claude-plugin", "/skills", "/scripts", "/tools", "/tests", "/docs", "/examples", "/install.sh", "/*.md", "/LICENSE", "/NOTICE", "/.env.example"]
+exclude = ["node_modules", "component.json", "config/local.toml"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+extend-exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["F", "E9", "W", "B0"]
+ignore = [
+  "B023",  # the closures of the workflow runner are called inside the same iteration
+]

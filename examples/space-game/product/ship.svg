@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Nave exploradora de Rescoldo</title>
+  <desc id="descripcion">Nave vista desde arriba con el morro a la derecha, casco claro con acentos ámbar, cabina acristalada, paneles y dos toberas en la cola.</desc>
+  <defs>
+    <linearGradient id="cascoLuz" gradientUnits="userSpaceOnUse" x1="110" y1="90" x2="124" y2="130">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#EEF1F4"/>
+      <stop offset="1" stop-color="#D3D9E1"/>
+    </linearGradient>
+    <linearGradient id="cascoSombra" gradientUnits="userSpaceOnUse" x1="124" y1="126" x2="112" y2="166">
+      <stop offset="0" stop-color="#C6CDD7"/>
+      <stop offset="0.55" stop-color="#A3ACBA"/>
+      <stop offset="1" stop-color="#768196"/>
+    </linearGradient>
+    <linearGradient id="alaLuz" gradientUnits="userSpaceOnUse" x1="50" y1="24" x2="112" y2="112">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="0.6" stop-color="#D5DBE3"/>
+      <stop offset="1" stop-color="#919BAC"/>
+    </linearGradient>
+    <linearGradient id="alaSombra" gradientUnits="userSpaceOnUse" x1="106" y1="146" x2="44" y2="234">
+      <stop offset="0" stop-color="#7F899B"/>
+      <stop offset="0.4" stop-color="#B9C1CD"/>
+      <stop offset="1" stop-color="#8E98A9"/>
+    </linearGradient>
+    <linearGradient id="ambar" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="236">
+      <stop offset="0" stop-color="#FFD27A"/>
+      <stop offset="0.45" stop-color="#FFB52E"/>
+      <stop offset="1" stop-color="#A8641A"/>
+    </linearGradient>
+    <linearGradient id="morro" gradientUnits="userSpaceOnUse" x1="226" y1="110" x2="230" y2="146">
+      <stop offset="0" stop-color="#FFDB92"/>
+      <stop offset="0.48" stop-color="#FFB52E"/>
+      <stop offset="0.52" stop-color="#DB8E22"/>
+      <stop offset="1" stop-color="#A8641A"/>
+    </linearGradient>
+    <linearGradient id="vidrio" gradientUnits="userSpaceOnUse" x1="160" y1="112" x2="182" y2="144">
+      <stop offset="0" stop-color="#C4EEFF"/>
+      <stop offset="0.4" stop-color="#4B93B8"/>
+      <stop offset="1" stop-color="#143049"/>
+    </linearGradient>
+    <linearGradient id="metalAlto" gradientUnits="userSpaceOnUse" x1="0" y1="92" x2="0" y2="122">
+      <stop offset="0" stop-color="#8A94A6"/>
+      <stop offset="0.3" stop-color="#C2C9D4"/>
+      <stop offset="1" stop-color="#3A4358"/>
+    </linearGradient>
+    <linearGradient id="metalBajo" gradientUnits="userSpaceOnUse" x1="0" y1="134" x2="0" y2="164">
+      <stop offset="0" stop-color="#727C90"/>
+      <stop offset="0.3" stop-color="#A5AEBD"/>
+      <stop offset="1" stop-color="#2B3347"/>
+    </linearGradient>
+    <linearGradient id="brasa" gradientUnits="userSpaceOnUse" x1="17" y1="0" x2="29" y2="0">
+      <stop offset="0" stop-color="#FFF0C4"/>
+      <stop offset="0.45" stop-color="#FFB52E"/>
+      <stop offset="1" stop-color="#7A3A12"/>
+    </linearGradient>
+    <radialGradient id="sensor" gradientUnits="userSpaceOnUse" cx="115" cy="125" r="11">
+      <stop offset="0" stop-color="#FFE7B0"/>
+      <stop offset="0.5" stop-color="#FFB52E"/>
+      <stop offset="1" stop-color="#8A4F14"/>
+    </radialGradient>
+  </defs>
+
+  <g id="toberas" stroke="#1A2036" stroke-width="2.5" stroke-linejoin="round">
+    <path fill="url(#metalAlto)" d="M54 98 L38 98 L20 92 L20 122 L38 117 L54 117 Z"/>
+    <path fill="url(#metalBajo)" d="M54 158 L38 158 L20 164 L20 134 L38 139 L54 139 Z"/>
+    <path fill="url(#brasa)" stroke-width="1.5" d="M20 93 C15 99 15 115 20 121 C27 115 27 99 20 93 Z"/>
+    <path fill="url(#brasa)" stroke-width="1.5" d="M20 135 C15 141 15 157 20 163 C27 157 27 141 20 135 Z"/>
+    <path fill="none" stroke-width="1.5" d="M38 98 V117 M32 96 V119 M38 139 V158 M32 137 V160"/>
+  </g>
+
+  <g id="alas" stroke="#1A2036" stroke-width="3" stroke-linejoin="round">
+    <path fill="url(#alaLuz)" d="M162 104 L116 80 L56 25 Q50 19 42 20 L30 22 L43 64 L58 98 L74 112 Z"/>
+    <path fill="url(#alaSombra)" d="M162 152 L116 176 L56 231 Q50 237 42 236 L30 234 L43 192 L58 158 L74 144 Z"/>
+  </g>
+
+  <g id="acentos-alas" fill="url(#ambar)" stroke="#5E3812" stroke-width="1" stroke-linejoin="round">
+    <path d="M32 23.500 L42 21.500 Q49 20.500 54 25 L67 37 L39 47 Z"/>
+    <path d="M32 232.500 L42 234.500 Q49 235.500 54 231 L67 219 L39 209 Z"/>
+    <path d="M74 45 L81 51.500 L48 71 L44.500 63 Z"/>
+    <path d="M74 211 L81 204.500 L48 185 L44.500 193 Z"/>
+  </g>
+
+  <g id="paneles-alas" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#5C677B" stroke-width="1.500" d="M88 58 L55 86 M110 78 L78 96 M72 74 L92 91 M61 82 L74 95"/>
+    <path stroke="#4A5468" stroke-width="1.500" d="M88 198 L55 170 M110 178 L78 160 M72 182 L92 165 M61 174 L74 161"/>
+    <path stroke="#FFFFFF" stroke-width="1.800" d="M70 41 L116 83 L138 94.500"/>
+    <path stroke="#D9DFE7" stroke-width="1.200" d="M56 171.500 L88 199.500 M79 161.500 L110 179.500"/>
+    <path stroke="#FFF1CF" stroke-width="1.500" d="M36 25 L43 24 Q49 23.500 53 27"/>
+  </g>
+
+  <g id="canones" stroke="#1A2036" stroke-width="1.800" stroke-linejoin="round">
+    <path fill="url(#metalAlto)" d="M104 80 L128 80 L128 82 L158 82 L158 87 L128 87 L128 90 L104 90 Z"/>
+    <path fill="url(#metalBajo)" d="M104 176 L128 176 L128 174 L158 174 L158 169 L128 169 L128 166 L104 166 Z"/>
+    <path fill="#FFB52E" stroke-width="1" d="M112 80.500 H117 V89.500 H112 Z"/>
+    <path fill="#C67C20" stroke-width="1" d="M112 166.500 H117 V175.500 H112 Z"/>
+  </g>
+
+  <g id="fuselaje">
+    <path fill="url(#cascoLuz)" d="M246 128 C232 112 204 100 168 96 L104 92 L62 96 L46 108 L46 128 Z"/>
+    <path fill="url(#cascoSombra)" d="M246 128 C232 144 204 156 168 160 L104 164 L62 160 L46 148 L46 128 Z"/>
+    <path fill="#5F6A80" fill-opacity="0.450" d="M222.900 145 C206 153 188 157.800 168 160 L104 164 L62 160 L46 148 L46 143 L64 153 L104 157 L166 153 C188 151 206 148 219 140 Z"/>
+    <path fill="url(#morro)" d="M246 128 C240.400 121.600 232.600 115.800 222.900 111 L214 128 L222.900 145 C232.600 140.200 240.400 134.400 246 128 Z"/>
+    <path fill="none" stroke="#5E3812" stroke-width="1.500" stroke-linejoin="round" d="M222.900 111 L214 128 L222.900 145"/>
+    <path fill="none" stroke="#FFF4D8" stroke-width="1.800" stroke-linecap="round" d="M225 114.500 C231 117.500 236 121 240 125"/>
+  </g>
+
+  <g id="paneles-casco" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#7D889B" stroke-width="1.400" d="M138 95 L132 111 L132 128 M98 93.500 L98 114 L90 120 M66 97 L66 116 M98 106 L132 107 M206 105.500 L200 116 M168 97.500 L166 107 L146 108"/>
+    <path stroke="#566176" stroke-width="1.400" d="M138 161 L132 145 L132 128 M98 162.500 L98 142 L90 136 M66 159 L66 140 M98 150 L132 149 M206 150.500 L200 140 M168 158.500 L166 149 L146 148"/>
+    <path stroke="#FFFFFF" stroke-width="2" d="M64 98.500 L104 94.700 L167 98.700 C184 100.700 200 104.500 213 109.500"/>
+    <path stroke="#E1E6EC" stroke-width="1" d="M99.500 151.500 L131 150.500 M67.500 141 L67.500 157 M99.500 143 L99.500 149"/>
+  </g>
+
+  <g id="franjas" fill="url(#ambar)" stroke="#5E3812" stroke-width="1" stroke-linejoin="round">
+    <path d="M72 97 L82 96 L82 113 L72 116 Z"/>
+    <path d="M72 159 L82 160 L82 143 L72 140 Z"/>
+    <path d="M104 97.500 L131 99.200 L129.500 103.500 L104 102 Z"/>
+    <path d="M104 158.500 L131 156.800 L129.500 152.500 L104 154 Z"/>
+  </g>
+
+  <g id="dorso" stroke-linejoin="round">
+    <path fill="#465066" stroke="#1A2036" stroke-width="1.500" d="M48 120 L88 120 L98 124 L98 132 L88 136 L48 136 Z"/>
+    <path fill="#8B95A7" d="M50 121.500 L87.500 121.500 L95 124.500 L50 124.500 Z"/>
+    <path fill="none" stroke="#141A2C" stroke-width="2.200" stroke-linecap="round" d="M56 127 V133 M62 127 V133 M68 127 V133 M74 127 V133 M80 127 V133"/>
+    <path fill="#59647A" stroke="#1A2036" stroke-width="1.500" d="M107 128 A11 11 0 1 1 129 128 A11 11 0 1 1 107 128 Z"/>
+    <path fill="url(#sensor)" stroke="#3B2510" stroke-width="1" d="M111 128 A7 7 0 1 1 125 128 A7 7 0 1 1 111 128 Z"/>
+    <path fill="none" stroke="#D9DFE7" stroke-width="1.400" stroke-linecap="round" d="M109.500 124 A9.300 9.300 0 0 1 118 118.700"/>
+  </g>
+
+  <g id="cabina" stroke-linejoin="round">
+    <path fill="#59647A" stroke="#1A2036" stroke-width="1.500" d="M208 128 C199 113 178 108 156 110 Q143 117 143 128 Q143 139 156 146 C178 148 199 143 208 128 Z"/>
+    <path fill="url(#vidrio)" stroke="#101A2C" stroke-width="1.500" d="M202 128 C194 116.500 177 112.500 158 114 Q148 120 148 128 Q148 136 158 142 C177 143.500 194 139.500 202 128 Z"/>
+    <path fill="none" stroke="#25384F" stroke-width="2.200" d="M164 114 Q159 128 164 142 M183 117.500 Q179 128 183 138.500"/>
+    <path fill="#F2FCFF" fill-opacity="0.850" d="M167 117 C175 117 180 118.500 181 119.500 L179.500 123 C176 121.500 171 121 165.500 121.500 Z"/>
+    <path fill="#F2FCFF" fill-opacity="0.650" d="M186 121 C190 122.500 194 125 196 127 L184 125.500 Z"/>
+    <path fill="none" stroke="#DCE3EB" stroke-width="1.300" stroke-linecap="round" d="M147 120 Q150 114.500 157 112 C174 110.800 189 114 198 121"/>
+  </g>
+
+  <g id="remaches" fill="#657086">
+    <path d="M90 99 h2 v2 h-2 Z M90 108 h2 v2 h-2 Z M103 111 h2 v2 h-2 Z M126 111 h2 v2 h-2 Z M145 101 h2 v2 h-2 Z M158 102 h2 v2 h-2 Z M176 103 h2 v2 h-2 Z M194 107 h2 v2 h-2 Z"/>
+    <path fill="#465066" d="M90 155 h2 v2 h-2 Z M90 146 h2 v2 h-2 Z M103 143 h2 v2 h-2 Z M126 143 h2 v2 h-2 Z M145 153 h2 v2 h-2 Z M158 152 h2 v2 h-2 Z M176 151 h2 v2 h-2 Z M194 147 h2 v2 h-2 Z"/>
+  </g>
+
+  <path id="contorno" fill="none" stroke="#1A2036" stroke-width="3" stroke-linejoin="round" d="M246 128 C232 112 204 100 168 96 L104 92 L62 96 L46 108 L46 148 L62 160 L104 164 L168 160 C204 156 232 144 246 128 Z"/>
+</svg>

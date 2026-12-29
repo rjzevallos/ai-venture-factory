@@ -1,0 +1,26 @@
+name: Something does not work
+description: A failure that can be repeated
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove keys, names and private ideas from what you paste. For a vulnerability use Security > Report a vulnerability.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, what did you expect and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `aifactory doctor`
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Output of `aifactory --version`
+    validations:
+      required: true

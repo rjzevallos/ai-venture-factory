@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" lang="es" role="img" aria-labelledby="titulo desc">
+<title id="titulo">Tablero del arrecife</title>
+<desc id="desc">Tablero A4 horizontal, en milímetros reales: cinco zonas de arrecife en anillo (1 Paso del pez, 2 Cala de la tortuga, 3 Jardín de la estrella, 4 Cueva del cangrejo, 5 Rincón del pulpo) con vida de 0 a 3 y hueco para escudo, resumen del turno y contador de 18 turnos.</desc>
+<style>
+text{font-family:"Trebuchet MS",Arial,Helvetica,sans-serif;font-weight:700;fill:#0b2545}
+.t{font-family:"Cooper Black","Chalkboard SE","Comic Sans MS","Trebuchet MS",Arial,sans-serif}
+.m{text-anchor:middle}
+.nz{font-size:16px;text-anchor:middle}
+.zn{font-size:8.5px;text-anchor:middle;stroke:#fff;stroke-width:1.2;stroke-linejoin:round;paint-order:stroke}
+.za{font-size:4.2px;text-anchor:middle}
+.zb{font-size:6.6px;text-anchor:middle;stroke:#fff;stroke-width:.8;stroke-linejoin:round;paint-order:stroke}
+.v{font-size:8px;text-anchor:middle}
+.e{font-size:3.9px}
+.p{font-size:5.8px}
+.d{font-size:4.1px;font-weight:400}
+.k{stroke:#111;stroke-width:.8;stroke-linejoin:round;stroke-linecap:round}
+</style>
+<defs>
+<linearGradient id="mar" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2fb5cf"/><stop offset=".45" stop-color="#127ba6"/><stop offset="1" stop-color="#0b4778"/>
+</linearGradient>
+<g id="rama" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M0 0V-16M0-4Q-6-5-6-13M0-7Q6-8 6-15M-6-8L-9-12M6-10L10-13"/></g>
+<g id="tubos" stroke="#0b2545" stroke-width=".5"><path d="M-7 0L-8-10H-3L-2 0ZM-2 0L-3-16H3L2 0ZM2 0L4-8H9L7 0Z"/><g fill="#0b2545"><ellipse cx="-5.5" cy="-10" rx="2.5" ry="1"/><ellipse cy="-16" rx="3" ry="1.1"/><ellipse cx="6.5" cy="-8" rx="2.5" ry="1"/></g></g>
+<g id="alga" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M0 0Q-5-8 0-16T0-32T1-44M5 0Q9-7 5-14T6-28"/></g>
+<g id="pececito"><path d="M-6 0Q0-6 6 0Q0 6-6 0ZM-5 0L-10-4Q-8.5 0-10 4Z" stroke="#0b2545" stroke-width=".5" stroke-linejoin="round"/><circle cx="3" cy="-.8" r=".8" fill="#0b2545"/></g>
+<g id="burbuja" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".75" stroke-width=".5"><circle r="3"/><path d="M-1.7-.4Q-1.4-1.7 0-1.8" fill="none"/><circle cx="4" cy="-6" r="1.7"/><circle cx="-1" cy="-11" r="1.1"/></g>
+<path id="corazon" d="M0 1.2Q-1.6 0-1.6-.8A.8.8 0 0 1 0-.8A.8.8 0 0 1 1.6-.8Q1.6 0 0 1.2Z" stroke="#0b2545" stroke-width=".35"/>
+<path id="mancha" d="M7 1Q15 3 23 1T39 1T53 1Q59 1 59 8Q57.5 16 59 24T59 40T59 53Q59 59 53 59Q45 57.5 37 59T21 59T7 59Q1 59 1 53Q2.5 45 1 37T1 21T1 8Q1 1 7 1Z"/>
+<g id="base">
+<path d="M-6 44Q-9 60 8 62Q22 66 36 62Q56 66 66 58Q69 48 60 42Z" fill="#6b4a6e" stroke="#2b1d3a" stroke-width=".8"/>
+<g fill="#8d6690"><circle cx="-2" cy="53" r="1.5"/><circle cx="63" cy="52" r="1.7"/><circle cx="14" cy="61" r="1.1"/><circle cx="48" cy="61" r="1.2"/></g>
+<use href="#mancha" fill="#fffaf0" stroke="#111" stroke-width="1"/>
+<circle cx="49.5" cy="22" r="7.5" fill="#e3f3fb" stroke="#0b2545" stroke-width=".6" stroke-dasharray="1.6 1"/>
+<path d="M49.5 17Q51.5 18.5 54 18.5Q54.3 24.5 49.5 27Q44.7 24.5 45 18.5Q47.5 18.5 49.5 17Z" fill="#fff" stroke="#0b2545" stroke-width=".8"/>
+<path d="M5 36H15V49.8H27Q28.5 49.8 28.5 51.3V54.5Q28.5 56 27 56H4.5Q3 56 3 54.5V38Q3 36 5 36Z" fill="#fff" stroke="#0b2545" stroke-width=".5"/>
+<g stroke="#0b2545" stroke-width=".7">
+<rect x="3" y="36" width="12" height="12" rx="2" fill="#fff" stroke-dasharray="1.5 .9"/>
+<rect x="17" y="36" width="12" height="12" rx="2" fill="#ffe3dc"/>
+<rect x="31" y="36" width="12" height="12" rx="2" fill="#ffc6ba" stroke-width="1.2"/>
+<rect x="45" y="36" width="12" height="12" rx="2" fill="#ffa798"/>
+</g>
+<use href="#corazon" x="9" y="46.2" fill="#fff"/>
+<g fill="#c81d3c"><use href="#corazon" x="23" y="46.2"/><use href="#corazon" x="35.2" y="46.2"/><use href="#corazon" x="38.8" y="46.2"/><use href="#corazon" x="47.5" y="46.2"/><use href="#corazon" x="51" y="46.2"/><use href="#corazon" x="54.5" y="46.2"/></g>
+</g>
+<path id="cinta" d="M12 .5H59.5L57 6.9L59.5 13.2H12Z" stroke="#111" stroke-width=".7" stroke-linejoin="round"/>
+<g id="baraja" fill="none" stroke="#0b2545" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"><path d="M-2.3-.5A2.4 2.4 0 0 1 2-1.3M2.2-2.8V-1.1H.5M2.3.5A2.4 2.4 0 0 1-2 1.3M-2.2 2.8V1.1H-.5"/></g>
+<g id="bandera" stroke="#0b2545" stroke-width=".6" stroke-linejoin="round"><path d="M-2 3V-3" stroke-width=".9" stroke-linecap="round"/><path d="M-2-3Q0-4 1-3T3.5-3V.3Q2 1 1 .3T-2 .3Z" fill="#fff"/></g>
+</defs>
+
+<!-- Fondo marino -->
+<rect x="-3" y="-3" width="303" height="216" fill="url(#mar)"/>
+<g fill="#fff" fill-opacity=".09"><path d="M30-3H52L20 170H-12ZM96-3H112L104 150H70ZM182-3H200L232 150H196ZM246-3H270L312 170H276Z"/></g>
+<path d="M-3 128Q12 108 26 124T58 130T92 118T126 134T168 120T206 130T244 116T276 126T300 114V213H-3Z" fill="#0a3f6d" fill-opacity=".6"/>
+<path d="M-3 152Q18 138 36 150T84 152T130 156T190 150T246 156T300 144V213H-3Z" fill="#083358" fill-opacity=".7"/>
+<g stroke="#2f9e6e"><use href="#alga" x="8" y="174"/><use href="#alga" x="284" y="174"/></g>
+<g stroke="#57bd7b"><use href="#alga" x="104" y="80"/><use href="#alga" x="188" y="80"/></g>
+<path d="M-3 173Q24 166 52 171T112 171T176 171T240 170T300 172V213H-3Z" fill="#f3d9a4"/>
+<path d="M-3 173Q24 166 52 171T112 171T176 171T240 170T300 172" fill="none" stroke="#fff0cc" stroke-width="1.2"/>
+<g fill="#c79a5b"><circle cx="10" cy="185" r=".7"/><circle cx="97" cy="186" r=".6"/><circle cx="102" cy="177" r=".7"/><circle cx="194" cy="177" r=".6"/><circle cx="200" cy="186" r=".7"/><circle cx="286" cy="184" r=".7"/><circle cx="60" cy="207" r=".6"/><circle cx="175" cy="207" r=".7"/><circle cx="240" cy="207" r=".6"/></g>
+<path d="M44 52H254Q270 92 229 140H68Q27 92 44 52Z" fill="none" stroke="#bff1f5" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5" stroke-opacity=".55"/>
+
+<!-- Corales y fauna de fondo -->
+<g stroke="#ff7b89"><use href="#rama" x="21" y="173"/><use href="#rama" x="276" y="173"/><use href="#rama" x="83" y="70"/><use href="#rama" x="217" y="70"/></g>
+<g stroke="#ffb45c"><use href="#rama" x="33" y="162"/><use href="#rama" x="264" y="162"/><use href="#rama" x="113" y="68"/><use href="#rama" x="184" y="68"/></g>
+<g fill="#c58af0"><use href="#tubos" x="30" y="175"/><use href="#tubos" x="268" y="175"/></g>
+<g fill="#ffd23f"><use href="#pececito" x="92" y="36"/><use href="#pececito" x="102" y="45"/><use href="#pececito" x="54" y="99"/></g>
+<g fill="#ff9d6e"><use href="#pececito" transform="translate(205 38) scale(-1 1)"/><use href="#pececito" transform="translate(196 48) scale(-1 1)"/><use href="#pececito" transform="translate(240 99) scale(-1 1)"/></g>
+<use href="#burbuja" x="24" y="122"/><use href="#burbuja" x="272" y="124"/><use href="#burbuja" x="96" y="66"/><use href="#burbuja" x="202" y="68"/><use href="#burbuja" x="84" y="104"/><use href="#burbuja" x="211" y="104"/><use href="#burbuja" x="58" y="17"/><use href="#burbuja" x="238" y="17"/>
+
+<!-- Título -->
+<text class="t m" x="148.5" y="17" font-size="12" rotate="0 -4 3 -3 4 -3 3 0 -3 3 0 4 -3 3 -4 3 -3 4 -3 0" style="fill:#fff;stroke:#0b2545;stroke-width:2.2;stroke-linejoin:round;paint-order:stroke">¡Salvad el arrecife!</text>
+
+<!-- Zona 1: Paso del pez -->
+<g id="zona-1" transform="translate(13.5 22)">
+<use href="#base"/><use href="#cinta" fill="#ffd23f"/>
+<circle cx="10.5" cy="10.5" r="8.8" fill="#fff" stroke="#111"/>
+<text class="nz" x="10.5" y="16.2">1</text>
+<text class="t za" x="38.5" y="4.9">Paso del</text><text class="t zb" x="38.5" y="10.9">pez</text>
+<g class="k" transform="translate(30.5 24)" fill="#ffd23f"><path d="M4 0L10-6Q8 0 10 6Z"/><path d="M-5-5Q-1-10 3-4.5Z"/><ellipse cx="-2" rx="8" ry="6"/><path d="M-1-5.8Q1.5 0-1 5.8M2.5-4.8Q4.5 0 2.5 4.8" fill="none"/><circle cx="-6" cy="-1.5" r="1.1" fill="#111"/><path d="M-9 2Q-7.5 3-6 2" fill="none"/></g>
+<text class="e" x="3.5" y="33.5">vida</text><text class="e m" x="49.5" y="33.7">escudo</text>
+<g class="v"><text x="9" y="44">0</text><text x="23" y="44">1</text><text x="37" y="44">2</text><text x="51" y="44">3</text></g>
+<text class="e" x="4.7" y="54.2" textLength="22" lengthAdjust="spacingAndGlyphs">blanqueada</text><text class="e m" x="37" y="53.5">inicio</text><text class="e m" x="51" y="53.5">máx.</text>
+</g>
+
+<!-- Zona 2: Cala de la tortuga -->
+<g id="zona-2" transform="translate(118.5 22)">
+<use href="#base"/><use href="#cinta" fill="#7fd694"/>
+<circle cx="10.5" cy="10.5" r="8.8" fill="#fff" stroke="#111"/>
+<text class="nz" x="10.5" y="16.2">2</text>
+<text class="t za" x="38.5" y="4.9">Cala de la</text><text class="t zb" x="38.5" y="10.9">tortuga</text>
+<g class="k" transform="translate(30.5 24.3)" fill="#8fdc8a"><path d="M-3-4Q-6-10-9-8Q-9-4-5-1ZM3-4Q6-10 9-8Q9-4 5-1ZM-4 3Q-8 5-7 8Q-4 8-2 5ZM4 3Q8 5 7 8Q4 8 2 5Z"/><ellipse cy="-7" rx="2.6" ry="3"/><ellipse cy="1.5" rx="6" ry="7" fill="#2f9e58"/><path d="M0-2L3 0V3.5L0 5.5L-3 3.5V0ZM0-2V-5.5M3 0L5.5-1.5M3 3.5L5 5.5M0 5.5V8.5M-3 3.5L-5 5.5M-3 0L-5.5-1.5" fill="none"/><circle cx="-1" cy="-8" r=".4" fill="#111"/><circle cx="1" cy="-8" r=".4" fill="#111"/></g>
+<text class="e" x="3.5" y="33.5">vida</text><text class="e m" x="49.5" y="33.7">escudo</text>
+<g class="v"><text x="9" y="44">0</text><text x="23" y="44">1</text><text x="37" y="44">2</text><text x="51" y="44">3</text></g>
+<text class="e" x="4.7" y="54.2" textLength="22" lengthAdjust="spacingAndGlyphs">blanqueada</text><text class="e m" x="37" y="53.5">inicio</text><text class="e m" x="51" y="53.5">máx.</text>
+</g>
+
+<!-- Zona 3: Jardín de la estrella -->
+<g id="zona-3" transform="translate(223.5 22)">
+<use href="#base"/><use href="#cinta" fill="#ffad5a"/>
+<circle cx="10.5" cy="10.5" r="8.8" fill="#fff" stroke="#111"/>
+<text class="nz" x="10.5" y="16.2">3</text>
+<text class="t za" x="38.5" y="4.9">Jardín de la</text><text class="t zb" x="38.5" y="10.9">estrella</text>
+<g class="k" transform="translate(30.5 24.8)" fill="#ff9330"><path d="M0-10L2.9-3.8L9.7-3.1L4.7 1.5L6 8.2L0 4.9L-6 8.2L-4.7 1.5L-9.7-3.1L-2.9-3.8Z" stroke-width="1"/><circle cx="-1.6" cy="-1" r=".7" fill="#111"/><circle cx="1.6" cy="-1" r=".7" fill="#111"/><path d="M-1.8 1.3Q0 3 1.8 1.3" fill="none"/><path d="M0-7V-6.5M6.5-2L6-1.8M-6.5-2L-6-1.8M4 5.7L3.8 5.3M-4 5.7L-3.8 5.3" fill="none"/></g>
+<text class="e" x="3.5" y="33.5">vida</text><text class="e m" x="49.5" y="33.7">escudo</text>
+<g class="v"><text x="9" y="44">0</text><text x="23" y="44">1</text><text x="37" y="44">2</text><text x="51" y="44">3</text></g>
+<text class="e" x="4.7" y="54.2" textLength="22" lengthAdjust="spacingAndGlyphs">blanqueada</text><text class="e m" x="37" y="53.5">inicio</text><text class="e m" x="51" y="53.5">máx.</text>
+</g>
+
+<!-- Zona 4: Cueva del cangrejo -->
+<g id="zona-4" transform="translate(199 110)">
+<use href="#base"/><use href="#cinta" fill="#ff8f85"/>
+<circle cx="10.5" cy="10.5" r="8.8" fill="#fff" stroke="#111"/>
+<text class="nz" x="10.5" y="16.2">4</text>
+<text class="t za" x="38.5" y="4.9">Cueva del</text><text class="t zb" x="38.5" y="10.9">cangrejo</text>
+<g class="k" transform="translate(30.5 24)" fill="#e8463c"><path d="M-5 4L-9 5L-9.5 8M-4 6L-6.5 9M5 4L9 5L9.5 8M4 6L6.5 9M-5 1L-7.5-2M5 1L7.5-2M-2-1V-5M2-1V-5" fill="none" stroke-width="1.2"/><path d="M-7.5-2Q-11-5-8.5-9L-7-5.5L-4.5-8.5Q-3.5-4-7.5-2ZM7.5-2Q11-5 8.5-9L7-5.5L4.5-8.5Q3.5-4 7.5-2Z"/><ellipse cy="3" rx="6.5" ry="4.6"/><circle cx="-2" cy="-5" r="1.3" fill="#fff"/><circle cx="2" cy="-5" r="1.3" fill="#fff"/><circle cx="-2" cy="-5" r=".4" fill="#111"/><circle cx="2" cy="-5" r=".4" fill="#111"/><path d="M-2.2 3.5Q0 5.5 2.2 3.5" fill="none"/></g>
+<text class="e" x="3.5" y="33.5">vida</text><text class="e m" x="49.5" y="33.7">escudo</text>
+<g class="v"><text x="9" y="44">0</text><text x="23" y="44">1</text><text x="37" y="44">2</text><text x="51" y="44">3</text></g>
+<text class="e" x="4.7" y="54.2" textLength="22" lengthAdjust="spacingAndGlyphs">blanqueada</text><text class="e m" x="37" y="53.5">inicio</text><text class="e m" x="51" y="53.5">máx.</text>
+</g>
+
+<!-- Zona 5: Rincón del pulpo -->
+<g id="zona-5" transform="translate(38 110)">
+<use href="#base"/><use href="#cinta" fill="#cfaef7"/>
+<circle cx="10.5" cy="10.5" r="8.8" fill="#fff" stroke="#111"/>
+<text class="nz" x="10.5" y="16.2">5</text>
+<text class="t za" x="38.5" y="4.9">Rincón del</text><text class="t zb" x="38.5" y="10.9">pulpo</text>
+<g class="k" transform="translate(30.5 24)" fill="#a56be0"><path d="M-6-3Q-6-9.5 0-9.5T6-3Q6 0 5 2Q7 5 9.5 3Q10 7 6 7Q4 7 3 5.5Q3 9 5 9Q1 10.5 0 6Q-1 10.5-5 9Q-3 9-3 5.5Q-4 7-6 7Q-10 7-9.5 3Q-7 5-5 2Q-6 0-6-3Z"/><circle cx="-2.2" cy="-3" r="1.6" fill="#fff"/><circle cx="2.2" cy="-3" r="1.6" fill="#fff"/><circle cx="-2" cy="-2.8" r=".6" fill="#111"/><circle cx="2" cy="-2.8" r=".6" fill="#111"/><path d="M-1.6.8Q0 2.2 1.6.8" fill="none"/></g>
+<text class="e" x="3.5" y="33.5">vida</text><text class="e m" x="49.5" y="33.7">escudo</text>
+<g class="v"><text x="9" y="44">0</text><text x="23" y="44">1</text><text x="37" y="44">2</text><text x="51" y="44">3</text></g>
+<text class="e" x="4.7" y="54.2" textLength="22" lengthAdjust="spacingAndGlyphs">blanqueada</text><text class="e m" x="37" y="53.5">inicio</text><text class="e m" x="51" y="53.5">máx.</text>
+</g>
+
+<!-- Resumen del turno -->
+<g id="resumen-turno">
+<path d="M112 92Q130 90 148.5 92T185 92Q190.5 92 190 98Q188.5 114 190 131T190 163Q190 169.5 184 169Q166 167.5 148.5 169T113 169Q107 169.5 107 163Q108.5 147 107 131T107 98Q107 92 112 92Z" fill="#fff6dc" stroke="#111" stroke-width="1"/>
+<path d="M117 86H180L176.5 92L180 98H117L120.5 92Z" fill="#7fe0e6" stroke="#111" stroke-width=".8" stroke-linejoin="round"/>
+<text class="t zn" x="148.5" y="95">Tu turno</text>
+<g fill="none" stroke="#127ba6" stroke-width=".6" stroke-linecap="round"><path d="M124 117.2q2-1.5 4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0M124 134.2q2-1.5 4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0M124 151.2q2-1.5 4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0"/></g>
+<g fill="#0b4778" stroke="#111" stroke-width=".6"><circle cx="116" cy="108" r="5.7"/><circle cx="116" cy="125" r="5.7"/><circle cx="116" cy="142" r="5.7"/><circle cx="116" cy="159" r="5.7"/></g>
+<g class="m" font-size="7.5"><text x="116" y="110.7" style="fill:#fff">1</text><text x="116" y="127.7" style="fill:#fff">2</text><text x="116" y="144.7" style="fill:#fff">3</text><text x="116" y="161.7" style="fill:#fff">4</text></g>
+<text class="t p" x="124" y="105.5">Actúa</text>
+<text class="d" x="124" y="110.3">Juega 1 de tus 2 cartas</text>
+<text class="d" x="124" y="114.7">y aplica su efecto.</text>
+<text class="t p" x="124" y="122.5">Amenaza</text>
+<text class="d" x="124" y="127.3">Revela 1 carta de amenaza</text>
+<text class="d" x="124" y="131.7">y aplica su efecto.</text>
+<text class="t p" x="124" y="139.5">Comprueba el fin</text>
+<text class="d" x="124" y="144.3">Derrota: 2 zonas o más a 0.</text>
+<text class="d" x="124" y="148.7">Si no, turno 18: victoria.</text>
+<text class="t p" x="124" y="156.5">Robad</text>
+<text class="d" x="124" y="161.3">Todos hasta tener 2 cartas.</text>
+<text class="d" x="124" y="165.7">Avanza el turno 1 casilla.</text>
+</g>
+
+<!-- Contador: 18 casillas de 15 mm -->
+<g id="contador">
+<text class="t m" x="148.5" y="183.5" font-size="7.5">Contador de turnos</text>
+<use href="#baraja" x="17" y="181.5"/>
+<text class="e" x="22" y="183">Tras el 9: baraja las amenazas</text>
+<use href="#bandera" x="215" y="181.5"/>
+<text class="e" x="221" y="183">Turno 18: última amenaza</text>
+<g stroke="#0b2545" stroke-width=".7">
+<g fill="#fffaf0">
+<rect x="13.5" y="188.5" width="15" height="15"/><rect x="43.5" y="188.5" width="15" height="15"/><rect x="73.5" y="188.5" width="15" height="15"/><rect x="103.5" y="188.5" width="15" height="15"/><rect x="133.5" y="188.5" width="15" height="15"/><rect x="163.5" y="188.5" width="15" height="15"/><rect x="193.5" y="188.5" width="15" height="15"/><rect x="223.5" y="188.5" width="15" height="15"/><rect x="253.5" y="188.5" width="15" height="15"/>
+</g>
+<g fill="#a9e6ec">
+<rect x="28.5" y="188.5" width="15" height="15"/><rect x="58.5" y="188.5" width="15" height="15"/><rect x="88.5" y="188.5" width="15" height="15"/><rect x="118.5" y="188.5" width="15" height="15"/><rect x="148.5" y="188.5" width="15" height="15"/><rect x="178.5" y="188.5" width="15" height="15"/><rect x="208.5" y="188.5" width="15" height="15"/><rect x="238.5" y="188.5" width="15" height="15"/><rect x="268.5" y="188.5" width="15" height="15"/>
+</g>
+</g>
+<g class="v"><text x="21" y="199">1</text><text x="36" y="199">2</text><text x="51" y="199">3</text><text x="66" y="199">4</text><text x="81" y="199">5</text><text x="96" y="199">6</text><text x="111" y="199">7</text><text x="126" y="199">8</text><text x="141" y="196">9</text><text x="156" y="199">10</text><text x="171" y="199">11</text><text x="186" y="199">12</text><text x="201" y="199">13</text><text x="216" y="199">14</text><text x="231" y="199">15</text><text x="246" y="199">16</text><text x="261" y="199">17</text><text x="276" y="196">18</text></g>
+<use href="#baraja" x="141" y="200"/>
+<use href="#bandera" x="275.5" y="200"/>
+</g>
+</svg>

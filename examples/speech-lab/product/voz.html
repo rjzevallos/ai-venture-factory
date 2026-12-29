@@ -1,0 +1,1535 @@
+<!DOCTYPE html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:; font-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><script>
+/* asks the service of this page */
+const api = Object.assign(async (method, path, data = {}) => {
+  const get = method === 'GET', query = get ? '?' + new URLSearchParams(data) : '';
+  const reply = await fetch(path + (query.length > 1 ? query : ''), { method, headers: { 'Content-Type': 'application/json', 'X-Account': api.account },
+    ...(get ? {} : { body: JSON.stringify(data) }) });
+  return { status: reply.status, body: await reply.json() };
+}, { account: new URLSearchParams(location.search).get('account') || 'demo-a' });
+</script><script>
+const lib_recognizer = (() => {
+// recognizer.mjs
+// Reconocedor de palabras aisladas para un vocabulario pequeño, sin dependencias.
+// Los umbrales son propuestas de diseño: deben validarse con voces reales y consentidas,
+// usando grabaciones que no sirvan de plantilla.
+// El audio sintético solo comprueba que el código funciona; no mide precisión con hablantes.
+
+const TARGET_RATE = 16000;
+const FRAME = 400; // 25 ms
+const HOP = 160; // 10 ms
+const FFT_SIZE = 512;
+const MEL_BANDS = 26;
+const COEFFS = 12;
+const MIN_FRAMES = 10;
+const MAX_FRAMES = 300;
+const MAX_SECONDS = 30;
+const MIN_RMS = 1e-3;
+const MEL_FLOOR = 1e-5;
+const BAND_RATIO = 0.2;
+const MARGIN = 0.1;
+
+// Umbral provisional para cuando las plantillas no permiten calcular uno propio.
+const DEFAULT_THRESHOLD = 5.5;
+
+// ---------- Tablas precalculadas ----------
+
+const hamming = Float64Array.from({ length: FRAME }, (_, i) =>
+  0.54 - 0.46 * Math.cos((2 * Math.PI * i) / (FRAME - 1)));
+
+const cosTable = Float64Array.from({ length: FFT_SIZE / 2 }, (_, i) =>
+  Math.cos((2 * Math.PI * i) / FFT_SIZE));
+const sinTable = Float64Array.from({ length: FFT_SIZE / 2 }, (_, i) =>
+  Math.sin((2 * Math.PI * i) / FFT_SIZE));
+
+const bitReverse = (() => {
+  const table = new Uint16Array(FFT_SIZE);
+  const bits = Math.log2(FFT_SIZE);
+  for (let i = 0; i < FFT_SIZE; i++) {
+    let reversed = 0;
+    for (let b = 0; b < bits; b++) if (i & (1 << b)) reversed |= 1 << (bits - 1 - b);
+    table[i] = reversed;
+  }
+  return table;
+})();
+
+const melFilters = (() => {
+  const toMel = (hz) => 2595 * Math.log10(1 + hz / 700);
+  const toHz = (mel) => 700 * (10 ** (mel / 2595) - 1);
+  const top = toMel(TARGET_RATE / 2);
+  const edges = Array.from({ length: MEL_BANDS + 2 }, (_, i) =>
+    toHz((top * i) / (MEL_BANDS + 1)));
+  const filters = [];
+  for (let b = 0; b < MEL_BANDS; b++) {
+    const [low, mid, high] = [edges[b], edges[b + 1], edges[b + 2]];
+    const bins = [];
+    const weights = [];
+    for (let k = 0; k <= FFT_SIZE / 2; k++) {
+      const hz = (k * TARGET_RATE) / FFT_SIZE;
+      const weight = Math.min((hz - low) / (mid - low), (high - hz) / (high - mid));
+      if (weight > 0) {
+        bins.push(k);
+        weights.push(weight);
+      }
+    }
+    filters.push({ bins, weights });
+  }
+  return filters;
+})();
+
+const dctTable = Array.from({ length: COEFFS }, (_, c) =>
+  Float64Array.from({ length: MEL_BANDS }, (_, b) =>
+    Math.sqrt(2 / MEL_BANDS) * Math.cos((Math.PI * (c + 1) * (b + 0.5)) / MEL_BANDS)));
+
+// ---------- Rasgos cepstrales ----------
+
+function fft(re, im) {
+  for (let i = 0; i < FFT_SIZE; i++) {
+    const j = bitReverse[i];
+    if (j > i) {
+      const r = re[i]; re[i] = re[j]; re[j] = r;
+      const m = im[i]; im[i] = im[j]; im[j] = m;
+    }
+  }
+  for (let size = 2; size <= FFT_SIZE; size *= 2) {
+    const half = size / 2;
+    const step = FFT_SIZE / size;
+    for (let start = 0; start < FFT_SIZE; start += size) {
+      for (let k = 0; k < half; k++) {
+        const c = cosTable[k * step];
+        const s = sinTable[k * step];
+        const a = start + k;
+        const b = a + half;
+        const tr = re[b] * c + im[b] * s;
+        const ti = im[b] * c - re[b] * s;
+        re[b] = re[a] - tr;
+        im[b] = im[a] - ti;
+        re[a] += tr;
+        im[a] += ti;
+      }
+    }
+  }
+}
+
+function cleanSamples(samples, rate) {
+  const length = Math.min(samples.length, Math.floor(rate * MAX_SECONDS));
+  const out = new Float64Array(length);
+  let sum = 0;
+  for (let i = 0; i < length; i++) {
+    const value = Number(samples[i]);
+    out[i] = Number.isFinite(value) ? value : 0;
+    sum += out[i];
+  }
+  const mean = length ? sum / length : 0;
+  for (let i = 0; i < length; i++) out[i] -= mean;
+  return out;
+}
+
+// Remuestreo con sinc enventanado; filtra antes de reducir la frecuencia.
+function resample(input, rate) {
+  if (rate === TARGET_RATE) return input;
+  const ratio = rate / TARGET_RATE;
+  const cutoff = Math.min(1, 1 / ratio);
+  const half = 8 / cutoff;
+  const out = new Float64Array(Math.floor(input.length / ratio));
+  for (let i = 0; i < out.length; i++) {
+    const center = i * ratio;
+    const from = Math.max(0, Math.ceil(center - half));
+    const to = Math.min(input.length - 1, Math.floor(center + half));
+    let total = 0;
+    let weightSum = 0;
+    for (let j = from; j <= to; j++) {
+      const x = j - center;
+      const arg = Math.PI * x * cutoff;
+      const sinc = Math.abs(arg) < 1e-9 ? 1 : Math.sin(arg) / arg;
+      const weight = sinc * (0.5 + 0.5 * Math.cos((Math.PI * x) / half));
+      total += input[j] * weight;
+      weightSum += weight;
+    }
+    out[i] = Math.abs(weightSum) > 1e-9 ? total / weightSum : 0;
+  }
+  return out;
+}
+
+// Devuelve [primera, última] trama con voz, o null si solo hay silencio.
+function findSpeech(audio) {
+  const count = Math.floor((audio.length - FRAME) / HOP) + 1;
+  if (count < MIN_FRAMES) return null;
+  const energy = new Float64Array(count);
+  let max = 0;
+  for (let f = 0; f < count; f++) {
+    let sum = 0;
+    for (let i = f * HOP; i < f * HOP + FRAME; i++) sum += audio[i] * audio[i];
+    energy[f] = sum / FRAME;
+    if (energy[f] > max) max = energy[f];
+  }
+  if (!(max >= MIN_RMS * MIN_RMS)) return null;
+  const background = Float64Array.from(energy).sort()[Math.floor(count * 0.1)];
+  const limit = Math.max(max * 1e-3, Math.min(background * 4, max * 0.03));
+  let first = 0;
+  let last = count - 1;
+  while (first < last && energy[first] < limit) first++;
+  while (last > first && energy[last] < limit) last--;
+  last = Math.min(last, first + MAX_FRAMES - 1);
+  return last - first + 1 >= MIN_FRAMES ? [first, last] : null;
+}
+
+/**
+ * Extrae entre 10 y 300 tramas de 12 coeficientes (c1-c12) con la media restada.
+ * Devuelve [] si hay silencio, audio demasiado corto o una entrada inválida.
+ */
+function extractFeatures(samples, rate = TARGET_RATE) {
+  if (!samples || !Number.isFinite(samples.length) || !Number.isFinite(rate) || rate <= 0) {
+    return [];
+  }
+  const audio = resample(cleanSamples(samples, rate), rate);
+  const speech = findSpeech(audio);
+  if (!speech) return [];
+
+  const [first, last] = speech;
+  const count = last - first + 1;
+  const mel = new Float64Array(count * MEL_BANDS);
+  const re = new Float64Array(FFT_SIZE);
+  const im = new Float64Array(FFT_SIZE);
+  let maxMel = 0;
+  for (let f = 0; f < count; f++) {
+    re.fill(0);
+    im.fill(0);
+    const offset = (first + f) * HOP;
+    for (let i = 0; i < FRAME; i++) re[i] = audio[offset + i] * hamming[i];
+    fft(re, im);
+    for (let b = 0; b < MEL_BANDS; b++) {
+      const { bins, weights } = melFilters[b];
+      let sum = 0;
+      for (let n = 0; n < bins.length; n++) {
+        const k = bins[n];
+        sum += weights[n] * (re[k] * re[k] + im[k] * im[k]);
+      }
+      mel[f * MEL_BANDS + b] = sum;
+      if (sum > maxMel) maxMel = sum;
+    }
+  }
+  if (!(maxMel > 0) || !Number.isFinite(maxMel)) return [];
+
+  // El suelo relativo evita que el ruido débil domine el logaritmo.
+  const floor = maxMel * MEL_FLOOR;
+  for (let i = 0; i < mel.length; i++) mel[i] = Math.log(Math.max(mel[i], floor));
+
+  const frames = [];
+  const means = new Float64Array(COEFFS);
+  for (let f = 0; f < count; f++) {
+    const frame = new Array(COEFFS);
+    for (let c = 0; c < COEFFS; c++) {
+      let sum = 0;
+      for (let b = 0; b < MEL_BANDS; b++) sum += mel[f * MEL_BANDS + b] * dctTable[c][b];
+      frame[c] = sum;
+      means[c] += sum / count;
+    }
+    frames.push(frame);
+  }
+  return frames.map((frame) =>
+    frame.map((value, c) => Math.round((value - means[c]) * 1e4) / 1e4));
+}
+
+// ---------- Comparación y decisión ----------
+
+function validFeatures(features) {
+  if (!Array.isArray(features) || features.length < MIN_FRAMES) return false;
+  return features.every((frame) => {
+    if (!frame || frame.length !== COEFFS) return false;
+    for (let c = 0; c < COEFFS; c++) if (!Number.isFinite(frame[c])) return false;
+    return true;
+  });
+}
+
+// DTW con dos filas y banda del 20 %; coste total dividido por la longitud del camino.
+function dtw(a, b) {
+  const n = a.length;
+  const m = b.length;
+  const slope = (m - 1) / (n - 1);
+  const radius = Math.max(2, Math.ceil(m * BAND_RATIO), Math.ceil(slope) + 1);
+  let prevCost = new Float64Array(m).fill(Infinity);
+  let prevLength = new Float64Array(m);
+  let cost = new Float64Array(m);
+  let length = new Float64Array(m);
+  for (let i = 0; i < n; i++) {
+    cost.fill(Infinity);
+    length.fill(0);
+    const center = i * slope;
+    const from = Math.max(0, Math.floor(center - radius));
+    const to = Math.min(m - 1, Math.ceil(center + radius));
+    for (let j = from; j <= to; j++) {
+      let best = i === 0 && j === 0 ? 0 : Infinity;
+      let steps = 0;
+      if (i > 0 && j > 0 && prevCost[j - 1] < best) {
+        best = prevCost[j - 1];
+        steps = prevLength[j - 1];
+      }
+      if (i > 0 && prevCost[j] < best) {
+        best = prevCost[j];
+        steps = prevLength[j];
+      }
+      if (j > 0 && cost[j - 1] < best) {
+        best = cost[j - 1];
+        steps = length[j - 1];
+      }
+      if (best === Infinity) continue;
+      let sum = 0;
+      for (let c = 0; c < COEFFS; c++) {
+        const diff = a[i][c] - b[j][c];
+        sum += diff * diff;
+      }
+      cost[j] = best + Math.sqrt(sum);
+      length[j] = steps + 1;
+    }
+    [prevCost, cost] = [cost, prevCost];
+    [prevLength, length] = [length, prevLength];
+  }
+  return prevCost[m - 1] / Math.max(1, prevLength[m - 1]);
+}
+
+function groupTemplates(templates) {
+  const groups = new Map();
+  if (!Array.isArray(templates)) return groups;
+  for (const item of templates) {
+    if (!item || typeof item.word !== "string" || !item.word) continue;
+    if (!validFeatures(item.features)) continue;
+    if (!groups.has(item.word)) groups.set(item.word, []);
+    groups.get(item.word).push(item.features);
+  }
+  return groups;
+}
+
+function thresholdFromGroups(groups) {
+  const lists = [...groups.values()];
+  let intra = null;
+  let inter = null;
+  for (const list of lists) {
+    const few = list.slice(0, 3);
+    for (let i = 0; i < few.length; i++) {
+      for (let j = i + 1; j < few.length; j++) {
+        intra = Math.max(intra ?? 0, dtw(few[i], few[j]));
+      }
+    }
+  }
+  // Con muchas palabras se usa una plantilla de cada una para limitar el cálculo.
+  const perWord = lists.length <= 10 ? 3 : 1;
+  for (let a = 0; a < lists.length; a++) {
+    for (let b = a + 1; b < lists.length; b++) {
+      for (const x of lists[a].slice(0, perWord)) {
+        for (const y of lists[b].slice(0, perWord)) {
+          inter = Math.min(inter ?? Infinity, dtw(x, y));
+        }
+      }
+    }
+  }
+  const overlap = intra !== null && inter !== null && intra >= inter;
+  let threshold = DEFAULT_THRESHOLD;
+  if (overlap) threshold = Math.min(DEFAULT_THRESHOLD, inter);
+  else if (intra !== null && inter !== null) threshold = (intra + inter) / 2;
+  else if (inter !== null) threshold = Math.min(DEFAULT_THRESHOLD, inter * 0.75);
+  return { threshold, intra, inter, overlap };
+}
+
+/**
+ * Calcula el umbral: punto medio entre la mayor distancia dentro de una palabra
+ * y la menor entre palabras. Si overlap es true, conviene revisar las grabaciones.
+ */
+function calibrateThreshold(templates) {
+  return thresholdFromGroups(groupTemplates(templates));
+}
+
+/**
+ * Compara los rasgos con plantillas {word, features}.
+ * Devuelve {word, distance, confidence, reason}; word es null si se rechaza.
+ * distance es Infinity si no hubo comparación posible.
+ * confidence (0-1) es un índice orientativo, no una probabilidad.
+ * options.threshold permite reutilizar un umbral ya calculado.
+ */
+function recognize(features, templates, options = {}) {
+  const reject = (reason, distance = Infinity) =>
+    ({ word: null, distance, confidence: 0, reason });
+
+  if (!validFeatures(features)) return reject("Silencio o audio demasiado corto.");
+  const groups = groupTemplates(templates);
+  if (groups.size === 0) return reject("No hay plantillas válidas.");
+
+  let bestWord = null;
+  let best = Infinity;
+  let second = Infinity;
+  for (const [word, list] of groups) {
+    let nearest = Infinity;
+    for (const template of list) nearest = Math.min(nearest, dtw(features, template));
+    if (nearest < best) {
+      second = best;
+      best = nearest;
+      bestWord = word;
+    } else if (nearest < second) {
+      second = nearest;
+    }
+  }
+  if (!Number.isFinite(best)) return reject("No se pudo comparar el audio.");
+
+  const custom = options?.threshold;
+  const threshold = Number.isFinite(custom) && custom > 0
+    ? custom
+    : thresholdFromGroups(groups).threshold;
+  if (best > threshold) return reject("No se parece lo suficiente a ninguna palabra.", best);
+
+  const hasSecond = Number.isFinite(second);
+  const separation = hasSecond ? (second > 0 ? (second - best) / second : 0) : 1;
+  if (separation < MARGIN) return reject("Dos palabras se parecen demasiado.", best);
+
+  const closeness = threshold > 0 ? 1 - best / threshold : 1;
+  const confidence = hasSecond
+    ? 0.5 * closeness + 0.5 * Math.min(1, separation * 2)
+    : closeness;
+  return {
+    word: bestWord,
+    distance: best,
+    confidence: Math.min(1, Math.max(0, confidence)),
+    reason: "Palabra reconocida.",
+  };
+}
+
+// ---------- Voz sintética de demostración ----------
+
+const voicedPhone = (f1, f2, f3, duration, level, trill = false) =>
+  ({ type: "voiced", freqs: [f1, f2, f3], duration, level, trill });
+const noisePhone = (center, width) =>
+  ({ type: "noise", freqs: [center], width, duration: 0.11, level: 0.07 });
+const stopPhone = (center, width, voiced = false) =>
+  ({ type: "stop", freqs: [center], width, voiced, duration: 0.1, level: 0.08 });
+
+const PHONES = {
+  a: voicedPhone(800, 1300, 2500, 0.14, 0.14),
+  e: voicedPhone(480, 1950, 2650, 0.14, 0.14),
+  i: voicedPhone(290, 2350, 3100, 0.14, 0.13),
+  o: voicedPhone(500, 900, 2500, 0.14, 0.14),
+  u: voicedPhone(320, 680, 2300, 0.14, 0.13),
+  m: voicedPhone(250, 1000, 2100, 0.09, 0.09),
+  n: voicedPhone(260, 1500, 2600, 0.09, 0.09),
+  l: voicedPhone(370, 1200, 2900, 0.09, 0.1),
+  r: voicedPhone(450, 1350, 1750, 0.09, 0.09, true),
+  w: voicedPhone(300, 600, 2050, 0.09, 0.1),
+  y: voicedPhone(260, 2100, 3400, 0.09, 0.1),
+  s: noisePhone(5600, 1300),
+  z: noisePhone(4500, 900),
+  f: noisePhone(3400, 3000),
+  v: noisePhone(1100, 1500),
+  h: noisePhone(1500, 700),
+  j: noisePhone(2000, 600),
+  x: noisePhone(2800, 700),
+  p: stopPhone(800, 500),
+  t: stopPhone(4200, 1200),
+  k: stopPhone(2100, 500),
+  q: stopPhone(1350, 350),
+  c: stopPhone(3000, 700),
+  b: stopPhone(650, 400, true),
+  d: stopPhone(3700, 1000, true),
+  g: stopPhone(1800, 450, true),
+};
+
+function hashText(text) {
+  let hash = 2166136261;
+  for (const char of text) hash = Math.imul(hash ^ char.codePointAt(0), 16777619);
+  hash = Math.imul(hash ^ (hash >>> 15), 2246822507);
+  return (hash ^ (hash >>> 13)) >>> 0;
+}
+
+function createRandom(seed) {
+  let state = hashText(String(seed));
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), state | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function phoneFor(char) {
+  if (Object.hasOwn(PHONES, char)) return PHONES[char];
+  if (!/[\p{L}\p{N}]/u.test(char)) return { type: "pause", freqs: [], duration: 0.06 };
+  // Las letras sin entrada propia reciben un sonido artificial estable.
+  const hash = hashText(char);
+  const low = 280 + (hash % 9) * 65;
+  const mid = 950 + ((hash >>> 8) % 17) * 90;
+  return voicedPhone(low, mid, 2700 + ((hash >>> 16) % 9) * 110, 0.12, 0.12);
+}
+
+function wordToPhones(word) {
+  const phones = [];
+  for (const char of word.toLowerCase().normalize("NFD")) {
+    const previous = phones[phones.length - 1];
+    if (/\p{M}/u.test(char) && previous) {
+      // Los signos diacríticos desplazan las resonancias de la letra base.
+      const shift = 1.12 + (char.codePointAt(0) % 7) * 0.03;
+      previous.freqs = previous.freqs.map((hz, i) => (i === 0 && previous.freqs.length > 1
+        ? hz * 0.88
+        : hz * shift));
+    } else {
+      const phone = phoneFor(char);
+      phones.push({ ...phone, freqs: [...phone.freqs] });
+    }
+  }
+  return phones;
+}
+
+const envelope = (i, length, edge) => Math.min(1, (i + 1) / edge, (length - i) / edge);
+
+function addVoiced(out, start, length, phone, voice, rate) {
+  const amplitudes = [];
+  let power = 0;
+  for (let hz = voice.pitch; hz < Math.min(5500, rate * 0.46); hz += voice.pitch) {
+    let amplitude = 0.002;
+    phone.freqs.forEach((freq, i) => {
+      const x = (hz - freq * voice.formants) / (90 + i * 35);
+      amplitude += [1, 0.7, 0.4][i] / (1 + x * x);
+    });
+    amplitudes.push(amplitude);
+    power += (amplitude * amplitude) / 2;
+  }
+  const gain = phone.level / Math.sqrt(power || 1);
+  const edge = Math.max(1, rate * 0.006);
+  for (let i = 0; i < length && start + i < out.length; i++) {
+    const vibrato = 1 + 0.015 * Math.sin((2 * Math.PI * 4 * (start + i)) / rate);
+    voice.phase = (voice.phase + (2 * Math.PI * voice.pitch * vibrato) / rate) % (2 * Math.PI);
+    let value = 0;
+    for (let k = 0; k < amplitudes.length; k++) {
+      value += amplitudes[k] * Math.sin((k + 1) * voice.phase);
+    }
+    const trill = phone.trill ? 0.6 + 0.4 * Math.cos((2 * Math.PI * 28 * i) / rate) : 1;
+    out[start + i] += value * gain * trill * envelope(i, length, edge);
+  }
+}
+
+function addNoise(out, start, length, phone, voice, rate, random) {
+  const center = Math.min(phone.freqs[0] * voice.formants, rate * 0.42);
+  const radius = Math.exp((-Math.PI * Math.min(phone.width, rate * 0.25)) / rate);
+  const feedback = 2 * radius * Math.cos((2 * Math.PI * center) / rate);
+  const buffer = new Float64Array(length);
+  let [x1, x2, y1, y2, power] = [0, 0, 0, 0, 0];
+  for (let i = 0; i < length; i++) {
+    const x = random() * 2 - 1;
+    const y = x - x2 + feedback * y1 - radius * radius * y2;
+    [x2, x1, y2, y1] = [x1, x, y1, y];
+    buffer[i] = y;
+    power += y * y;
+  }
+  const gain = phone.level / Math.sqrt(power / Math.max(1, length) || 1);
+  const edge = Math.max(1, rate * 0.004);
+  for (let i = 0; i < length && start + i < out.length; i++) {
+    out[start + i] += buffer[i] * gain * envelope(i, length, edge);
+  }
+}
+
+/**
+ * Genera una señal artificial a partir de las letras; la misma semilla da el mismo audio.
+ * Solo sirve para probar el código: no imita a hablantes ni demuestra precisión real.
+ */
+function synthesizeWord(word, seed = 1, rate = TARGET_RATE) {
+  if (typeof word !== "string" || !word.trim()) {
+    throw new TypeError("La palabra no puede estar vacía.");
+  }
+  if (!Number.isFinite(rate) || rate < 4000 || rate > 192000) {
+    throw new RangeError("La frecuencia de muestreo debe estar entre 4000 y 192000 Hz.");
+  }
+  const random = createRandom(seed);
+  const vary = (amount) => 1 + (random() * 2 - 1) * amount;
+  const voice = { pitch: 125 * vary(0.12), formants: vary(0.025), phase: 0 };
+  const tempo = vary(0.1);
+  const volume = vary(0.2);
+
+  const phones = wordToPhones(word.trim());
+  const nominal = phones.reduce((sum, phone) => sum + phone.duration, 0);
+  const stretch = Math.max(1, 0.25 / nominal);
+  const lengths = phones.map((phone) =>
+    Math.max(1, Math.round(phone.duration * stretch * tempo * vary(0.06) * rate)));
+  const padding = Math.round(0.06 * rate);
+  const out = new Float32Array(lengths.reduce((sum, n) => sum + n, 0) + 2 * padding);
+
+  let position = padding;
+  phones.forEach((phone, index) => {
+    const length = lengths[index];
+    if (phone.type === "voiced") {
+      addVoiced(out, position, length, phone, voice, rate);
+    } else if (phone.type === "noise") {
+      addNoise(out, position, length, phone, voice, rate, random);
+    } else if (phone.type === "stop") {
+      // Cierre breve (con murmullo si es sonora) seguido de una explosión de ruido.
+      const gap = Math.floor(length * 0.42);
+      if (phone.voiced) {
+        const murmur = { freqs: [220, 700, 2000], level: 0.05 };
+        addVoiced(out, position, gap, murmur, voice, rate);
+      }
+      addNoise(out, position + gap, length - gap, phone, voice, rate, random);
+    }
+    position += length;
+  });
+
+  let peak = 0;
+  for (let i = 0; i < out.length; i++) {
+    out[i] = out[i] * volume + (random() * 2 - 1) * 0.001;
+    peak = Math.max(peak, Math.abs(out[i]));
+  }
+  if (peak > 0.95) for (let i = 0; i < out.length; i++) out[i] *= 0.95 / peak;
+  return out;
+}
+
+// ---------- Tasa de error por carácter ----------
+
+/**
+ * Distancia de edición dividida por la longitud de la referencia, tras normalizar en NFC.
+ * Puede superar 1 si la hipótesis es más larga. Los rechazos deben contarse aparte;
+ * una hipótesis nula se trata como texto vacío.
+ */
+function cer(reference, hypothesis) {
+  if (typeof reference !== "string" || reference.length === 0) {
+    throw new TypeError("La referencia no puede estar vacía.");
+  }
+  const ref = [...reference.normalize("NFC")];
+  const hyp = [...String(hypothesis ?? "").normalize("NFC")];
+  let previous = Array.from({ length: hyp.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= ref.length; i++) {
+    const current = [i];
+    for (let j = 1; j <= hyp.length; j++) {
+      current[j] = Math.min(
+        previous[j] + 1,
+        current[j - 1] + 1,
+        previous[j - 1] + (ref[i - 1] === hyp[j - 1] ? 0 : 1),
+      );
+    }
+    previous = current;
+  }
+  return previous[hyp.length] / ref.length;
+}
+return { DEFAULT_THRESHOLD, extractFeatures, calibrateThreshold, recognize, synthesizeWord, cer };
+})();
+</script>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconoce palabras de tu lengua</title>
+<style>
+:root {
+  --ink: #14282c;
+  --soft: #4a5d61;
+  --line: #c3cfd0;
+  --paper: #ffffff;
+  --tint: #edf3f2;
+  --accent: #0b5f5c;
+  --accent-dark: #084644;
+  --signal: #f5bd41;
+  --error: #a3231b;
+  --s1: .5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2.5rem;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: anywhere;
+}
+.wrap { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 var(--s2); }
+header { padding: var(--s4) 0 var(--s3); }
+h1 { font-size: clamp(1.8rem, 5vw, 2.9rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 var(--s2); max-width: 22ch; }
+h2 { font-size: 1.4rem; line-height: 1.25; margin: 0 0 var(--s1); }
+h3 { font-size: 1.05rem; margin: var(--s3) 0 var(--s1); }
+p { margin: 0 0 var(--s2); max-width: 65ch; }
+.lead { font-size: 1.125rem; color: var(--soft); }
+.jump { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); align-items: center; margin: 0; }
+a { color: var(--accent); text-underline-offset: .2em; }
+button, .main-link {
+  font: inherit;
+  font-weight: 600;
+  min-height: 2.75rem;
+  padding: .55rem 1.1rem;
+  border: 2px solid var(--accent);
+  border-radius: .4rem;
+  background: var(--paper);
+  color: var(--accent);
+  cursor: pointer;
+  text-align: center;
+}
+button:hover { background: var(--tint); }
+button:active { transform: translateY(1px); }
+.main, .main-link { background: var(--accent); color: #fff; text-decoration: none; display: inline-block; }
+.main:hover, .main-link:hover { background: var(--accent-dark); }
+button:disabled { background: #e4e9e9; border-color: #a5b2b3; color: #546467; cursor: not-allowed; }
+button.live { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+:focus-visible { outline: 3px solid #1a6fd0; outline-offset: 3px; }
+
+.demo { background: #10302f; color: #fff; padding: var(--s4) 0; }
+.demo a { color: #fff; }
+.demo .wrap { display: grid; gap: var(--s3); }
+.demo button { background: transparent; color: #fff; border-color: #9fc4c0; }
+.demo button:hover { background: #1e4a48; }
+.demo button.main { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+.demo button.main:hover { background: #ffd069; }
+.demo button:disabled { background: transparent; color: #b4c8c6; border-color: #57807c; }
+.demo :focus-visible { outline-color: #fff; }
+.synthetic { border-left: 4px solid var(--signal); padding-left: .8rem; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s1); margin-bottom: var(--s2); }
+#demo-words { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin: 0 0 var(--s2); padding: 0; font-size: 1.2rem; font-weight: 600; }
+.answer-label { margin: 0; font-size: .95rem; }
+.answer { display: block; font-size: clamp(2rem, 7vw, 3.4rem); font-weight: 700; line-height: 1.15; min-height: 1.15em; letter-spacing: -.02em; }
+canvas { display: block; width: 100%; height: 6rem; margin: var(--s1) 0 var(--s2); }
+
+.steps { display: grid; gap: var(--s4) var(--s4); padding-top: var(--s4); padding-bottom: var(--s4); }
+.steps > section { border-top: 3px solid var(--ink); padding-top: var(--s2); min-width: 0; }
+form { margin: 0; }
+.field { margin-bottom: var(--s2); }
+label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.hint { display: block; color: var(--soft); font-size: .92rem; margin-top: .25rem; }
+input:not([type=checkbox]) {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .5rem .7rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #71858a;
+  border-radius: .4rem;
+}
+input[aria-invalid=true] { border: 2px solid var(--error); }
+.check { display: grid; grid-template-columns: 1.6rem 1fr; gap: .6rem; align-items: start; background: var(--tint); padding: .8rem; border-radius: .4rem; margin-bottom: var(--s2); }
+.check input { width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--accent); }
+.check label { margin: 0; }
+.picks { list-style: none; padding: 0; margin: 0 0 var(--s2); max-height: 21rem; overflow: auto; border-bottom: 1px solid var(--line); }
+.picks li { border-top: 1px solid var(--line); }
+.picks button { display: block; width: 100%; text-align: left; border: 0; border-left: 5px solid transparent; border-radius: 0; color: var(--ink); padding: .6rem .8rem; }
+.picks button[aria-pressed=true] { background: var(--tint); border-left-color: var(--accent); }
+.picks button:focus-visible { outline-offset: -3px; }
+.picks small { display: block; font-weight: 400; font-size: .92rem; color: var(--soft); }
+.plain { padding: 0; margin: 0 0 var(--s2); list-style: none; max-height: 16rem; overflow: auto; }
+.plain li { border-top: 1px solid var(--line); padding: .5rem 0; font-size: .95rem; }
+.status { min-height: 1.5em; margin: var(--s1) 0 var(--s2); }
+.status[data-kind=error] { color: var(--error); font-weight: 600; }
+.status[data-kind=ok] { color: var(--accent); font-weight: 600; }
+.demo .status[data-kind=error] { color: #ffd0ca; }
+progress { display: block; width: 100%; height: .7rem; accent-color: var(--accent); margin-bottom: var(--s1); }
+footer { border-top: 1px solid var(--line); padding: var(--s3) 0; color: var(--soft); }
+footer p { margin: 0; }
+@media (min-width: 54rem) {
+  .wrap { padding: 0 var(--s3); }
+  .demo .wrap { grid-template-columns: 1fr 1fr; gap: var(--s4); align-items: center; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Graba unas palabras de tu lengua y reconócelas aquí</h1>
+    <p class="lead">Crea tu lengua, añade pocas palabras, graba muestras con consentimiento y comprueba si este dispositivo las reconoce. Es una muestra pequeña, no el producto completo.</p>
+    <p class="jump"><a class="main-link" href="#step-language">Empezar con mi lengua</a> <a href="#demo">Probar antes la demostración</a></p>
+  </div>
+</header>
+
+<main>
+  <section class="demo" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <div>
+        <h2 id="demo-title">Demostración sin micrófono</h2>
+        <p>Carga tres palabras inventadas. Después prueba dos de ellas y una cuarta que no está en la lista: esa debería rechazarse.</p>
+        <p class="synthetic"><strong>La voz es sintética.</strong> La genera el código de esta página; no imita a hablantes ni mide la precisión con voces reales.</p>
+        <div class="actions">
+          <button type="button" class="main" id="demo-load">Cargar las tres palabras</button>
+        </div>
+        <ul id="demo-words" aria-label="Palabras cargadas en la demostración" translate="no"></ul>
+        <div class="actions" role="group" aria-label="Probar una palabra sintética">
+          <button type="button" id="demo-known">Probar «tamaku»</button>
+          <button type="button" id="demo-known-2">Probar «nirelo»</button>
+          <button type="button" id="demo-unknown">Probar «gulemo», fuera de la lista</button>
+        </div>
+      </div>
+      <div>
+        <p class="answer-label" id="result-label">Resultado con voz sintética</p>
+        <output class="answer" id="result" aria-labelledby="result-label" aria-live="polite" translate="no">Sin probar</output>
+        <canvas id="demo-wave" width="960" height="160" role="img" aria-label="Forma de onda: todavía no hay ninguna prueba"></canvas>
+        <p class="status" id="demo-status" role="status">Carga las palabras o pulsa directamente una prueba.</p>
+        <button type="button" id="demo-play" disabled>Escuchar la última prueba</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap steps">
+    <section id="step-language" aria-labelledby="language-title">
+      <h2 id="language-title">1. Tu lengua</h2>
+      <p>Elige una lengua guardada o crea otra. Indica la variedad y el lugar para no mezclar formas de hablar distintas.</p>
+      <div id="languages" role="group" aria-label="Lenguas guardadas"><p>Cargando lenguas…</p></div>
+      <h3>Crear una lengua</h3>
+      <form id="language-form" novalidate>
+        <div class="field">
+          <label for="language-name">Nombre de la lengua</label>
+          <input id="language-name" name="name" maxlength="80" required autocomplete="off">
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="language-variety">Variedad</label>
+            <input id="language-variety" name="variety" maxlength="80" required autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="language-place">Lugar donde se habla</label>
+            <input id="language-place" name="place" maxlength="80" required autocomplete="off">
+          </div>
+        </div>
+        <button type="submit" class="main" id="language-save">Guardar lengua</button>
+        <p class="status" id="language-status" role="status"></p>
+      </form>
+    </section>
+
+    <section id="step-words" aria-labelledby="words-title">
+      <h2 id="words-title" tabindex="-1">2. Sus palabras</h2>
+      <p id="words-context">Elige o crea una lengua para ver sus palabras.</p>
+      <div id="words" role="group" aria-label="Palabras de la lengua elegida"></div>
+      <form id="word-form" novalidate hidden>
+        <h3>Añadir una palabra</h3>
+        <div class="pair">
+          <div class="field">
+            <label for="word-text">Palabra</label>
+            <input id="word-text" name="text" maxlength="80" required autocomplete="off" autocapitalize="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="word-meaning">Significado</label>
+            <input id="word-meaning" name="meaning" maxlength="80" required autocomplete="off">
+          </div>
+        </div>
+        <button type="submit" class="main" id="word-save">Guardar palabra</button>
+      </form>
+      <p class="status" id="word-status" role="status"></p>
+    </section>
+
+    <section id="step-samples" aria-labelledby="samples-title">
+      <h2 id="samples-title" tabindex="-1">3. Muestras con consentimiento</h2>
+      <p id="sample-target">Todavía no hay ninguna palabra elegida.</p>
+      <p><strong>El audio no sale del dispositivo.</strong> Se descarta al terminar y solo se guardan rasgos numéricos, junto con el seudónimo, la fecha y la finalidad.</p>
+      <form id="sample-form" novalidate>
+        <div class="pair">
+          <div class="field">
+            <label for="sample-speaker">Seudónimo del hablante</label>
+            <input id="sample-speaker" name="speaker" maxlength="40" required autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="speaker-hint">
+            <span class="hint" id="speaker-hint">No uses un nombre real. Letras sin tilde, números, guion o guion bajo.</span>
+          </div>
+          <div class="field">
+            <label for="sample-date">Fecha del consentimiento</label>
+            <input id="sample-date" name="consent_date" type="date" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="sample-purpose">Finalidad</label>
+          <input id="sample-purpose" name="purpose" maxlength="200" required autocomplete="off" value="Reconocer palabras aisladas en esta muestra">
+        </div>
+        <div class="check">
+          <input type="checkbox" id="consent" name="consent" aria-describedby="consent-hint">
+          <div>
+            <label for="consent">El hablante consiente que se guarden los rasgos de su voz para esta finalidad</label>
+            <span class="hint" id="consent-hint">Puede retirarlo cuando quiera con el borrado por seudónimo.</span>
+          </div>
+        </div>
+        <progress id="record-progress" max="100" value="0" aria-label="Tiempo de grabación de la muestra" hidden></progress>
+        <div class="actions">
+          <button type="button" id="record" disabled>Grabar muestra</button>
+          <button type="submit" class="main" id="sample-save" disabled>Guardar rasgos</button>
+        </div>
+        <p class="status" id="sample-status" role="status">Marca el consentimiento para activar la grabación.</p>
+      </form>
+      <p>¿Sin micrófono o sin permiso? <a href="#demo">La demostración con voz sintética</a> sigue disponible.</p>
+      <h3>Muestras guardadas de esta palabra</h3>
+      <div id="samples"><p>Elige una palabra para ver sus muestras.</p></div>
+    </section>
+
+    <section id="step-recognize" aria-labelledby="recognize-title">
+      <h2 id="recognize-title">4. Reconocer con el micrófono</h2>
+      <p>Di una palabra de la lengua elegida. La comparación se hace en este dispositivo y no se guarda nada de esta prueba.</p>
+      <progress id="listen-progress" max="100" value="0" aria-label="Tiempo de escucha" hidden></progress>
+      <button type="button" class="main" id="listen">Decir una palabra</button>
+      <p class="answer-label" id="mic-label" style="margin-top:1rem">Resultado con tu voz</p>
+      <output class="answer" id="mic-result" aria-labelledby="mic-label" aria-live="polite" translate="no">Sin probar</output>
+      <p class="status" id="mic-status" role="status">Necesitas al menos una muestra guardada; con dos palabras o más la comparación tiene más sentido.</p>
+
+      <h3>Retirar un consentimiento</h3>
+      <p>Borra de tu cuenta todas las muestras de un seudónimo, en todas las lenguas y palabras. No se puede deshacer.</p>
+      <form id="delete-form" novalidate>
+        <div class="field">
+          <label for="delete-speaker">Seudónimo que se borrará</label>
+          <input id="delete-speaker" name="speaker" maxlength="40" required autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <div class="actions">
+          <button type="submit" id="delete-save">Borrar sus muestras</button>
+          <button type="button" id="delete-cancel" hidden>Cancelar</button>
+        </div>
+        <p class="status" id="delete-status" role="status"></p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><p>Los umbrales de reconocimiento son provisionales: falta validarlos con voces reales y consentidas.</p></div></footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const REJECTED = "No reconocida";
+  const RECORD_MS = 3000;
+  const DEMO_WORDS = ["tamaku", "nirelo", "sopibe"];
+  const DEMO_SEEDS = [1, 2, 3, 4, 5];
+  const DEMO_PROBE_SEED = 42; // Distinta de las semillas de las plantillas.
+  const DEMO_RATE = 16000;
+  const SPEAKER = /^[A-Za-z0-9_-]{1,40}$/;
+
+  const state = {
+    languages: [], language: null,
+    words: [], word: null,
+    pending: null,      // {wordId, features} a la espera de guardarse
+    templates: null,    // {languageId, items, threshold}
+    demo: null, lastDemo: null,
+    capture: null, busy: false,
+    deleteReady: ""
+  };
+
+  // ---------- Utilidades ----------
+
+  function say(element, text, kind) {
+    element.textContent = text;
+    element.dataset.kind = kind || "info";
+  }
+
+  function make(tag, text) {
+    const element = document.createElement(tag);
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function clean(input) {
+    return input.value.normalize("NFC").trim();
+  }
+
+  function number(value) {
+    return value.toLocaleString("es", { maximumFractionDigits: 2 });
+  }
+
+  function hasRecognizer() {
+    return typeof lib_recognizer !== "undefined";
+  }
+
+  async function call(method, path, data) {
+    if (typeof api !== "function") {
+      return { ok: false, body: {}, error: "El servicio no está disponible en esta copia de la página. La demostración sí funciona." };
+    }
+    try {
+      const response = await api(method, path, data);
+      const body = response.body || {};
+      const ok = response.status >= 200 && response.status < 300;
+      return { ok: ok, body: body, error: ok ? "" : (body.error || "No se pudo completar la operación. Inténtalo de nuevo.") };
+    } catch (error) {
+      return { ok: false, body: {}, error: "No hay respuesta del servicio. Inténtalo de nuevo." };
+    }
+  }
+
+  function markEmpty(form) {
+    let first = null;
+    form.querySelectorAll("input[required]").forEach((input) => {
+      const empty = !input.value.trim();
+      if (empty) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+      if (empty && !first) first = input;
+    });
+    if (first) first.focus();
+  }
+
+  document.querySelectorAll("input[required]").forEach((input) => {
+    input.addEventListener("input", () => input.removeAttribute("aria-invalid"));
+  });
+
+  async function whileBusy(button, label, task) {
+    const text = button.textContent;
+    button.disabled = true;
+    button.textContent = label;
+    try {
+      return await task();
+    } finally {
+      button.disabled = false;
+      button.textContent = text;
+    }
+  }
+
+  function pickList(items, selectedId, title, detail, onPick) {
+    const list = make("ul");
+    list.className = "picks";
+    items.forEach((item) => {
+      const row = make("li");
+      const button = make("button");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(item.id === selectedId));
+      const name = make("span", title(item));
+      name.translate = false;
+      button.append(name, make("small", detail(item)));
+      button.addEventListener("click", () => onPick(item));
+      row.append(button);
+      list.append(row);
+    });
+    return list;
+  }
+
+  function retryBox(message, retry) {
+    const box = make("div");
+    const text = make("p", message);
+    text.className = "status";
+    text.dataset.kind = "error";
+    const button = make("button", "Reintentar");
+    button.type = "button";
+    button.addEventListener("click", retry);
+    box.append(text, button);
+    return box;
+  }
+
+  // ---------- Lenguas ----------
+
+  function renderLanguages() {
+    if (!state.languages.length) {
+      $("languages").replaceChildren(make("p", "Aún no hay lenguas. Crea la primera aquí debajo."));
+      return;
+    }
+    $("languages").replaceChildren(pickList(
+      state.languages,
+      state.language && state.language.id,
+      (item) => item.name,
+      (item) => item.variety + " · " + item.place,
+      async (item) => {
+        await selectLanguage(item);
+        $("words-title").focus();
+      }
+    ));
+  }
+
+  async function loadLanguages(selectId) {
+    const reply = await call("GET", "/api/languages");
+    if (!reply.ok) {
+      $("languages").replaceChildren(retryBox(reply.error, () => loadLanguages(selectId)));
+      return;
+    }
+    state.languages = reply.body.languages || [];
+    const wanted = state.languages.find((item) => item.id === selectId) || state.languages[0];
+    if (wanted) await selectLanguage(wanted);
+    else renderLanguages();
+  }
+
+  async function selectLanguage(language) {
+    state.language = language;
+    state.words = [];
+    state.templates = null;
+    renderLanguages();
+    selectWord(null);
+    say($("word-status"), "");
+    $("mic-result").textContent = "Sin probar";
+    $("words-context").textContent = "Lengua elegida: " + language.name + " (" + language.variety + ", " + language.place + ").";
+    $("word-form").hidden = false;
+    await loadWords();
+  }
+
+  $("language-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    say($("language-status"), "Guardando…");
+    await whileBusy($("language-save"), "Guardando…", async () => {
+      const reply = await call("POST", "/api/languages", {
+        name: clean($("language-name")),
+        variety: clean($("language-variety")),
+        place: clean($("language-place"))
+      });
+      if (!reply.ok) {
+        say($("language-status"), reply.error, "error");
+        markEmpty(form);
+        return;
+      }
+      form.reset();
+      await loadLanguages(reply.body.id);
+      say($("language-status"), "Lengua guardada y elegida. Ahora añade sus palabras en el paso 2.", "ok");
+    });
+  });
+
+  // ---------- Palabras ----------
+
+  function renderWords() {
+    if (!state.words.length) {
+      $("words").replaceChildren(make("p", "Esta lengua aún no tiene palabras. Añade la primera."));
+      return;
+    }
+    $("words").replaceChildren(pickList(
+      state.words,
+      state.word && state.word.id,
+      (item) => item.text,
+      (item) => item.meaning,
+      (item) => {
+        selectWord(item);
+        $("samples-title").focus();
+      }
+    ));
+  }
+
+  async function loadWords(selectId) {
+    const language = state.language;
+    if (!state.words.length) $("words").replaceChildren(make("p", "Cargando palabras…"));
+    const reply = await call("GET", "/api/languages/" + language.id + "/words");
+    if (state.language !== language) return;
+    if (!reply.ok) {
+      $("words").replaceChildren(retryBox(reply.error, () => loadWords(selectId)));
+      return;
+    }
+    state.words = reply.body.words || [];
+    selectWord(state.words.find((item) => item.id === selectId) || state.words[0] || null);
+  }
+
+  function selectWord(word) {
+    state.word = word;
+    dropPending();
+    if (state.language) renderWords();
+    $("sample-target").textContent = word
+      ? "Palabra elegida: «" + word.text + "» (" + word.meaning + ")."
+      : "Todavía no hay ninguna palabra elegida.";
+    loadSamples();
+  }
+
+  $("word-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const language = state.language;
+    if (!language) return;
+    say($("word-status"), "Guardando…");
+    await whileBusy($("word-save"), "Guardando…", async () => {
+      const reply = await call("POST", "/api/languages/" + language.id + "/words", {
+        text: clean($("word-text")),
+        meaning: clean($("word-meaning"))
+      });
+      if (!reply.ok) {
+        say($("word-status"), reply.error, "error");
+        markEmpty(form);
+        return;
+      }
+      form.reset();
+      if (state.language === language) await loadWords(reply.body.id);
+      say($("word-status"), "Palabra guardada y elegida. Ya puedes grabar muestras en el paso 3.", "ok");
+    });
+  });
+
+  // ---------- Muestras ----------
+
+  async function loadSamples() {
+    const word = state.word;
+    if (!word) {
+      $("samples").replaceChildren(make("p", "Elige una palabra para ver sus muestras."));
+      return;
+    }
+    $("samples").replaceChildren(make("p", "Cargando muestras…"));
+    const reply = await call("GET", "/api/words/" + word.id + "/samples");
+    if (state.word !== word) return;
+    if (!reply.ok) {
+      $("samples").replaceChildren(retryBox(reply.error, loadSamples));
+      return;
+    }
+    const samples = reply.body.samples || [];
+    if (!samples.length) {
+      $("samples").replaceChildren(make("p", "Aún no hay muestras de «" + word.text + "»."));
+      return;
+    }
+    const list = make("ul");
+    list.className = "plain";
+    samples.forEach((sample) => {
+      list.append(make("li", sample.speaker + " · consentimiento del " + sample.consent_date +
+        " · " + sample.features.length + " tramas de rasgos · " + sample.purpose));
+    });
+    $("samples").replaceChildren(list);
+  }
+
+  function dropPending() {
+    state.pending = null;
+    $("sample-save").disabled = true;
+  }
+
+  function cancelSampleCapture() {
+    if (state.capture && state.capture.button === $("record")) state.capture.stop();
+  }
+
+  function updateConsent() {
+    const agreed = $("consent").checked;
+    $("record").disabled = !agreed;
+    if (agreed) {
+      say($("sample-status"), "Consentimiento marcado. Pulsa «Grabar muestra» y di la palabra una vez.");
+    } else {
+      cancelSampleCapture();
+      dropPending();
+      say($("sample-status"), "Marca el consentimiento para activar la grabación.");
+    }
+  }
+
+  $("consent").addEventListener("change", updateConsent);
+
+  // El consentimiento vale para un hablante y una finalidad concretos.
+  ["sample-speaker", "sample-purpose"].forEach((id) => {
+    $(id).addEventListener("input", () => {
+      if (!$("consent").checked) return;
+      $("consent").checked = false;
+      updateConsent();
+      say($("sample-status"), "Has cambiado el hablante o la finalidad: confirma de nuevo el consentimiento.");
+    });
+  });
+
+  function micError(error) {
+    const reasons = {
+      Unsupported: "Este navegador no permite usar el micrófono en esta página.",
+      NotAllowedError: "No hay permiso para usar el micrófono. Puedes darlo en los ajustes de esta página en el navegador.",
+      NotFoundError: "No se ha encontrado ningún micrófono en este dispositivo.",
+      NotReadableError: "El micrófono está ocupado o no responde. Cierra otras aplicaciones que lo usen."
+    };
+    return (reasons[error && error.name] || "No se pudo grabar el audio.") +
+      " La demostración con voz sintética sigue disponible.";
+  }
+
+  // Graba en memoria y devuelve {samples, rate}; el audio nunca se guarda ni se envía.
+  async function captureAudio(button, progress, mayStart) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+      const error = new Error("Sin micrófono");
+      error.name = "Unsupported";
+      throw error;
+    }
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false } });
+    const label = button.textContent;
+    let context = null;
+    let timer = 0;
+    try {
+      if (!mayStart()) return null;
+      const recorder = new MediaRecorder(stream);
+      const chunks = [];
+      const finished = new Promise((resolve, reject) => {
+        recorder.addEventListener("dataavailable", (event) => { if (event.data.size) chunks.push(event.data); });
+        recorder.addEventListener("stop", resolve);
+        recorder.addEventListener("error", () => reject(new Error("Fallo de grabación")));
+      });
+      const stop = () => { if (recorder.state !== "inactive") recorder.stop(); };
+      recorder.start();
+      state.capture = { button: button, stop: stop };
+      button.textContent = "Detener";
+      button.classList.add("live");
+      progress.hidden = false;
+      progress.value = 0;
+      const started = performance.now();
+      timer = setInterval(() => {
+        const elapsed = performance.now() - started;
+        progress.value = Math.min(100, (elapsed / RECORD_MS) * 100);
+        if (elapsed >= RECORD_MS) stop();
+      }, 60);
+      await finished;
+      if (!chunks.length) return { samples: new Float32Array(0), rate: 16000 };
+      context = new AudioContext();
+      const data = await new Blob(chunks, { type: recorder.mimeType }).arrayBuffer();
+      const buffer = await context.decodeAudioData(data);
+      return { samples: buffer.getChannelData(0), rate: buffer.sampleRate };
+    } finally {
+      clearInterval(timer);
+      stream.getTracks().forEach((track) => track.stop());
+      if (context) context.close();
+      state.capture = null;
+      button.textContent = label;
+      button.classList.remove("live");
+      progress.hidden = true;
+    }
+  }
+
+  // Devuelve true si la pulsación ya queda atendida (detener u ocupado).
+  function handledByCapture(button, status) {
+    if (state.capture && state.capture.button === button) {
+      state.capture.stop();
+      return true;
+    }
+    if (state.busy) {
+      say(status, "Espera a que termine la grabación o el permiso en curso.");
+      return true;
+    }
+    return false;
+  }
+
+  $("record").addEventListener("click", async () => {
+    const status = $("sample-status");
+    if (handledByCapture($("record"), status)) return;
+    if (!hasRecognizer()) return say(status, "Falta el reconocedor en esta copia de la página.", "error");
+    const word = state.word;
+    if (!word) return say(status, "Elige o crea primero una palabra en el paso 2.", "error");
+    if (!SPEAKER.test($("sample-speaker").value.trim())) {
+      $("sample-speaker").setAttribute("aria-invalid", "true");
+      $("sample-speaker").focus();
+      return say(status, "Escribe un seudónimo válido antes de grabar y vuelve a confirmar el consentimiento.", "error");
+    }
+    if (!$("sample-date").value || !clean($("sample-purpose"))) {
+      markEmpty($("sample-form"));
+      return say(status, "Completa la fecha y la finalidad del consentimiento antes de grabar.", "error");
+    }
+    dropPending();
+    state.busy = true;
+    say(status, "Permite el micrófono si el navegador lo pide y di «" + word.text + "» una vez.");
+    try {
+      const audio = await captureAudio($("record"), $("record-progress"), () => $("consent").checked);
+      if (!audio || !$("consent").checked) return;
+      if (state.word !== word) return say(status, "Has cambiado de palabra: la grabación se ha descartado.");
+      const features = lib_recognizer.extractFeatures(audio.samples, audio.rate);
+      if (!features.length) return say(status, "No se oye voz suficiente. Acércate al micrófono y graba otra vez.", "error");
+      state.pending = { wordId: word.id, features: features };
+      $("sample-save").disabled = false;
+      say(status, "Muestra lista: " + features.length + " tramas de rasgos. El audio ya se ha descartado. Guárdala o graba otra vez.", "ok");
+    } catch (error) {
+      say(status, micError(error), "error");
+    } finally {
+      state.busy = false;
+    }
+  });
+
+  $("sample-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const pending = state.pending;
+    if (!pending) return;
+    const button = $("sample-save");
+    button.disabled = true;
+    say($("sample-status"), "Guardando rasgos…");
+    const reply = await call("POST", "/api/words/" + pending.wordId + "/samples", {
+      speaker: $("sample-speaker").value.trim(),
+      consent: $("consent").checked,
+      consent_date: $("sample-date").value,
+      purpose: clean($("sample-purpose")),
+      features: pending.features
+    });
+    if (!reply.ok) {
+      button.disabled = state.pending !== pending;
+      say($("sample-status"), reply.error, "error");
+      return;
+    }
+    if (state.pending === pending) dropPending();
+    state.templates = null;
+    say($("sample-status"), "Rasgos guardados. Puedes grabar otra muestra o pasar al paso 4.", "ok");
+    loadSamples();
+  });
+
+  // ---------- Reconocimiento con micrófono ----------
+
+  async function getTemplates() {
+    const language = state.language;
+    if (state.templates && state.templates.languageId === language.id) return state.templates;
+    const items = [];
+    for (const word of state.words.slice()) {
+      const reply = await call("GET", "/api/words/" + word.id + "/samples");
+      if (!reply.ok) throw new Error(reply.error);
+      (reply.body.samples || []).forEach((sample) => items.push({ word: word.text, features: sample.features }));
+    }
+    const result = { languageId: language.id, items: items, threshold: lib_recognizer.calibrateThreshold(items).threshold };
+    if (state.language === language) state.templates = result;
+    return result;
+  }
+
+  $("listen").addEventListener("click", async () => {
+    const status = $("mic-status");
+    if (handledByCapture($("listen"), status)) return;
+    if (!hasRecognizer()) return say(status, "Falta el reconocedor en esta copia de la página.", "error");
+    if (!state.language) return say(status, "Elige o crea primero una lengua en el paso 1.", "error");
+    const language = state.language;
+    state.busy = true;
+    say(status, "Preparando las muestras de esta lengua…");
+    try {
+      let templates;
+      try {
+        templates = await getTemplates();
+      } catch (error) {
+        return say(status, error.message, "error");
+      }
+      if (!templates.items.length) {
+        return say(status, "Esta lengua aún no tiene muestras. Graba y guarda al menos una en el paso 3.", "error");
+      }
+      $("mic-result").textContent = "Escuchando…";
+      say(status, "Permite el micrófono si el navegador lo pide y di una palabra.");
+      const audio = await captureAudio($("listen"), $("listen-progress"), () => state.language === language);
+      if (!audio || state.language !== language) {
+        $("mic-result").textContent = "Sin probar";
+        return say(status, "Has cambiado de lengua: la prueba se ha descartado.");
+      }
+      const features = lib_recognizer.extractFeatures(audio.samples, audio.rate);
+      const answer = lib_recognizer.recognize(features, templates.items, { threshold: templates.threshold });
+      $("mic-result").textContent = answer.word === null ? REJECTED : answer.word;
+      say(status, describe(answer, templates.threshold) + " No se ha guardado nada de esta prueba.");
+    } catch (error) {
+      $("mic-result").textContent = "Sin probar";
+      say(status, micError(error), "error");
+    } finally {
+      state.busy = false;
+    }
+  });
+
+  function describe(answer, threshold) {
+    return Number.isFinite(answer.distance)
+      ? answer.reason + " Distancia " + number(answer.distance) + "; límite " + number(threshold) + "."
+      : answer.reason;
+  }
+
+  // ---------- Borrado por seudónimo ----------
+
+  function resetDelete() {
+    state.deleteReady = "";
+    $("delete-save").textContent = "Borrar sus muestras";
+    $("delete-cancel").hidden = true;
+  }
+
+  $("delete-speaker").addEventListener("input", () => {
+    resetDelete();
+    say($("delete-status"), "");
+  });
+
+  $("delete-cancel").addEventListener("click", () => {
+    resetDelete();
+    say($("delete-status"), "Borrado cancelado. No se ha borrado nada.");
+    $("delete-speaker").focus();
+  });
+
+  $("delete-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const speaker = $("delete-speaker").value.trim();
+    // Un seudónimo no válido va directo al servicio, que explica qué corregir sin borrar nada.
+    if (SPEAKER.test(speaker) && state.deleteReady !== speaker) {
+      state.deleteReady = speaker;
+      $("delete-save").textContent = "Confirmar el borrado";
+      $("delete-cancel").hidden = false;
+      say($("delete-status"), "Se borrarán todas las muestras de «" + speaker + "». Confirma o cancela.");
+      return;
+    }
+    resetDelete();
+    say($("delete-status"), "Procesando…");
+    await whileBusy($("delete-save"), "Procesando…", async () => {
+      const reply = await call("DELETE", "/api/speakers/" + encodeURIComponent(speaker));
+      if (!reply.ok) {
+        say($("delete-status"), reply.error, "error");
+        return;
+      }
+      state.templates = null;
+      $("delete-speaker").value = "";
+      say($("delete-status"), "Muestras " + (reply.body.message || "borradas") + ".", "ok");
+      loadSamples();
+    });
+  });
+
+  // ---------- Demostración con voz sintética ----------
+
+  function loadDemo() {
+    if (!state.demo) {
+      const templates = [];
+      DEMO_WORDS.forEach((word) => {
+        DEMO_SEEDS.forEach((seed) => {
+          const audio = lib_recognizer.synthesizeWord(word, seed, DEMO_RATE);
+          templates.push({ word: word, features: lib_recognizer.extractFeatures(audio, DEMO_RATE) });
+        });
+      });
+      const calibration = lib_recognizer.calibrateThreshold(templates);
+      // Límite prudente: poco más que la variación observada dentro de una misma palabra.
+      const threshold = calibration.intra > 0
+        ? Math.min(calibration.threshold, calibration.intra * 1.2)
+        : calibration.threshold;
+      state.demo = { templates: templates, threshold: threshold };
+    }
+    $("demo-words").replaceChildren(...DEMO_WORDS.map((word) => make("li", word)));
+  }
+
+  function drawWave(samples, word) {
+    const canvas = $("demo-wave");
+    const pen = canvas.getContext("2d");
+    const bars = 120;
+    const step = canvas.width / bars;
+    const middle = canvas.height / 2;
+    const peaks = new Array(bars).fill(0);
+    let top = 0;
+    if (samples) {
+      for (let i = 0; i < samples.length; i++) {
+        const bar = Math.min(bars - 1, Math.floor((i / samples.length) * bars));
+        peaks[bar] = Math.max(peaks[bar], Math.abs(samples[i]));
+        top = Math.max(top, peaks[bar]);
+      }
+      canvas.setAttribute("aria-label", "Forma de onda de la voz sintética de «" + word + "»");
+    }
+    pen.clearRect(0, 0, canvas.width, canvas.height);
+    pen.fillStyle = samples ? "#f5bd41" : "#57807c";
+    peaks.forEach((peak, i) => {
+      const height = Math.max(4, top ? (peak / top) * (canvas.height - 8) : 0);
+      pen.fillRect(i * step + 1, middle - height / 2, step - 3, height);
+    });
+  }
+
+  function demoError() {
+    say($("demo-status"), "No se pudo preparar la demostración: falta el reconocedor o ha fallado. Recarga la página.", "error");
+  }
+
+  function tryDemo(word) {
+    try {
+      loadDemo();
+      const audio = lib_recognizer.synthesizeWord(word, DEMO_PROBE_SEED, DEMO_RATE);
+      const features = lib_recognizer.extractFeatures(audio, DEMO_RATE);
+      const answer = lib_recognizer.recognize(features, state.demo.templates, { threshold: state.demo.threshold });
+      $("result").textContent = answer.word === null ? REJECTED : answer.word;
+      state.lastDemo = audio;
+      $("demo-play").disabled = false;
+      drawWave(audio, word);
+      say($("demo-status"), "Voz sintética probada: «" + word + "». " + describe(answer, state.demo.threshold));
+    } catch (error) {
+      demoError();
+    }
+  }
+
+  $("demo-load").addEventListener("click", () => {
+    try {
+      loadDemo();
+      say($("demo-status"), "Tres palabras cargadas. Elige cuál probar.");
+    } catch (error) {
+      demoError();
+    }
+  });
+  $("demo-known").addEventListener("click", () => tryDemo("tamaku"));
+  $("demo-known-2").addEventListener("click", () => tryDemo("nirelo"));
+  $("demo-unknown").addEventListener("click", () => tryDemo("gulemo"));
+
+  $("demo-play").addEventListener("click", () => {
+    if (!state.lastDemo) return;
+    try {
+      const context = new AudioContext();
+      const buffer = context.createBuffer(1, state.lastDemo.length, DEMO_RATE);
+      buffer.copyToChannel(state.lastDemo, 0);
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      source.connect(context.destination);
+      source.addEventListener("ended", () => context.close());
+      source.start();
+    } catch (error) {
+      say($("demo-status"), "Este navegador no pudo reproducir el sonido. El resultado sigue siendo válido.", "error");
+    }
+  });
+
+  // ---------- Inicio ----------
+
+  const now = new Date();
+  const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+  $("sample-date").value = today;
+  $("sample-date").max = today;
+  $("consent").checked = false;
+  $("record").disabled = true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    say($("mic-status"), micError({ name: "Unsupported" }), "error");
+  }
+  drawWave(null, "");
+  loadLanguages();
+})();
+</script>
+</body>
+</html>

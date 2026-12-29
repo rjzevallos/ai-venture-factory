@@ -1,0 +1,961 @@
+<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:; font-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><script>
+/* asks the service of this page */
+const api = Object.assign(async (method, path, data = {}) => {
+  const get = method === 'GET', query = get ? '?' + new URLSearchParams(data) : '';
+  const reply = await fetch(path + (query.length > 1 ? query : ''), { method, headers: { 'Content-Type': 'application/json', 'X-Account': api.account },
+    ...(get ? {} : { body: JSON.stringify(data) }) });
+  return { status: reply.status, body: await reply.json() };
+}, { account: new URLSearchParams(location.search).get('account') || 'demo-a' });
+</script>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda del mostrador · Citas por elevador</title>
+<style>
+:root {
+  --tinta: #1c2527;
+  --suave: #526064;
+  --fondo: #eceeeb;
+  --papel: #ffffff;
+  --linea: #c3cac8;
+  --acero: #2d3b40;
+  --verde: #0a5f4e;
+  --verde-claro: #e3f1ec;
+  --ambar: #7a4a00;
+  --ambar-claro: #fff0cf;
+  --rojo: #9c2318;
+  --rojo-claro: #fce8e5;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: progress; opacity: .65; }
+:focus-visible { outline: 3px solid #d98a00; outline-offset: 2px; }
+
+.cabecera {
+  background: var(--acero);
+  color: #fff;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+.cabecera h1 { font-size: 20px; line-height: 1.3; }
+.cabecera p { font-size: 14px; overflow-wrap: anywhere; }
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 16px 32px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.panel { display: contents; }
+.agenda { order: 2; min-width: 0; }
+.ficha { order: 3; }
+.recordatorios { order: 4; min-width: 0; }
+
+/* Aviso de resultado */
+#mensaje {
+  order: 1;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -16px;
+  padding: 10px 16px;
+  background: var(--papel);
+  border-left: 6px solid var(--acero);
+  box-shadow: 0 2px 8px rgba(28, 37, 39, .18);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+#mensaje.bien { background: var(--verde-claro); border-color: var(--verde); }
+#mensaje.aviso { background: var(--ambar-claro); border-color: #b87300; }
+#mensaje.error { background: var(--rojo-claro); border-color: var(--rojo); }
+#deshacer { margin-top: 8px; }
+
+/* Botones */
+.boton {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--verde);
+  border-radius: 6px;
+  background: var(--papel);
+  color: var(--verde);
+  font-weight: 600;
+}
+.boton:hover { background: var(--verde-claro); }
+.boton.principal { background: var(--verde); color: #fff; }
+.boton.principal:hover { background: #074a3d; }
+
+/* Día y ocupación */
+.dia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+.dia h2 { font-size: 22px; line-height: 1.25; }
+.dia h2::first-letter { text-transform: uppercase; }
+.navegar { display: flex; gap: 8px; align-items: flex-end; }
+.navegar .boton { width: 44px; padding: 0; font-size: 20px; line-height: 1; }
+.navegar input { width: 160px; }
+.carga { margin: 12px 0; }
+.carga p { font-size: 14px; color: var(--suave); }
+.carga.pasada p {
+  color: var(--ambar);
+  background: var(--ambar-claro);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.barra {
+  position: relative;
+  height: 8px;
+  margin-top: 6px;
+  background: #d3d9d6;
+  border-radius: 4px;
+}
+.barra span { display: block; height: 100%; width: 0; background: var(--acero); border-radius: 4px; }
+.carga.pasada .barra span { background: #b87300; }
+.barra::after {
+  content: "";
+  position: absolute;
+  left: 80%;
+  top: -3px;
+  width: 2px;
+  height: 14px;
+  background: var(--rojo);
+}
+
+/* Elevadores: en móvil, lista compacta */
+.elevadores { display: grid; gap: 20px; }
+.elevador { min-width: 0; }
+.elevador header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 3px solid var(--acero);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.elevador h3 { font-size: 17px; }
+.elevador header p { font-size: 14px; color: var(--suave); }
+.pista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tramo { min-width: 0; }
+.hueco {
+  width: 100%;
+  height: 100%;
+  min-height: 48px;
+  padding: 4px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--papel);
+  border: 1px solid var(--verde);
+  border-radius: 6px;
+  color: var(--verde);
+  line-height: 1.2;
+}
+.hueco strong { font-variant-numeric: tabular-nums; }
+.hueco span { font-size: 13px; }
+.hueco .hasta { display: none; }
+.hueco:hover { background: var(--verde-claro); }
+.hueco[aria-pressed="true"] { background: var(--verde); color: #fff; }
+.resto {
+  grid-column: 1 / -1;
+  padding: 2px 10px;
+  border: 1px dashed #87928f;
+  border-radius: 6px;
+  color: var(--suave);
+  font-size: 12px;
+  line-height: 1.3;
+  overflow: hidden;
+}
+.cita {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+  background: var(--acero);
+  color: #fff;
+  border-radius: 6px;
+}
+.cita .datos { min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
+.cita .cuando { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.cita .quien { font-size: 13px; }
+.cita .acciones { display: flex; gap: 6px; flex: none; }
+.cita button {
+  min-height: 44px;
+  padding: 4px 10px;
+  background: transparent;
+  color: #fff;
+  border: 1px solid #aebbbf;
+  border-radius: 5px;
+  font-size: 14px;
+}
+.cita button:hover { background: #fff; color: var(--tinta); }
+.cita.moviendo { box-shadow: 0 0 0 3px #e09a14; }
+.estado { padding: 20px 12px; background: var(--papel); border: 1px solid var(--linea); border-radius: 6px; }
+.estado .boton { margin-top: 10px; display: block; }
+
+/* Formulario */
+.ficha {
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  padding: 16px;
+}
+.ficha h2, .recordatorios h2 { font-size: 18px; line-height: 1.3; }
+.ficha .para { font-size: 14px; color: var(--suave); }
+.campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; margin: 10px 0 12px; }
+.campos .ancho { grid-column: 1 / -1; }
+label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+input, select {
+  width: 100%;
+  min-height: 42px;
+  padding: 6px 10px;
+  background: #fff;
+  border: 1px solid #77837f;
+  border-radius: 6px;
+}
+input[readonly], select:disabled { background: #e9ecea; color: var(--tinta); opacity: 1; }
+[aria-invalid="true"] { border: 2px solid var(--rojo); }
+.ayuda { font-size: 13px; color: var(--suave); }
+#ayuda-hora { align-self: end; }
+.guardar { display: flex; gap: 8px; }
+.guardar .principal { flex: 1; }
+
+/* Recordatorios */
+.recordatorios > p { font-size: 14px; color: var(--suave); margin: 2px 0 8px; }
+#recordatorios { background: var(--papel); border: 1px solid var(--linea); border-radius: 8px; }
+#recordatorios li { padding: 10px 14px; overflow-wrap: anywhere; font-size: 15px; }
+#recordatorios li + li { border-top: 1px solid var(--linea); }
+#recordatorios strong { color: var(--verde); }
+
+@media (max-width: 1179px) {
+  html { scroll-padding-top: 170px; }
+}
+
+/* Dos columnas con las horas a escala */
+@media (min-width: 760px) {
+  main { padding: 0 24px 32px; }
+  .cabecera { padding: 12px 24px; }
+  #mensaje { margin: 0 -24px; padding: 10px 24px; }
+  .elevadores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .pista { display: block; position: relative; height: 500px; }
+  .tramo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--ini) * .83333px);
+    height: calc(var(--dur) * .83333px - 4px);
+  }
+  .hueco { min-height: 0; flex-direction: row; justify-content: space-between; }
+  .hueco .hasta { display: inline; font-size: inherit; }
+  .cita { padding: 4px 6px 4px 10px; }
+  .cita .cuando, .cita .quien { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cita button { min-height: 36px; margin-top: 1px; }
+}
+
+@media (min-width: 1180px) {
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+    gap: 24px;
+    padding-top: 16px;
+  }
+  .agenda { grid-column: 1; grid-row: 1; }
+  .recordatorios { grid-column: 1; grid-row: 2; }
+  .panel {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 12px;
+  }
+  .ficha { padding: 12px 16px; }
+  .campos { gap: 8px 12px; margin: 8px 0 10px; }
+  #mensaje {
+    position: static;
+    margin: 10px 0 0;
+    padding: 10px 14px;
+    min-height: 64px;
+    border-radius: 6px;
+    box-shadow: none;
+  }
+}
+</style>
+</head>
+<body>
+<header class="cabecera">
+  <h1>Agenda del mostrador</h1>
+  <p id="taller">Citas por elevador</p>
+</header>
+
+<main>
+  <section class="agenda" aria-labelledby="titulo-dia">
+    <div class="dia">
+      <h2 id="titulo-dia">lunes, 15 de marzo de 2027</h2>
+      <div class="navegar">
+        <button type="button" class="boton" id="dia-antes" aria-label="Día anterior">‹</button>
+        <div>
+          <label for="fecha">Ver el día</label>
+          <input type="date" id="fecha" value="2027-03-15">
+        </div>
+        <button type="button" class="boton" id="dia-despues" aria-label="Día siguiente">›</button>
+      </div>
+    </div>
+    <div class="carga" id="carga">
+      <p id="carga-texto">Calculando la ocupación del día…</p>
+      <div class="barra" aria-hidden="true"><span id="carga-barra"></span></div>
+    </div>
+    <div class="elevadores" id="elevadores" aria-busy="true">
+      <p class="estado">Cargando la agenda…</p>
+    </div>
+  </section>
+
+  <div class="panel">
+    <form class="ficha" id="formulario" novalidate aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Nueva cita</h2>
+      <p class="para" id="para-dia"></p>
+      <div class="campos">
+        <div class="ancho">
+          <label for="cliente">Cliente</label>
+          <input type="text" id="cliente" maxlength="80" autocomplete="off" aria-describedby="nota-datos">
+        </div>
+        <div>
+          <label for="matricula">Matrícula</label>
+          <input type="text" id="matricula" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        </div>
+        <div>
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" maxlength="25" autocomplete="off">
+        </div>
+        <div>
+          <label for="servicio">Servicio</label>
+          <select id="servicio">
+            <option value="aceite">Aceite · 1 h</option>
+            <option value="frenos">Frenos · 2 h</option>
+            <option value="distribucion">Distribución · 4 h</option>
+          </select>
+        </div>
+        <div>
+          <label for="elevador">Elevador</label>
+          <select id="elevador">
+            <option value="1">Elevador 1</option>
+            <option value="2">Elevador 2</option>
+          </select>
+        </div>
+        <div>
+          <label for="hora">Hora (HH:MM)</label>
+          <input type="text" id="hora" maxlength="5" placeholder="HH:MM" autocomplete="off" aria-describedby="ayuda-hora">
+        </div>
+        <p class="ayuda" id="ayuda-hora"></p>
+        <p class="ayuda ancho" id="nota-datos">Muestra: escribe solo datos ficticios.</p>
+      </div>
+      <div class="guardar">
+        <button type="submit" class="boton principal" id="reservar">Reservar cita</button>
+        <button type="button" class="boton" id="cancelar" hidden>Dejar como estaba</button>
+      </div>
+    </form>
+    <div id="mensaje" role="status" tabindex="-1">
+      <p id="mensaje-texto">Pulsa un hueco libre o escribe la hora para reservar.</p>
+      <button type="button" class="boton" id="deshacer" hidden>Deshacer</button>
+    </div>
+  </div>
+
+  <section class="recordatorios" aria-labelledby="titulo-rec">
+    <h2 id="titulo-rec">Recordatorios de las citas de este día</h2>
+    <p>Se preparan para el día anterior a la cita. Esta muestra no manda mensajes.</p>
+    <ul id="recordatorios"><li>Cargando recordatorios…</li></ul>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var APERTURA = 480;
+  var CIERRE = 1080;
+  var CAPACIDAD = 1200;
+  var PLANIFICABLE = 960;
+  var CITA_MINIMA = 60;
+  var HORA_VALIDA = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
+  var ERROR_TECNICO = /\b(send|json|object|must|invalid|missing|required|request|body|not found|not allowed|unauthorized|forbidden|internal|server|failed|unexpected|undefined|null)\b/i;
+  var SERVICIOS = {
+    aceite: { nombre: "Cambio de aceite", minutos: 60 },
+    frenos: { nombre: "Frenos", minutos: 120 },
+    distribucion: { nombre: "Distribución", minutos: 240 }
+  };
+  var CAMPOS = ["cliente", "matricula", "telefono", "servicio", "hora", "elevador"];
+
+  var dia = "2027-03-15";
+  var citas = [];
+  var recordatorios = [];
+  var errorCarga = "";
+  var moviendo = null;
+  var anulada = null;
+  var memoria = [];
+  var siguienteId = 1;
+
+  function $(id) { return document.getElementById(id); }
+
+  function crear(etiqueta, clase, texto) {
+    var nodo = document.createElement(etiqueta);
+    if (clase) { nodo.className = clase; }
+    if (texto !== undefined) { nodo.textContent = texto; }
+    return nodo;
+  }
+
+  function aMinutos(hora) {
+    return Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3));
+  }
+
+  function aHora(minutos) {
+    return String(Math.floor(minutos / 60)).padStart(2, "0") + ":" +
+      String(minutos % 60).padStart(2, "0");
+  }
+
+  function enHoras(minutos) {
+    return (minutos / 60).toLocaleString("es-ES", { maximumFractionDigits: 1 });
+  }
+
+  function fechaLarga(fecha, conAnio) {
+    var opciones = { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" };
+    if (conAnio) { opciones.year = "numeric"; }
+    return new Date(fecha + "T00:00:00Z").toLocaleDateString("es-ES", opciones);
+  }
+
+  function sumarDias(fecha, dias) {
+    var d = new Date(fecha + "T00:00:00Z");
+    d.setUTCDate(d.getUTCDate() + dias);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function nombreServicio(clave) {
+    return SERVICIOS[clave] ? SERVICIOS[clave].nombre : clave;
+  }
+
+  function describir(cita) {
+    return cita.matricula + ", " + nombreServicio(cita.servicio).toLowerCase() + ", " +
+      fechaLarga(cita.fecha) + " de " + cita.hora + " a " + cita.hora_fin +
+      ", elevador " + cita.elevador;
+  }
+
+  function sumaMinutos(lista) {
+    return lista.reduce(function (suma, c) {
+      return suma + aMinutos(c.hora_fin) - aMinutos(c.hora);
+    }, 0);
+  }
+
+  function esEstrecha() {
+    return window.matchMedia("(max-width: 1179px)").matches;
+  }
+
+  function avisar(texto, tono) {
+    $("mensaje").className = tono || "";
+    $("mensaje-texto").textContent = texto;
+    $("deshacer").hidden = !anulada;
+    if (anulada) {
+      $("deshacer").textContent = "Deshacer anulación de " + anulada.matricula;
+    }
+  }
+
+  /* --- Datos: servicio de la agenda o, si no existe, memoria de la página --- */
+
+  function agendaLocal(metodo, ruta, datos) {
+    function falla(status, error) { return { status: status, body: { error: error } }; }
+    if (ruta === "/api/recordatorios") {
+      return { status: 200, body: { recordatorios: memoria.map(function (c) {
+        return {
+          fecha: sumarDias(c.fecha, -1), fecha_cita: c.fecha, hora_cita: c.hora,
+          cliente: c.cliente, telefono: c.telefono, matricula: c.matricula, servicio: c.servicio
+        };
+      }) } };
+    }
+    if (metodo === "GET") { return { status: 200, body: { citas: memoria.slice() } }; }
+
+    var id = ruta.split("/")[3];
+    var previa = memoria.find(function (c) { return String(c.id) === id; });
+    if (metodo !== "POST" && !previa) { return falla(404, "Esa cita ya no está en la agenda."); }
+    var otras = memoria.filter(function (c) { return c !== previa; });
+    if (metodo === "DELETE") {
+      memoria = otras;
+      return { status: 200, body: {} };
+    }
+
+    var cita = Object.assign({}, previa, datos);
+    if (!cita.cliente || !cita.matricula || !cita.telefono) {
+      return falla(400, "Faltan datos: completa el cliente, la matrícula y el teléfono.");
+    }
+    if (!HORA_VALIDA.test(cita.hora)) {
+      return falla(400, "Escribe la hora como HH:MM, en formato de 24 horas.");
+    }
+    var inicio = aMinutos(cita.hora);
+    var fin = inicio + SERVICIOS[cita.servicio].minutos;
+    if (inicio < APERTURA || fin > CIERRE) {
+      return falla(400, "La cita no cabe en la jornada, de 08:00 a 18:00.");
+    }
+    var choque = otras.find(function (c) {
+      return c.fecha === cita.fecha && c.elevador === cita.elevador &&
+        inicio < aMinutos(c.hora_fin) && fin > aMinutos(c.hora);
+    });
+    if (choque) {
+      return falla(409, "El elevador " + cita.elevador + " está ocupado de " +
+        choque.hora + " a " + choque.hora_fin + ".");
+    }
+    cita.id = previa ? previa.id : siguienteId++;
+    cita.matricula = cita.matricula.toUpperCase();
+    cita.hora_fin = aHora(fin);
+    memoria = otras.concat(cita);
+    var total = sumaMinutos(memoria.filter(function (c) { return c.fecha === cita.fecha; }));
+    return { status: 200, body: Object.assign({}, cita, {
+      aviso: total > PLANIFICABLE
+        ? "El día pasa de 16 de sus 20 horas de elevador: ya usas el margen para urgencias." : ""
+    }) };
+  }
+
+  function errorClaro(metodo, status, error) {
+    if (typeof error === "string" && error.trim() && !ERROR_TECNICO.test(error)) { return error; }
+    if (status === 404) { return "Esa cita ya no está en la agenda."; }
+    if (status === 409) { return "Ese elevador ya está ocupado a esa hora. Elige otro hueco libre."; }
+    if (status === 400 && (metodo === "POST" || metodo === "PUT")) {
+      return "Revisa los datos de la cita: falta alguno o no es válido.";
+    }
+    return "La agenda no ha podido completar la operación. Inténtalo de nuevo.";
+  }
+
+  async function pedir(metodo, ruta, datos) {
+    try {
+      var r = typeof api === "function"
+        ? await api(metodo, ruta, datos)
+        : agendaLocal(metodo, ruta, datos);
+      var cuerpo = (r && r.body) || {};
+      var status = r ? r.status : 0;
+      var bien = status >= 200 && status < 300;
+      if (!bien) { cuerpo = { error: errorClaro(metodo, status, cuerpo.error) }; }
+      return { bien: bien, status: status, body: cuerpo };
+    } catch (e) {
+      return {
+        bien: false,
+        status: 0,
+        body: { error: "No hay conexión con la agenda. Comprueba que está en marcha y reinténtalo." }
+      };
+    }
+  }
+
+  async function cargar() {
+    $("elevadores").setAttribute("aria-busy", "true");
+    var c = await pedir("GET", "/api/citas", null);
+    var r = c.bien ? await pedir("GET", "/api/recordatorios", null) : c;
+    errorCarga = "";
+    if (c.bien && r.bien) {
+      citas = c.body.citas || [];
+      recordatorios = r.body.recordatorios || [];
+      if (moviendo && !citas.some(function (x) { return x.id === moviendo.id; })) {
+        limpiarFormulario();
+      }
+    } else {
+      errorCarga = c.bien ? r.body.error : c.body.error;
+    }
+    pintar();
+    $("elevadores").setAttribute("aria-busy", "false");
+  }
+
+  /* --- Pintado --- */
+
+  function colocar(nodo, inicio, fin) {
+    nodo.style.setProperty("--ini", inicio - APERTURA);
+    nodo.style.setProperty("--dur", fin - inicio);
+    return nodo;
+  }
+
+  function pintarHuecos(pista, elevador, inicio, fin) {
+    if (fin <= inicio) { return; }
+    if (fin - inicio < CITA_MINIMA) {
+      pista.appendChild(colocar(crear("li", "tramo resto",
+        aHora(inicio) + "–" + aHora(fin) + " libre, sin sitio para una cita"), inicio, fin));
+      return;
+    }
+    var cortes = [inicio];
+    for (var h = Math.ceil(inicio / 60) * 60; h < fin; h += 60) {
+      if (h - inicio >= 30 && fin - h >= CITA_MINIMA) { cortes.push(h); }
+    }
+    cortes.push(fin);
+    for (var i = 0; i < cortes.length - 1; i += 1) {
+      pista.appendChild(crearHueco(elevador, cortes[i], cortes[i + 1]));
+    }
+  }
+
+  function crearHueco(elevador, inicio, fin) {
+    var li = colocar(crear("li", "tramo"), inicio, fin);
+    var boton = crear("button", "hueco");
+    boton.type = "button";
+    boton.dataset.hora = aHora(inicio);
+    boton.dataset.elevador = String(elevador);
+    boton.setAttribute("aria-label",
+      "Libre: elegir elevador " + elevador + ", de " + aHora(inicio) + " a " + aHora(fin));
+    var horas = crear("strong", "", aHora(inicio));
+    horas.appendChild(crear("span", "hasta", "–" + aHora(fin)));
+    boton.appendChild(horas);
+    boton.appendChild(crear("span", "", "Libre"));
+    boton.addEventListener("click", function () { elegirHueco(elevador, aHora(inicio)); });
+    li.appendChild(boton);
+    return li;
+  }
+
+  function crearTarjeta(cita) {
+    var enMarcha = moviendo && moviendo.id === cita.id;
+    var li = colocar(crear("li", "tramo cita" + (enMarcha ? " moviendo" : "")),
+      aMinutos(cita.hora), aMinutos(cita.hora_fin));
+    var datos = crear("div", "datos");
+    datos.appendChild(crear("p", "cuando", cita.hora + "–" + cita.hora_fin + " · " + cita.matricula));
+    var quien = crear("p", "quien", nombreServicio(cita.servicio) + " · " + cita.cliente);
+    quien.title = cita.cliente;
+    datos.appendChild(quien);
+    li.appendChild(datos);
+
+    var acciones = crear("div", "acciones");
+    var mover = crear("button", "mover", "Mover");
+    mover.type = "button";
+    mover.setAttribute("aria-label", "Mover la cita de " + cita.matricula + " de las " + cita.hora);
+    mover.addEventListener("click", function () { empezarMover(cita); });
+    var anular = crear("button", "anular", "Anular");
+    anular.type = "button";
+    anular.setAttribute("aria-label", "Anular la cita de " + cita.matricula + " de las " + cita.hora);
+    anular.addEventListener("click", function () { anularCita(cita, anular); });
+    acciones.appendChild(mover);
+    acciones.appendChild(anular);
+    li.appendChild(acciones);
+    return li;
+  }
+
+  function pintarElevador(elevador, delDia) {
+    var propias = delDia.filter(function (c) { return c.elevador === elevador; })
+      .sort(function (a, b) { return aMinutos(a.hora) - aMinutos(b.hora); });
+    var ocupado = sumaMinutos(propias);
+    var cursor = APERTURA;
+    var pista = crear("ol", "pista");
+    propias.forEach(function (cita) {
+      pintarHuecos(pista, elevador, cursor, aMinutos(cita.hora));
+      pista.appendChild(crearTarjeta(cita));
+      cursor = aMinutos(cita.hora_fin);
+    });
+    pintarHuecos(pista, elevador, cursor, CIERRE);
+
+    var columna = crear("section", "elevador");
+    var titulo = crear("h3", "", "Elevador " + elevador);
+    titulo.id = "titulo-elevador-" + elevador;
+    columna.setAttribute("aria-labelledby", titulo.id);
+    var cabecera = crear("header");
+    cabecera.appendChild(titulo);
+    cabecera.appendChild(crear("p", "",
+      enHoras(ocupado) + " h ocupadas · " + enHoras(CIERRE - APERTURA - ocupado) + " h libres"));
+    columna.appendChild(cabecera);
+    columna.appendChild(pista);
+    return columna;
+  }
+
+  function pintarCarga(delDia) {
+    var total = sumaMinutos(delDia);
+    var pasada = total > PLANIFICABLE;
+    $("carga").className = "carga" + (pasada ? " pasada" : "");
+    $("carga-barra").style.width = Math.min(100, total / CAPACIDAD * 100) + "%";
+    var texto = enHoras(total) + " de 20 h de elevador ocupadas. ";
+    if (pasada) {
+      texto += "Pasa de 16 h: ya usas el margen para urgencias, aunque puedes seguir reservando.";
+    } else {
+      texto += "A partir de 16 h se usa el margen para urgencias.";
+    }
+    $("carga-texto").textContent = texto;
+  }
+
+  function pintarRecordatorios() {
+    var lista = $("recordatorios");
+    lista.replaceChildren();
+    if (errorCarga) {
+      lista.appendChild(crear("li", "", "No se han podido cargar los recordatorios."));
+      return;
+    }
+    var delDia = recordatorios.filter(function (r) { return r.fecha_cita === dia; });
+    if (!delDia.length) {
+      lista.appendChild(crear("li", "", "Ninguno: este día no tiene citas."));
+      return;
+    }
+    delDia.forEach(function (r) {
+      var li = crear("li");
+      li.appendChild(crear("strong", "", "Preparado"));
+      li.appendChild(document.createTextNode(
+        " para el " + fechaLarga(r.fecha) + ": " + r.cliente + " (" + r.telefono + "), " +
+        r.matricula + ", " + nombreServicio(r.servicio).toLowerCase() +
+        " a las " + r.hora_cita + "."));
+      lista.appendChild(li);
+    });
+  }
+
+  function pintar() {
+    $("titulo-dia").textContent = fechaLarga(dia, true);
+    $("fecha").value = dia;
+    $("para-dia").textContent = "Para el " + fechaLarga(dia, true);
+    var zona = $("elevadores");
+    zona.replaceChildren();
+    if (errorCarga) {
+      var caja = crear("div", "estado");
+      caja.appendChild(crear("p", "", errorCarga));
+      var otra = crear("button", "boton", "Volver a cargar");
+      otra.type = "button";
+      otra.addEventListener("click", function () {
+        otra.disabled = true;
+        cargar();
+      });
+      caja.appendChild(otra);
+      zona.appendChild(caja);
+      $("carga").className = "carga";
+      $("carga-barra").style.width = "0";
+      $("carga-texto").textContent = "Ocupación no disponible.";
+    } else {
+      var delDia = citas.filter(function (c) { return c.fecha === dia; });
+      zona.appendChild(pintarElevador(1, delDia));
+      zona.appendChild(pintarElevador(2, delDia));
+      pintarCarga(delDia);
+    }
+    pintarRecordatorios();
+    actualizarSeleccion();
+  }
+
+  function actualizarSeleccion() {
+    var hora = $("hora").value.trim();
+    var elevador = $("elevador").value;
+    document.querySelectorAll(".hueco").forEach(function (b) {
+      b.setAttribute("aria-pressed",
+        String(b.dataset.hora === hora && b.dataset.elevador === elevador));
+    });
+    var ayuda = "24 horas, entre 08:00 y 18:00.";
+    if (HORA_VALIDA.test(hora)) {
+      var fin = aMinutos(hora) + SERVICIOS[$("servicio").value].minutos;
+      if (aMinutos(hora) < APERTURA || fin > CIERRE) {
+        ayuda = "Fuera de la jornada, de 08:00 a 18:00.";
+      } else {
+        ayuda = "Terminaría a las " + aHora(fin) + ".";
+      }
+    }
+    $("ayuda-hora").textContent = ayuda;
+  }
+
+  /* --- Formulario --- */
+
+  function quitarErrores() {
+    CAMPOS.forEach(function (id) { $(id).removeAttribute("aria-invalid"); });
+  }
+
+  function ponerModo(cita) {
+    moviendo = cita;
+    ["cliente", "matricula", "telefono"].forEach(function (id) {
+      $(id).readOnly = Boolean(cita);
+    });
+    $("servicio").disabled = Boolean(cita);
+    $("cancelar").hidden = !cita;
+    $("reservar").textContent = cita ? "Guardar cambio" : "Reservar cita";
+    $("titulo-form").textContent = cita ? "Mover la cita de " + cita.matricula : "Nueva cita";
+    $("nota-datos").textContent = cita
+      ? "Al mover solo cambian el día, la hora y el elevador."
+      : "Muestra: escribe solo datos ficticios.";
+  }
+
+  function limpiarFormulario() {
+    ["cliente", "matricula", "telefono", "hora"].forEach(function (id) { $(id).value = ""; });
+    $("servicio").value = "aceite";
+    $("elevador").value = "1";
+    quitarErrores();
+    ponerModo(null);
+  }
+
+  function irAlFormulario(campo) {
+    if (esEstrecha()) { $("formulario").scrollIntoView({ block: "start" }); }
+    campo.focus({ preventScroll: true });
+  }
+
+  function elegirHueco(elevador, hora) {
+    $("hora").value = hora;
+    $("elevador").value = String(elevador);
+    quitarErrores();
+    actualizarSeleccion();
+    var texto = "Elegido el elevador " + elevador + " a las " + hora + ". ";
+    if (moviendo) {
+      avisar(texto + "Pulsa «Guardar cambio» para mover la cita.");
+      irAlFormulario($("reservar"));
+      return;
+    }
+    avisar(texto + "Completa los datos y pulsa «Reservar cita».");
+    var vacio = ["cliente", "matricula", "telefono"].find(function (id) {
+      return !$(id).value.trim();
+    });
+    irAlFormulario($(vacio || "reservar"));
+  }
+
+  function empezarMover(cita) {
+    CAMPOS.forEach(function (id) { $(id).value = String(cita[id]); });
+    quitarErrores();
+    ponerModo(cita);
+    pintar();
+    avisar("Vas a mover la cita de " + cita.matricula +
+      ". Elige un hueco libre o escribe otra hora y pulsa «Guardar cambio».");
+    irAlFormulario($("hora"));
+    $("hora").select();
+  }
+
+  async function guardar(evento) {
+    evento.preventDefault();
+    var boton = $("reservar");
+    if (boton.disabled) { return; }
+    quitarErrores();
+    var datos = { fecha: dia };
+    CAMPOS.forEach(function (id) { datos[id] = $(id).value.trim(); });
+    datos.elevador = Number(datos.elevador);
+    var original = moviendo;
+
+    boton.disabled = true;
+    boton.textContent = "Guardando…";
+    var r = original
+      ? await pedir("PUT", "/api/citas/" + original.id,
+        { fecha: datos.fecha, hora: datos.hora, elevador: datos.elevador })
+      : await pedir("POST", "/api/citas", datos);
+
+    if (r.bien) {
+      anulada = null;
+      limpiarFormulario();
+      dia = r.body.fecha;
+      await cargar();
+      avisar((original ? "Cita movida: " : "Cita reservada: ") + describir(r.body) + "." +
+        (r.body.aviso ? " " + r.body.aviso : ""), r.body.aviso ? "aviso" : "bien");
+    } else {
+      var texto = r.body.error;
+      if (original && r.status === 409) {
+        texto += " La cita sigue el " + fechaLarga(original.fecha) + " a las " +
+          original.hora + " en el elevador " + original.elevador + ".";
+      }
+      if (r.status === 404) { await cargar(); }
+      avisar(texto, "error");
+    }
+    boton.disabled = false;
+    boton.textContent = moviendo ? "Guardar cambio" : "Reservar cita";
+
+    var destino = boton;
+    if (!r.bien && r.status === 400) {
+      var malos = CAMPOS.filter(function (id) {
+        var valor = $(id).value.trim();
+        return !valor || (id === "hora" && !HORA_VALIDA.test(valor));
+      });
+      malos.forEach(function (id) { $(id).setAttribute("aria-invalid", "true"); });
+      if (malos.length) { destino = $(malos[0]); }
+    }
+    if (document.activeElement === document.body || destino !== boton) {
+      destino.focus({ preventScroll: !esEstrecha() });
+    }
+  }
+
+  async function anularCita(cita, boton) {
+    boton.disabled = true;
+    boton.textContent = "Anulando…";
+    var r = await pedir("DELETE", "/api/citas/" + cita.id, {});
+    if (r.bien) {
+      anulada = cita;
+      if (moviendo && moviendo.id === cita.id) { limpiarFormulario(); }
+      await cargar();
+      avisar("Cita anulada: " + describir(cita) + ". El hueco queda libre.", "bien");
+      $("deshacer").focus({ preventScroll: true });
+      return;
+    }
+    if (r.status === 404) {
+      await cargar();
+    } else {
+      boton.disabled = false;
+      boton.textContent = "Anular";
+    }
+    avisar("No se ha anulado la cita de " + cita.matricula + ". " + r.body.error, "error");
+  }
+
+  async function deshacer() {
+    if (!anulada) { return; }
+    var boton = $("deshacer");
+    var cita = anulada;
+    boton.disabled = true;
+    boton.textContent = "Recuperando…";
+    var r = await pedir("POST", "/api/citas", {
+      cliente: cita.cliente,
+      matricula: cita.matricula,
+      telefono: cita.telefono,
+      servicio: cita.servicio,
+      fecha: cita.fecha,
+      hora: cita.hora,
+      elevador: cita.elevador
+    });
+    if (r.bien) {
+      anulada = null;
+      dia = cita.fecha;
+      await cargar();
+      avisar("Anulación deshecha: " + describir(r.body) + "." +
+        (r.body.aviso ? " " + r.body.aviso : ""), r.body.aviso ? "aviso" : "bien");
+      $("mensaje").focus({ preventScroll: true });
+    } else {
+      avisar("No se ha podido recuperar la cita. " + r.body.error, "error");
+    }
+    boton.disabled = false;
+  }
+
+  function cambiarDia(fecha) {
+    if (/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(fecha) && fecha > "0001-01-01") { dia = fecha; }
+    pintar();
+  }
+
+  $("formulario").addEventListener("submit", guardar);
+  $("deshacer").addEventListener("click", deshacer);
+  $("cancelar").addEventListener("click", function () {
+    var cita = moviendo;
+    limpiarFormulario();
+    pintar();
+    avisar("No se ha movido nada: la cita de " + cita.matricula + " sigue el " +
+      fechaLarga(cita.fecha) + " a las " + cita.hora + ".");
+    $("cliente").focus({ preventScroll: true });
+  });
+  $("dia-antes").addEventListener("click", function () { cambiarDia(sumarDias(dia, -1)); });
+  $("dia-despues").addEventListener("click", function () { cambiarDia(sumarDias(dia, 1)); });
+  $("fecha").addEventListener("change", function () { cambiarDia($("fecha").value); });
+  CAMPOS.forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      $(id).removeAttribute("aria-invalid");
+      actualizarSeleccion();
+    });
+  });
+
+  if (typeof api !== "function") {
+    $("taller").textContent = "Muestra local: las citas se pierden al cerrar la página";
+  } else if (typeof api.account === "string") {
+    $("taller").textContent = "Taller: " + api.account;
+  }
+  $("para-dia").textContent = "Para el " + fechaLarga(dia, true);
+  actualizarSeleccion();
+  cargar();
+})();
+</script>
+</body>
+</html>

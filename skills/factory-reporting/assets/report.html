@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REPLACE: result in a few words</title>
+<style>
+:root { color-scheme: light dark; --ink: #17202a; --soft: #5a6675; --line: #d5dbe1; --paper: #fff; --panel: #f4f6f8; --good: #12693a; --bad: #a3271f; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e8edf2; --soft: #a5b0bc; --line: #36414d; --paper: #12181f; --panel: #1b232c; --good: #6fd39b; --bad: #ff9b91; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 62rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); line-height: 1.15; margin: 0 0 .75rem; }
+h2 { font-size: 1.3rem; margin: 2.5rem 0 .75rem; }
+.lead { font-size: 1.15rem; max-width: 46rem; }
+.figures { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+.figures b { display: block; font-size: 1.7rem; line-height: 1.1; }
+.figures span, .note { color: var(--soft); font-size: .92rem; }
+.decide { border-left: 4px solid currentColor; background: var(--panel); padding: .9rem 1.1rem; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
+.good { color: var(--good); font-weight: 600; } .bad { color: var(--bad); font-weight: 600; }
+img { max-width: 100%; height: auto; border: 1px solid var(--line); }
+@media print { main { padding: 0; } .scroll { overflow: visible; } }
+</style>
+</head>
+<body>
+<main>
+<h1>REPLACE: the result in one sentence</h1>
+<p class="lead">REPLACE: what works, what does not, and for whom.</p>
+<ul class="figures">
+<li><b>0 of 0</b><span>REPLACE: checks passed</span></li>
+</ul>
+<p class="decide"><strong>Decision needed:</strong> REPLACE, with your recommendation.</p>
+
+<h2 id="failures">What failed and what was not checked</h2>
+<p>REPLACE</p>
+
+<h2 id="evidence">Evidence</h2>
+<div class="scroll"><table>
+<thead><tr><th>Criterion</th><th>Result</th><th>Evidence</th></tr></thead>
+<tbody><tr><td>REPLACE</td><td class="good">passed</td><td>REPLACE: file, picture or command</td></tr></tbody>
+</table></div>
+
+<h2 id="sources">Sources</h2>
+<p class="note">REPLACE: title, address and date of each one.</p>
+</main>
+</body>
+</html>

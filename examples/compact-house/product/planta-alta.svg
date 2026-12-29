@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256mm" height="224mm" viewBox="0 0 1280 1120" lang="es" role="img" aria-labelledby="titulo descripcion">
+<title id="titulo">Planta alta de la vivienda conceptual</title>
+<desc id="descripcion">Plano de planta alta de 10,00 por 6,00 metros con dormitorio principal con baño propio, dos dormitorios, baño compartido, pasillo, desembarco, armario y escalera. Cien unidades del dibujo equivalen a un metro. Norte arriba.</desc>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#23282d}
+.c{text-anchor:middle}
+.e{text-anchor:end}
+.n{font-weight:bold;font-size:18px}
+.n2{font-weight:bold;font-size:14px}
+.n3{font-weight:bold;font-size:12px}
+.a{font-size:15px}
+.a2{font-size:13px}
+.d{font-size:11px;fill:#4a525a}
+.t{font-size:13px}
+.muro{fill:#3a4047}
+.suelo{fill:#fbf8f2}
+.humedo{fill:#e9f2f5}
+.paso{fill:#f3efe6}
+.mueble{fill:#ffffff;stroke:#8a9097;stroke-width:1.5}
+.linea{fill:none;stroke:#8a9097;stroke-width:1.5}
+.hoja{fill:#ffffff;stroke:#23282d;stroke-width:1.2}
+.arco{fill:none;stroke:#6b737b;stroke-width:1.2}
+.marco{fill:#ffffff;stroke:#23282d;stroke-width:1.5}
+.vidrio{fill:none;stroke:#2f7fa3;stroke-width:2}
+.cota{fill:none;stroke:#23282d;stroke-width:1}
+.marca{fill:none;stroke:#23282d;stroke-width:2}
+</style>
+<rect id="fondo" width="1280" height="1120" fill="#ffffff"/>
+
+<g id="titulo-plano">
+<text x="150" y="50" font-size="28" font-weight="bold">Planta alta</text>
+<text x="150" y="76" font-size="15">Vivienda conceptual de dos plantas, 120 m² construidos en total</text>
+</g>
+
+<g id="alero">
+<rect x="150" y="750" width="1000" height="60" fill="#f6f7f8" stroke="#6b737b" stroke-width="1.3"/>
+<text class="d c" x="650" y="800">Alero intermedio, vuelo 0,60 m; el alero de cubierta coincide en planta</text>
+</g>
+
+<g id="suelos">
+<rect class="suelo" x="180" y="180" width="940" height="540"/>
+<rect id="suelo-bano-propio" class="humedo" x="180" y="180" width="160" height="200"/>
+<rect id="suelo-bano-compartido" class="humedo" x="350" y="180" width="160" height="200"/>
+<rect id="suelo-pasillo" class="paso" x="520" y="180" width="600" height="200"/>
+</g>
+
+<g id="muros">
+<path id="muro-exterior" class="muro" fill-rule="evenodd" d="M150 150H1150V750H150ZM180 180V720H1120V180Z"/>
+<rect id="tabique-central" class="muro" x="180" y="380" width="940" height="10"/>
+<rect id="tabique-banos" class="muro" x="340" y="180" width="10" height="200"/>
+<rect id="tabique-bano-pasillo" class="muro" x="510" y="180" width="10" height="200"/>
+<rect id="tabique-principal" class="muro" x="610" y="390" width="10" height="330"/>
+<rect id="tabique-dormitorios" class="muro" x="865" y="390" width="10" height="330"/>
+<path id="tabique-armario" class="muro" d="M1030 180H1040V270H1120V280H1030Z"/>
+</g>
+
+<g id="ventanas">
+<g id="ventana-principal"><rect class="marco" x="290" y="720" width="210" height="30"/><path class="vidrio" d="M291 732H499M291 738H499M395 732V738"/></g>
+<g id="ventana-dormitorio-2"><rect class="marco" x="670" y="720" width="140" height="30"/><path class="vidrio" d="M671 732H809M671 738H809"/></g>
+<g id="ventana-dormitorio-3"><rect class="marco" x="930" y="720" width="140" height="30"/><path class="vidrio" d="M931 732H1069M931 738H1069"/></g>
+<g id="ventana-bano-propio"><rect class="marco" x="230" y="150" width="60" height="30"/><path class="vidrio" d="M231 162H289M231 168H289"/></g>
+<g id="ventana-bano-compartido"><rect class="marco" x="400" y="150" width="60" height="30"/><path class="vidrio" d="M401 162H459M401 168H459"/></g>
+<g id="ventana-escalera"><rect class="marco" x="720" y="150" width="200" height="30"/><path class="vidrio" d="M721 162H919M721 168H919M820 162V168"/></g>
+<g id="ventana-pasillo"><rect class="marco" x="1120" y="300" width="30" height="60"/><path class="vidrio" d="M1132 301V359M1138 301V359"/></g>
+<text class="d c" x="395" y="770">Ventana 2,10 m</text>
+<text class="d c" x="740" y="770">Ventana 1,40 m</text>
+<text class="d c" x="1000" y="770">Ventana 1,40 m</text>
+<text class="d c" x="260" y="145">0,60 m</text>
+<text class="d c" x="430" y="145">0,60 m</text>
+<text class="d c" x="820" y="145">Ventana 2,00 m</text>
+<text class="d c" x="1200" y="334">Ventana 0,60 m</text>
+</g>
+
+<g id="puertas">
+<g id="puerta-principal"><rect class="suelo" x="525" y="379" width="80" height="12"/><path class="arco" d="M525 390A80 80 0 0 0 605 470"/><rect class="hoja" x="601" y="390" width="4" height="80"/></g>
+<g id="puerta-dormitorio-2"><rect class="suelo" x="625" y="379" width="80" height="12"/><path class="arco" d="M705 390A80 80 0 0 1 625 470"/><rect class="hoja" x="625" y="390" width="4" height="80"/></g>
+<g id="puerta-dormitorio-3"><rect class="suelo" x="880" y="379" width="80" height="12"/><path class="arco" d="M960 390A80 80 0 0 1 880 470"/><rect class="hoja" x="880" y="390" width="4" height="80"/></g>
+<g id="puerta-bano-propio"><rect class="humedo" x="255" y="379" width="80" height="12"/><path class="arco" d="M255 380A80 80 0 0 1 335 300"/><rect class="hoja" x="331" y="300" width="4" height="80"/></g>
+<g id="puerta-bano-compartido"><rect class="humedo" x="509" y="290" width="12" height="80"/><path class="arco" d="M430 370A80 80 0 0 1 510 290"/><rect class="hoja" x="430" y="366" width="80" height="4"/></g>
+<g id="puerta-armario"><rect class="paso" x="1045" y="269" width="70" height="12"/><rect class="hoja" x="1045" y="271" width="37" height="3"/><rect class="hoja" x="1078" y="276" width="37" height="3"/></g>
+</g>
+
+<g id="escalera">
+<rect x="610" y="180" width="420" height="90" fill="#ffffff"/>
+<path id="peldanos" d="M1030 180V270M1002 180V270M974 180V270M946 180V270M918 180V270M890 180V270M862 180V270M834 180V270M806 180V270M778 180V270M750 180V270M722 180V270M694 180V270M666 180V270M638 180V270M610 180V270" fill="none" stroke="#23282d" stroke-width="1.3"/>
+<rect id="barandilla" x="610" y="270" width="420" height="10" fill="#b9a07a" stroke="#6d5a3a" stroke-width="1"/>
+<circle cx="622" cy="255" r="4" fill="#b5482f"/>
+<path d="M622 255H1008" fill="none" stroke="#b5482f" stroke-width="2"/>
+<path d="M1020 255L1006 249V261Z" fill="#b5482f"/>
+<rect x="926" y="194" width="42" height="20" fill="#ffffff"/>
+<text class="n3 c" x="947" y="209">Baja</text>
+<rect x="648" y="185" width="176" height="55" fill="#ffffff"/>
+<text class="n2 c" x="736" y="201">Escalera · 3,78 m²</text>
+<text class="d c" x="736" y="217">4,20 × 0,90 m</text>
+<text class="d c" x="736" y="233">16 × 18,75 cm · huella 28 cm</text>
+</g>
+
+<g id="muebles">
+<g id="muebles-principal">
+<rect class="mueble" x="181" y="470" width="200" height="160" rx="4"/>
+<rect class="linea" x="189" y="480" width="40" height="64" rx="6"/><rect class="linea" x="189" y="556" width="40" height="64" rx="6"/>
+<path class="linea" d="M245 470V630"/>
+<rect class="mueble" x="181" y="426" width="40" height="40"/><rect class="mueble" x="181" y="634" width="40" height="40"/>
+<rect class="mueble" x="549" y="500" width="60" height="219"/>
+<path class="linea" d="M579 504V715M549 573H609M549 646H609"/>
+</g>
+<g id="muebles-dormitorio-2">
+<rect class="mueble" x="745" y="391" width="119" height="59"/><path class="linea" d="M749 420H860M804 391V450"/>
+<rect class="mueble" x="774" y="519" width="90" height="200" rx="4"/><rect class="linea" x="784" y="673" width="70" height="38" rx="6"/><path class="linea" d="M774 658H864"/>
+<rect class="mueble" x="671" y="650" width="36" height="40" rx="5"/><rect class="mueble" x="621" y="620" width="50" height="99"/>
+</g>
+<g id="muebles-dormitorio-3">
+<rect class="mueble" x="1000" y="391" width="119" height="59"/><path class="linea" d="M1004 420H1115M1059 391V450"/>
+<rect class="mueble" x="1029" y="519" width="90" height="200" rx="4"/><rect class="linea" x="1039" y="673" width="70" height="38" rx="6"/><path class="linea" d="M1029 658H1119"/>
+<rect class="mueble" x="926" y="650" width="36" height="40" rx="5"/><rect class="mueble" x="876" y="620" width="50" height="99"/>
+</g>
+<g id="aparatos-bano-propio">
+<rect class="mueble" x="181" y="181" width="158" height="69"/><path class="linea" d="M181 181L339 250M339 181L181 250"/><circle class="mueble" cx="260" cy="215.5" r="5"/>
+<rect class="mueble" x="181" y="262" width="45" height="55"/><ellipse class="linea" cx="204" cy="289.5" rx="13" ry="19"/>
+<rect class="mueble" x="181" y="325" width="17" height="38"/><ellipse class="mueble" cx="217" cy="344" rx="19" ry="17"/>
+</g>
+<g id="aparatos-bano-compartido">
+<rect class="mueble" x="351" y="181" width="158" height="69"/><path class="linea" d="M351 181L509 250M509 181L351 250"/><circle class="mueble" cx="430" cy="215.5" r="5"/>
+<rect class="mueble" x="351" y="262" width="45" height="55"/><ellipse class="linea" cx="374" cy="289.5" rx="13" ry="19"/>
+<rect class="mueble" x="351" y="325" width="17" height="38"/><ellipse class="mueble" cx="387" cy="344" rx="19" ry="17"/>
+</g>
+</g>
+
+<g id="rotulos">
+<g id="rotulo-principal"><text class="n c" x="385" y="658">Dormitorio principal</text><text class="a c" x="385" y="680">14,19 m²</text><text class="d c" x="385" y="698">4,30 × 3,30 m</text></g>
+<g id="rotulo-dormitorio-2"><text class="n c" x="697" y="530">Dormitorio 2</text><text class="a c" x="697" y="552">8,085 m²</text><text class="d c" x="697" y="570">2,45 × 3,30 m</text></g>
+<g id="rotulo-dormitorio-3"><text class="n c" x="952" y="530">Dormitorio 3</text><text class="a c" x="952" y="552">8,085 m²</text><text class="d c" x="952" y="570">2,45 × 3,30 m</text></g>
+<g id="rotulo-bano-propio"><text class="n3 c" x="284" y="263">Baño propio</text><text class="a2 c" x="284" y="277">3,20 m²</text><text class="d c" x="284" y="289">1,60 × 2,00 m</text></g>
+<g id="rotulo-bano-compartido"><text class="n3 c" x="453" y="263">Baño compartido</text><text class="a2 c" x="453" y="277">3,20 m²</text><text class="d c" x="450" y="289">1,60 × 2,00 m</text></g>
+<g id="rotulo-pasillo"><text class="n2 c" x="770" y="315">Pasillo</text><text class="a2 c" x="770" y="334">6,00 m²</text><text class="d c" x="770" y="351">6,00 × 1,00 m</text></g>
+<g id="rotulo-desembarco"><text class="n3 c" x="565" y="215">Desembarco</text><text class="a2 c" x="565" y="233">0,90 m²</text><text class="d c" x="565" y="249">0,90 × 1,00 m</text></g>
+<g id="rotulo-armario"><text class="n3 c" x="1080" y="211">Armario</text><text class="a2 c" x="1080" y="229">0,72 m²</text><text class="d c" x="1080" y="245">0,80 × 0,90 m</text></g>
+</g>
+
+<g id="cotas">
+<g id="cotas-norte">
+<path class="cota" d="M142 115H1158M150 101V121M180 101V121M340 101V121M350 101V121M510 101V121M520 101V121M610 101V121M1030 101V121M1040 101V121M1120 101V121M1150 101V121"/>
+<path class="marca" d="M145 120L155 110M175 120L185 110M335 120L345 110M345 120L355 110M505 120L515 110M515 120L525 110M605 120L615 110M1025 120L1035 110M1035 120L1045 110M1115 120L1125 110M1145 120L1155 110"/>
+<text class="d c" x="165" y="108">0,30</text>
+<text class="d c" x="260" y="108">1,60</text>
+<text class="d c" x="345" y="134">0,10</text>
+<text class="d c" x="430" y="108">1,60</text>
+<text class="d c" x="515" y="134">0,10</text>
+<text class="d c" x="565" y="108">0,90</text>
+<text class="d c" x="820" y="108">4,20</text>
+<text class="d c" x="1035" y="134">0,10</text>
+<text class="d c" x="1080" y="108">0,80</text>
+<text class="d c" x="1135" y="108">0,30</text>
+</g>
+<g id="cotas-sur">
+<path class="cota" d="M150 818V892M1150 818V892M180 826V846M610 826V846M620 826V846M865 826V846M875 826V846M1120 826V846M142 840H1158M142 885H1158"/>
+<path class="marca" d="M145 845L155 835M175 845L185 835M605 845L615 835M615 845L625 835M860 845L870 835M870 845L880 835M1115 845L1125 835M1145 845L1155 835M145 890L155 880M1145 890L1155 880"/>
+<text class="d c" x="165" y="833">0,30</text>
+<text class="d c" x="395" y="833">4,30</text>
+<text class="d c" x="615" y="859">0,10</text>
+<text class="d c" x="742" y="833">2,45</text>
+<text class="d c" x="870" y="859">0,10</text>
+<text class="d c" x="997" y="833">2,45</text>
+<text class="d c" x="1135" y="833">0,30</text>
+<text class="n c" x="650" y="878">10,00 m</text>
+</g>
+<g id="cotas-oeste">
+<path class="cota" d="M142 150H53M142 750H53M114 180H94M114 380H94M114 390H94M114 720H94M100 142V758M60 142V758"/>
+<path class="marca" d="M95 155L105 145M95 185L105 175M95 385L105 375M95 395L105 385M95 725L105 715M95 755L105 745M55 155L65 145M55 755L65 745"/>
+<text class="d c" transform="translate(92 165) rotate(-90)">0,30</text>
+<text class="d c" transform="translate(92 280) rotate(-90)">2,00</text>
+<text class="d c" transform="translate(127 385) rotate(-90)">0,10</text>
+<text class="d c" transform="translate(92 555) rotate(-90)">3,30</text>
+<text class="d c" transform="translate(92 735) rotate(-90)">0,30</text>
+<text class="n c" transform="translate(50 450) rotate(-90)">6,00 m</text>
+</g>
+</g>
+
+<g id="norte">
+<circle cx="1210" cy="105" r="34" fill="none" stroke="#23282d" stroke-width="1.5"/>
+<path d="M1210 71L1224 130L1210 119Z" fill="#23282d"/>
+<path d="M1210 71L1196 130L1210 119Z" fill="#ffffff" stroke="#23282d" stroke-width="1.2"/>
+<text class="n c" x="1210" y="62">N</text>
+<text class="d c" x="1210" y="157">Norte</text>
+</g>
+
+<g id="cuadro-superficies">
+<text class="n2" x="150" y="930">Superficies de la planta alta</text>
+<path class="cota" d="M150 938H650M150 1044H650"/>
+<text class="t" x="150" y="957">Dormitorio principal</text><text class="t e" x="380" y="957">14,19 m²</text>
+<text class="t" x="150" y="977">Dormitorio 2</text><text class="t e" x="380" y="977">8,085 m²</text>
+<text class="t" x="150" y="997">Dormitorio 3</text><text class="t e" x="380" y="997">8,085 m²</text>
+<text class="t" x="150" y="1017">Baño propio</text><text class="t e" x="380" y="1017">3,20 m²</text>
+<text class="t" x="150" y="1037">Baño compartido</text><text class="t e" x="380" y="1037">3,20 m²</text>
+<text class="t" x="420" y="957">Pasillo</text><text class="t e" x="650" y="957">6,00 m²</text>
+<text class="t" x="420" y="977">Escalera</text><text class="t e" x="650" y="977">3,78 m²</text>
+<text class="t" x="420" y="997">Desembarco</text><text class="t e" x="650" y="997">0,90 m²</text>
+<text class="t" x="420" y="1017">Armario</text><text class="t e" x="650" y="1017">0,72 m²</text>
+<text class="t" x="150" y="1062">Superficie útil</text><text class="t e" x="650" y="1062">48,16 m²</text>
+<text class="t" x="150" y="1081">Muros, tabiques y barandilla</text><text class="t e" x="650" y="1081">11,84 m²</text>
+<text class="n2" x="150" y="1102">Superficie construida</text><text class="n2 e" x="650" y="1102">60,00 m²</text>
+</g>
+
+<g id="escala-grafica">
+<text class="n2" x="720" y="930">Escala gráfica</text>
+<rect x="720" y="942" width="500" height="10" fill="#ffffff" stroke="#23282d" stroke-width="1.2"/>
+<path d="M720 942H820V952H720ZM920 942H1020V952H920ZM1120 942H1220V952H1120Z" fill="#23282d"/>
+<text class="d c" x="720" y="968">0</text><text class="d c" x="820" y="968">1</text><text class="d c" x="920" y="968">2</text><text class="d c" x="1020" y="968">3</text><text class="d c" x="1120" y="968">4</text><text class="d c" x="1220" y="968">5 m</text>
+<text class="d" x="720" y="988">Escala 1:50 si se imprime a 256 × 224 mm</text>
+</g>
+
+<g id="notas">
+<text class="n3" x="720" y="1014">Recorridos desde la escalera</text>
+<text class="d" x="720" y="1031">Desembarco → pasillo → dormitorios, baño compartido o armario</text>
+<text class="d" x="720" y="1047">Pasillo → dormitorio principal → baño propio</text>
+<text class="d" x="720" y="1067">Puertas interiores, muebles y aparatos: propuesta de este plano.</text>
+<text class="d" x="720" y="1083">Por validar: hueco de forjado y dormitorios de 2,45 m de ancho.</text>
+<text class="d" x="720" y="1099">Concepto, no proyecto técnico: debe validarlo un técnico colegiado.</text>
+</g>
+</svg>
