@@ -18,7 +18,7 @@ _HISTORY = 50
 ROLES = ('director', 'head', 'worker', 'coder', 'evaluator', 'fallback')
 # Director transports are not employee providers. Existing Claude hosts keep their transport choices.
 CODEX_DIRECTOR = 'codex-cli'
-DIRECTORS = {'claude-subscription', 'claude-cli', 'anthropic', 'gateway', 'gateway', CODEX_DIRECTOR}
+DIRECTORS = {'claude-subscription', 'claude-cli', 'anthropic', 'gateway', CODEX_DIRECTOR}
 
 
 class ProfileError(ValueError):

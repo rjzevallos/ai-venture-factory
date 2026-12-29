@@ -8,7 +8,7 @@ from unittest.mock import patch
 from aifactory import assessment, company, hr, project_skills, projects, quality, toolchains
 from aifactory.adapters.strata import StrataResult
 
-from test_hr import FILES, HrCase, PROFILE, on_screen
+from test_hr import HrCase, PROFILE, on_screen
 from test_skill_ranking import SENTENCE
 
 MARK = '# CAPPED'

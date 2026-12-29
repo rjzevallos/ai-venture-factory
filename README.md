@@ -273,5 +273,3 @@ Thanks to the maintainers and contributors of these projects:
 - [claude-seo](https://github.com/AgriciDaniel/claude-seo): Some SEO audit rules were adapted and rewritten in Python.
 
 See [Third-party notices](THIRD_PARTY_NOTICES.md) for licenses, pinned revisions and which components are downloaded.
-
-This is an independent project. It is not affiliated with Anthropic or with any other company named here.

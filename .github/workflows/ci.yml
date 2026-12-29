@@ -19,7 +19,8 @@ concurrency:
 jobs:
   tests:
     name: Tests (Python ${{ matrix.python }}, Node ${{ matrix.node }})
-    runs-on: ubuntu-24.04
+    # Match the Ubuntu release used for the live isolation acceptance.
+    runs-on: ubuntu-26.04
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -41,7 +42,11 @@ jobs:
           PYTHONPATH: src
         run: |
           sudo apt-get update && sudo apt-get install -y bubblewrap
-          python -c 'from aifactory.broker.isolation import run_probe; p=run_probe(); print(p.reason); raise SystemExit(p.status != "observed")'
+          python -m aifactory.broker.isolation
+      - name: Require all live Bubblewrap tests
+        env:
+          PYTHONPATH: src
+        run: python -B tests/test_isolation_live.py
       - run: python scripts/run_tests.py -v
 
   portable:

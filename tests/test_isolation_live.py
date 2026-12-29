@@ -61,8 +61,9 @@ class LiveIsolationTests(unittest.TestCase):
         self.assertIn('CapEff:\\t0000000000000000', out['stdout'])
 
     def test_negative_timeout_is_enforced(self):
-        out = self.run_script('while True:\n    pass', timeout=2)
-        self.assertEqual(out['status'], 'timeout')
+        # A CPU-bound loop also reaches RLIMIT_CPU and can be killed before the wall timer fires.
+        out = self.run_script('import time\ntime.sleep(10)\nprint("too late")', timeout=2)
+        self.assertEqual((out['status'], out['exit_code'], out['stdout']), ('timeout', None, ''))
 
 
 def acceptance():

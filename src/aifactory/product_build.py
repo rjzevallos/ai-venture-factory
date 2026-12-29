@@ -1009,7 +1009,6 @@ def _colleague(ws, org, kind, taken):
 def _act(ws, slug, org, decision, owners, problems, coach, passing, done=None):
     """Do what was decided before writing: training, tools, more steps, another employee. Returns what the correction needs."""
     rows = {row['id']: row for row in org['deliverables']}
-    people = {p['id']: p for p in company.staff(company.load_for(ws))}
     acted = {'requests': {}, 'owners': {}, 'methods': {}, 'rewrite': [], 'steps': {}, 'skills_added': [], 'employee_changes': [], 'tool_changes': [],
              'checks_added': [], 'tokens': decision.get('tokens') or {}}
     once = {}  # one training per employee and one colleague per file in an iteration, however many things are open

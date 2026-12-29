@@ -279,5 +279,3 @@ Gracias a quienes mantienen y contribuyen a estos proyectos:
 - [claude-seo](https://github.com/AgriciDaniel/claude-seo): Adaptamos algunas reglas de auditoría SEO y las reescribimos en Python.
 
 Consulta [los avisos de terceros](THIRD_PARTY_NOTICES.md) para ver las licencias, las revisiones fijadas y qué componentes se descargan.
-
-Es un proyecto independiente. No está afiliado a Anthropic ni a ninguna otra empresa mencionada aquí.

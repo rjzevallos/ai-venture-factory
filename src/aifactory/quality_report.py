@@ -638,7 +638,7 @@ def _evaluation(page, items):
 
 def _limitations(page, projects, items, baseline):
     rows = []
-    for key, pid, v in items:
+    for key, _pid, v in items:
         def add(kind, detail):
             rows.append((key, [page.theirs(v['label']), page.t(kind), detail]))
         if not v['built']:
