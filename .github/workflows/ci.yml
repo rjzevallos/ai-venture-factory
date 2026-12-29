@@ -37,6 +37,27 @@ jobs:
         with: { python-version: "${{ matrix.python }}" }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "${{ matrix.node }}" }
+      - name: Provision Node and Chromium for the Linux suite
+        env:
+          PYTHONPATH: src
+        run: |
+          # The sandbox accepts only a user- or root-owned binary that other users cannot modify.
+          install -D -m 0755 "$(command -v node)" "$RUNNER_TEMP/aifactory-bin/node"
+          echo "$RUNNER_TEMP/aifactory-bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/aifactory-bin:$PATH"
+          npx --yes --package playwright@1.64.1 playwright install --with-deps chromium-headless-shell
+          python - <<'PYTHON'
+          import os
+          from pathlib import Path
+          from aifactory import toolchains
+          from aifactory.broker.sandbox_run import find_node
+
+          expected = Path(os.environ['RUNNER_TEMP']) / 'aifactory-bin' / 'node'
+          if find_node() != expected.resolve():
+              raise SystemExit('The sandbox did not recognize the provisioned Node binary')
+          if toolchains.status('chromium')['state'] != toolchains.READY:
+              raise SystemExit('The Chromium headless shell installation was not detected')
+          PYTHON
       - name: Require Linux isolation without changing host policy
         env:
           PYTHONPATH: src
